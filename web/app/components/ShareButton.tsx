@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation } from "react-router";
 
 import { useT } from "~/i18n/useT";
-import { SITE_URL } from "~/lib/meta";
+import { publicUrl } from "~/lib/meta";
 
 import styles from "./ShareButton.module.css";
 
@@ -16,7 +16,7 @@ type Status = "idle" | "copied" | "failed";
 export function ShareButton({ title }: { title: string }) {
   const t = useT();
   const { pathname } = useLocation();
-  const url = SITE_URL + pathname.replace(/\/$/, "");
+  const url = publicUrl(pathname);
   const [status, setStatus] = useState<Status>("idle");
 
   async function share() {

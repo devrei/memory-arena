@@ -13,6 +13,16 @@ const OG_LOCALE: Record<Locale, string> = { en: "en_US", ko: "ko_KR", es: "es_MX
 
 const localeOf = (lang: string | undefined): Locale => (isLocale(lang) ? lang : DEFAULT_LOCALE);
 
+/**
+ * A page's public address. Every page is a folder with an index.html, and
+ * GitHub Pages redirects /en to /en/, so the address with the slash is the
+ * one search engines and shared links should use.
+ */
+export function publicUrl(pathname: string): string {
+  const clean = pathname.replace(/^\/+|\/+$/g, "");
+  return `${SITE_URL}/${clean ? `${clean}/` : ""}`;
+}
+
 /** pageTitle("es", "titles.games") → "Partidas · Memory Arena" */
 export function pageTitle(lang: string | undefined, key?: string, vars?: Record<string, string | number>) {
   const messages = MESSAGES[localeOf(lang)];
@@ -33,7 +43,7 @@ export function metaText(lang: string | undefined, key: string, vars?: Record<st
 export function pageMeta({ lang, path, title, description }: { lang: string | undefined; path: string; title: string; description: string }) {
   const locale = localeOf(lang);
   const site = translate(MESSAGES[locale], "meta.title");
-  const url = (l: Locale) => `${SITE_URL}/${l}${path ? `/${path}` : ""}`;
+  const url = (l: Locale) => publicUrl(`${l}/${path}`);
   const image = `${SITE_URL}/og/${locale}.png`;
   const imageAlt = `${site}: ${translate(MESSAGES[locale], "landing.heading")}`;
   return [
