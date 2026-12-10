@@ -2,6 +2,8 @@
 /data/
 .env
 .env.*
+# The template has no secrets and is committed
+!.env.example
 node_modules/
 .next/
 .venv/
