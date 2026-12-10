@@ -13,7 +13,7 @@ export function useLocale(): Locale {
   return isLocale(lang) ? lang : DEFAULT_LOCALE;
 }
 
-/** t("home.title"), t("home.imagesLead", { count: 50 }) in the page's language. */
+/** t("meta.title"), t("home.imagesLead", { count: 50 }) in the page's language. */
 export function useT() {
   const locale = useLocale();
   return (key: string, vars?: Record<string, string | number>) => translate(MESSAGES[locale], key, vars);

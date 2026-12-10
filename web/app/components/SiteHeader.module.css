@@ -61,3 +61,28 @@
   color: var(--text);
   font: inherit;
 }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-right: auto;
+}
+
+.navLink {
+  padding: var(--space-1) 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--text);
+}
+
+/* The current section: darker text and an underline, not colour alone. */
+.navActive {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}

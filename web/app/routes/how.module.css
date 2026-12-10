@@ -1,0 +1,81 @@
+.steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* Numbered by CSS so the order is plain to see; the list is an <ol>, so
+   screen readers get the numbers too. */
+.step {
+  position: relative;
+  padding: var(--space-3) var(--space-4) var(--space-3) 3.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--card-back);
+  color: var(--card-number);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.stepName {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-base);
+}
+
+.stepText {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+.boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--board);
+}
+
+.board span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* Done items are marked in words too, through the text itself. */
+.status {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.status li[data-done="true"] {
+  color: var(--muted);
+}

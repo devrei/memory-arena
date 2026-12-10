@@ -1,51 +1,88 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { data, Link } from "react-router";
 
-import { data } from "react-router";
-
-import { GameList } from "~/components/GameList";
-import { ImageSet } from "~/components/ImageSet";
+import { MistakeTypes } from "~/components/MistakeTypes";
+import { ReplayViewer } from "~/components/ReplayViewer";
+import { ScaleTable } from "~/components/ScaleTable";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
-import type { AnswerKey } from "~/lib/images";
-import { replaySummaries } from "~/lib/replays.server";
+import { readAnswerKey } from "~/lib/key.server";
+import { pageTitle } from "~/lib/meta";
+import { readReplay, replaySummaries } from "~/lib/replays.server";
+import page from "~/styles/page.module.css";
 
 import type { Route } from "./+types/home";
 import styles from "./home.module.css";
 
-// With ssr: false this loader runs once per language at build time, and its
-// result is written into the page: the static site reads no files later.
+// The game the landing page shows: the smallest board, played without a
+// wasted flip, so a first-time visitor can follow every card.
+const FEATURED = "perfect-memory-30-seed1";
+
+// Build time only (prerender): the static site reads no files later.
 export function loader({ params }: Route.LoaderArgs) {
   if (!isLocale(params.lang)) throw data(null, { status: 404 });
-  const file = path.join(process.cwd(), "..", "assets", "images", "images.json");
-  const key = JSON.parse(readFileSync(file, "utf8")) as AnswerKey;
-  return { images: key.images, games: replaySummaries() };
+  const replay = readReplay(FEATURED);
+  if (!replay) throw new Error(`featured replay ${FEATURED} is missing`);
+  const onBoard = new Set(replay.layout);
+  const images = Object.fromEntries(
+    readAnswerKey()
+      .images.filter((im) => onBoard.has(im.id))
+      .map((im) => [im.id, { label: im.label.replaceAll("-", " "), description: im.description }]),
+  );
+  return { replay, images, games: replaySummaries() };
 }
 
 export function meta({ params }: Route.MetaArgs) {
-  const ko = params.lang === "ko";
-  return [{ title: ko ? "메모리 아레나" : "Memory Arena" }];
+  return [{ title: pageTitle(params.lang) }];
 }
 
-export default function Home({ loaderData }: Route.ComponentProps) {
+export default function Home({ loaderData, params }: Route.ComponentProps) {
   const t = useT();
+  const { replay, images, games } = loaderData;
+  const player = t(`players.${replay.player.name}`);
   return (
-    <main className={styles.page}>
-      <h1 className={styles.title}>{t("home.title")}</h1>
-      <p className={styles.lead}>{t("home.lead")}</p>
-      <section className={styles.section} aria-labelledby="games">
-        <h2 id="games" className={styles.sectionTitle}>
-          {t("games.title")}
-        </h2>
-        <p className={styles.lead}>{t("games.lead")}</p>
-        <GameList games={loaderData.games} />
+    <main className={page.page}>
+      <section className={styles.hero}>
+        <p className={styles.kicker}>{t("landing.kicker")}</p>
+        <h1 className={styles.heading}>{t("landing.heading")}</h1>
+        <p className={styles.lead}>{t("landing.lead")}</p>
+        <div className={styles.actions}>
+          <a href="#demo" className={styles.primary}>
+            {t("landing.watch")}
+          </a>
+          <Link to={`/${params.lang}/how`} className={styles.secondary}>
+            {t("landing.learn")}
+          </Link>
+        </div>
       </section>
-      <section className={styles.section} aria-labelledby="images">
-        <h2 id="images" className={styles.sectionTitle}>
-          {t("home.imagesTitle")}
+
+      <section id="demo" className={page.section} aria-labelledby="demo-title">
+        <h2 id="demo-title" className={page.sectionTitle}>
+          {t("landing.demoTitle")}
         </h2>
-        <p className={styles.lead}>{t("home.imagesLead", { count: loaderData.images.length })}</p>
-        <ImageSet images={loaderData.images} />
+        <p className={page.lead}>{t("landing.demoLead")}</p>
+        <p className={styles.recorded}>{t("replay.recorded", { player, date: replay.recordedAt })}</p>
+        <ReplayViewer replay={replay} images={images} />
+      </section>
+
+      <section className={page.section} aria-labelledby="scale-title">
+        <h2 id="scale-title" className={page.sectionTitle}>
+          {t("landing.scaleTitle")}
+        </h2>
+        <p className={page.lead}>{t("landing.scaleLead")}</p>
+        <ScaleTable games={games} />
+      </section>
+
+      <section className={page.section} aria-labelledby="mistakes-title">
+        <h2 id="mistakes-title" className={page.sectionTitle}>
+          {t("landing.mistakesTitle")}
+        </h2>
+        <p className={page.lead}>{t("landing.mistakesLead")}</p>
+        <MistakeTypes />
+        <p>
+          <Link to={`/${params.lang}/how`} className={page.textLink}>
+            {t("landing.howLink")}
+          </Link>
+        </p>
       </section>
     </main>
   );

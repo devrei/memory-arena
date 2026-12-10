@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 
 import { LANGUAGES, LOCALES } from "~/i18n/locales";
 import { useLocale, useT } from "~/i18n/useT";
@@ -30,7 +30,10 @@ function chooseTheme(next: Theme) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-/** Brand, language links and theme picker. */
+// The site's sections, in the order they appear in the header.
+const SECTIONS = ["games", "cards", "how"] as const;
+
+/** Brand, section links, language links and theme picker. */
 export function SiteHeader() {
   const t = useT();
   const locale = useLocale();
@@ -46,6 +49,20 @@ export function SiteHeader() {
       <Link to={`/${locale}`} className={styles.brand}>
         {t("meta.title")}
       </Link>
+      <nav aria-label={t("header.sections")} className={styles.nav}>
+        {SECTIONS.map((s) => (
+          // A game's page belongs to Games, so that link stays marked there too.
+          <NavLink
+            key={s}
+            to={`/${locale}/${s}`}
+            className={({ isActive }) =>
+              `${styles.navLink} ${isActive || (s === "games" && rest[0] === "replays") ? styles.navActive : ""}`
+            }
+          >
+            {t(`header.links.${s}`)}
+          </NavLink>
+        ))}
+      </nav>
       <div className={styles.controls}>
         <nav aria-label={t("header.language")} className={styles.languages}>
           {LOCALES.map((l) => (

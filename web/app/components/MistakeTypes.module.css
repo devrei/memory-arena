@@ -1,0 +1,41 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The coloured bar repeats the name; colour is never the only signal. */
+.item {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--type-colour);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.item[data-type="vision"] {
+  --type-colour: var(--error);
+}
+
+.item[data-type="memory"] {
+  --type-colour: var(--memory);
+}
+
+.item[data-type="strategy"] {
+  --type-colour: var(--accent-2);
+}
+
+.name {
+  margin: 0 0 var(--space-1);
+  color: var(--type-colour);
+  font-size: var(--text-lg);
+}
+
+.text {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}

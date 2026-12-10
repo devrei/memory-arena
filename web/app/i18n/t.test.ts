@@ -6,7 +6,7 @@ import ko from "./ko.json" with { type: "json" };
 import { format, lookup, translate, type Messages } from "./t.ts";
 
 test("lookup finds nested keys and shows missing ones", () => {
-  assert.equal(lookup(en, "home.title"), "Memory Arena");
+  assert.equal(lookup(en, "meta.title"), "Memory Arena");
   assert.equal(lookup(en, "home.nope"), "home.nope");
   assert.equal(lookup(en, "home"), "home");
 });

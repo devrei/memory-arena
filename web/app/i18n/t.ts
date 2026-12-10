@@ -1,12 +1,12 @@
 // A small translation helper: nested JSON per language, keys like
-// "home.title", and {name} placeholders. Plain functions, so it is easy to
+// "meta.title", and {name} placeholders. Plain functions, so it is easy to
 // test and to read in a debugger; useT() in ./useT.ts wraps it for React.
 
 import type { Locale } from "./locales.ts";
 
 export type Messages = { [key: string]: string | Messages };
 
-/** "home.title" → the string at that path, or the key itself if missing (easy to spot). */
+/** "meta.title" → the string at that path, or the key itself if missing (easy to spot). */
 export function lookup(messages: Messages, key: string): string {
   let node: string | Messages | undefined = messages;
   for (const part of key.split(".")) {

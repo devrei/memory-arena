@@ -12,7 +12,11 @@ export default {
   ssr: false,
   prerender: [
     "/",
-    ...LOCALES.flatMap((l) => [`/${l}`, ...replayIds().map((id) => `/${l}/replays/${id}`)]),
+    ...LOCALES.flatMap((l) => [
+      `/${l}`,
+      ...["games", "cards", "how"].map((p) => `/${l}/${p}`),
+      ...replayIds().map((id) => `/${l}/replays/${id}`),
+    ]),
   ],
   basename: `${process.env.BASE_PATH ?? ""}/`,
 } satisfies Config;

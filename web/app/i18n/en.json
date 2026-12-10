@@ -10,11 +10,15 @@
       "auto": "Device",
       "light": "Studio Light",
       "night": "Quiz Night"
+    },
+    "sections": "Sections",
+    "links": {
+      "games": "Games",
+      "cards": "Cards",
+      "how": "How it works"
     }
   },
   "home": {
-    "title": "Memory Arena",
-    "lead": "An AI agent plays a memory game on boards of 30, 50 and 100 cards. Each flip sends one card image to a vision model, and every mistake is sorted into a vision, memory or strategy error.",
     "imagesTitle": "The image set",
     "imagesLead": "{count} images, so {count} pairs. Most are clearly different; a few come in look-alike pairs on purpose, because that is where vision mistakes happen.",
     "themes": {
@@ -65,5 +69,91 @@
     "captionFlip": "Turn {turn}: card {pos} — {label}.",
     "captionMatch": "It matches card {other}: pair found.",
     "captionMiss": "Not a match — card {other} was {label}. Both turn face down again."
+  },
+  "landing": {
+    "kicker": "An AI evaluation you can watch",
+    "heading": "Not just who wins. Why each turn went wrong.",
+    "lead": "An AI agent plays the memory card game. It sees each card only through a vision model, and every mistake it makes is traced to one cause: vision, memory or strategy.",
+    "watch": "Watch a game",
+    "learn": "How it works",
+    "demoTitle": "Watch a game",
+    "demoLead": "The smallest board: 30 cards, 15 pairs. Press Next to flip one card at a time, or Play.",
+    "scaleTitle": "The scale",
+    "scaleLead": "Turns to clear each board, from recorded games. The random bot remembers nothing; the perfect-memory bot never forgets a card. Every AI agent will land somewhere between the two.",
+    "mistakesTitle": "Three kinds of mistake",
+    "mistakesLead": "The game knows where every card is, so each wasted turn can be blamed on exactly one cause.",
+    "howLink": "How a turn works →"
+  },
+  "mistakes": {
+    "vision": {
+      "name": "Vision",
+      "text": "The vision model described the two cards of a pair differently, or two look-alike cards the same, so the agent could not tell."
+    },
+    "memory": {
+      "name": "Memory",
+      "text": "The agent had already seen the matching card, and vision described it the same way, but it forgot or mixed up where it was."
+    },
+    "strategy": {
+      "name": "Strategy",
+      "text": "The agent flipped a card it already knew, while cards it had never seen were still on the board."
+    }
+  },
+  "how": {
+    "title": "How it works",
+    "lead": "Most AI demos report a final score. Here the game itself knows the truth, so every turn can be checked and every mistake counted by its cause.",
+    "turnTitle": "One turn, step by step",
+    "steps": {
+      "engine": {
+        "name": "The game holds the truth",
+        "text": "Only the game knows which picture is under each card. Nothing else ever sees the layout."
+      },
+      "pick": {
+        "name": "The agent picks a card",
+        "text": "It asks for a card by its number, as a person would point at it."
+      },
+      "vision": {
+        "name": "Vision sees only pixels",
+        "text": "The card's picture goes to a vision model on its own: no name, no file name, no label."
+      },
+      "memory": {
+        "name": "The agent remembers what vision said",
+        "text": "It notes the card's number and the description, and uses its notes to choose the next cards. It never learns the truth."
+      },
+      "score": {
+        "name": "Each turn is checked",
+        "text": "After the turn, the answer is compared with the truth, and any mistake is sorted into one of three kinds."
+      }
+    },
+    "mistakesTitle": "Three kinds of mistake",
+    "mistakesLead": "Each wasted turn gets exactly one cause, so the counts add up.",
+    "boardsTitle": "Three board sizes",
+    "boardsLead": "Games start small so a person can follow every flip, then grow.",
+    "boards": {
+      "30": {
+        "name": "30 cards",
+        "text": "15 pairs on a grid of 6 by 5"
+      },
+      "50": {
+        "name": "50 cards",
+        "text": "25 pairs on a grid of 10 by 5"
+      },
+      "100": {
+        "name": "100 cards",
+        "text": "50 pairs on a grid of 10 by 10"
+      }
+    },
+    "statusTitle": "What is built so far",
+    "status": {
+      "game": "Done: the game rules and the three boards",
+      "bots": "Done: the random bot and the perfect-memory bot",
+      "replays": "Done: recorded games you can step through",
+      "vision": "Next: the vision step, tested on its own",
+      "agent": "Then: the AI agent, and sorting its mistakes",
+      "live": "Last: playing live with your own API key"
+    },
+    "gamesLink": "See the recorded games →"
+  },
+  "scale": {
+    "board": "Board"
   }
 }

@@ -1,13 +1,10 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-
 import { data, Link } from "react-router";
 
 import type { CardImage } from "~/components/ReplayBoard";
 import { ReplayViewer } from "~/components/ReplayViewer";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
-import type { AnswerKey } from "~/lib/images";
+import { readAnswerKey } from "~/lib/key.server";
 import { readReplay } from "~/lib/replays.server";
 
 import type { Route } from "./+types/replay";
@@ -20,8 +17,7 @@ export function loader({ params }: Route.LoaderArgs) {
   const replay = readReplay(params.id);
   if (!replay) throw data(null, { status: 404 });
 
-  const file = path.join(process.cwd(), "..", "assets", "images", "images.json");
-  const key = JSON.parse(readFileSync(file, "utf8")) as AnswerKey;
+  const key = readAnswerKey();
   const onBoard = new Set(replay.layout);
   const images: Record<string, CardImage> = {};
   for (const im of key.images) {
@@ -41,7 +37,7 @@ export default function ReplayPage({ loaderData, params }: Route.ComponentProps)
   const player = t(`players.${replay.player.name}`);
   return (
     <main className={styles.page}>
-      <Link to={`/${params.lang}`} className={styles.back}>
+      <Link to={`/${params.lang}/games`} className={styles.back}>
         {t("replay.allGames")}
       </Link>
       <h1 className={styles.title}>{t("replay.title", { player, cards: replay.size.cards })}</h1>
