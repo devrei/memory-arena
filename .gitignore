@@ -9,3 +9,6 @@ __pycache__/
 
 # Private planning notes, kept out of the repo
 /docs/PLAN.md
+
+# Notes for the coding agent, kept out of the repo
+/CLAUDE.md
