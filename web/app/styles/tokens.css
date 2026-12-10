@@ -1,41 +1,44 @@
 /*
- * Design tokens: the two themes from the plan. Studio Light is the default;
+ * Design tokens: the two themes, a card-table palette (pine card backs, cream
+ * numbers; warm paper by day, near-black by night). Studio Light is the default;
  * Quiz Night follows a dark device setting unless the visitor chose a theme
  * (then <html data-theme> says which, set before paint in root.tsx).
  * Components use only these variables, never raw colours.
  */
 :root,
 [data-theme="light"] {
-  --bg: #f4f5f7;
-  --surface: #ffffff;
-  --board: #e6e9ef;
-  --text: #14171c;
-  --muted: #5b6270;
-  --line: #d9dde4;
-  --accent: #2f5bea; /* the agent's picks, buttons */
-  --on-accent: #ffffff;
-  --accent-2: #e07b12; /* strategy */
-  --card-back: #1f3a8a;
-  --card-number: #dce4ff;
-  --error: #c2410c; /* vision mistakes */
-  --memory: #7c3aed; /* memory mistakes */
+  --bg: #f5f1ea; /* warm paper */
+  --surface: #fffdf9;
+  --board: #e9e2d6;
+  --text: #1d1b18;
+  --muted: #655e53;
+  --line: #ddd5c7;
+  --accent: #1f5a4e; /* pine: the agent's picks, buttons, links */
+  --on-accent: #fffdf9;
+  --accent-2: #a16207; /* strategy mistakes: amber */
+  --card-back: #1f4d45; /* card-table green */
+  --card-number: #f3e9d2; /* cream */
+  --error: #c0392b; /* vision mistakes: red */
+  --memory: #7c3aed; /* memory mistakes: violet */
+  --header-bg: rgb(255 253 249 / 0.85);
   color-scheme: light;
 }
 
 [data-theme="night"] {
-  --bg: #0b1020;
-  --surface: #141a2e;
-  --board: #0f1528;
-  --text: #eef1fa;
-  --muted: #a3abc2;
-  --line: #262e48;
-  --accent: #35d0e0;
-  --on-accent: #04121a;
-  --accent-2: #f25fa8;
-  --card-back: #2a2f7a;
-  --card-number: #c9ccff;
-  --error: #ff8a7a;
-  --memory: #b9a3ff;
+  --bg: #111312; /* warm near-black */
+  --surface: #1a1d1b;
+  --board: #0c0e0d;
+  --text: #f1ede4;
+  --muted: #a9a398;
+  --line: #2b302d;
+  --accent: #6ee7c8; /* mint */
+  --on-accent: #0b1f1a;
+  --accent-2: #f2b84b; /* strategy: amber */
+  --card-back: #2e6b5f;
+  --card-number: #f3e9d2;
+  --error: #ff8a7a; /* vision: red */
+  --memory: #b9a3ff; /* memory: violet */
+  --header-bg: rgb(26 29 27 / 0.85);
   color-scheme: dark;
 }
 
@@ -43,19 +46,20 @@
    selector and a media query. Keep the two in step. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #0b1020;
-    --surface: #141a2e;
-    --board: #0f1528;
-    --text: #eef1fa;
-    --muted: #a3abc2;
-    --line: #262e48;
-    --accent: #35d0e0;
-    --on-accent: #04121a;
-    --accent-2: #f25fa8;
-    --card-back: #2a2f7a;
-    --card-number: #c9ccff;
-    --error: #ff8a7a;
-  --memory: #b9a3ff;
+    --bg: #111312; /* warm near-black */
+    --surface: #1a1d1b;
+    --board: #0c0e0d;
+    --text: #f1ede4;
+    --muted: #a9a398;
+    --line: #2b302d;
+    --accent: #6ee7c8; /* mint */
+    --on-accent: #0b1f1a;
+    --accent-2: #f2b84b; /* strategy: amber */
+    --card-back: #2e6b5f;
+    --card-number: #f3e9d2;
+    --error: #ff8a7a; /* vision: red */
+    --memory: #b9a3ff; /* memory: violet */
+    --header-bg: rgb(26 29 27 / 0.85);
     color-scheme: dark;
   }
 }
