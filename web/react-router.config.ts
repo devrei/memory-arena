@@ -12,6 +12,7 @@ export default {
   ssr: false,
   prerender: [
     "/",
+    "/sitemap.xml",
     ...LOCALES.flatMap((l) => [
       `/${l}`,
       ...["games", "cards", "how"].map((p) => `/${l}/${p}`),
