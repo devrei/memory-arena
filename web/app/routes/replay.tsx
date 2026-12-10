@@ -5,6 +5,7 @@ import { ReplayViewer } from "~/components/ReplayViewer";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
 import { readAnswerKey } from "~/lib/key.server";
+import { pageTitle } from "~/lib/meta";
 import { readReplay } from "~/lib/replays.server";
 
 import type { Route } from "./+types/replay";
@@ -27,8 +28,7 @@ export function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ params }: Route.MetaArgs) {
-  const ko = params.lang === "ko";
-  return [{ title: `${ko ? "다시 보기" : "Replay"} · ${ko ? "메모리 아레나" : "Memory Arena"}` }];
+  return [{ title: pageTitle(params.lang, "titles.replay") }];
 }
 
 export default function ReplayPage({ loaderData, params }: Route.ComponentProps) {

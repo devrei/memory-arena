@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import en from "./en.json" with { type: "json" };
+import es from "./es.json" with { type: "json" };
 import ko from "./ko.json" with { type: "json" };
 import { format, lookup, translate, type Messages } from "./t.ts";
 
@@ -22,5 +23,5 @@ function keys(m: Messages, prefix = ""): string[] {
   return Object.entries(m).flatMap(([k, v]) => (typeof v === "string" ? [prefix + k] : keys(v, `${prefix}${k}.`)));
 }
 test("languages have the same keys", () => {
-  assert.deepEqual(keys(ko).sort(), keys(en).sort());
+  for (const other of [ko, es]) assert.deepEqual(keys(other).sort(), keys(en).sort());
 });

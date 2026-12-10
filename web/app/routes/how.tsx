@@ -18,7 +18,7 @@ export function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ params }: Route.MetaArgs) {
-  return [{ title: pageTitle(params.lang, { en: "How it works", ko: "작동 방식" }) }];
+  return [{ title: pageTitle(params.lang, "titles.how") }];
 }
 
 export default function How({ params }: Route.ComponentProps) {

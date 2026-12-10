@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "title": "Memory Arena",
+    "description": "Un agente de IA juega memorama y ve cada carta a través de un modelo de visión."
+  },
+  "header": {
+    "language": "Idioma",
+    "theme": "Tema",
+    "themes": {
+      "auto": "Dispositivo",
+      "light": "Estudio claro",
+      "night": "Noche de trivia"
+    },
+    "sections": "Secciones",
+    "links": {
+      "games": "Partidas",
+      "cards": "Cartas",
+      "how": "Cómo funciona"
+    }
+  },
+  "home": {
+    "imagesTitle": "Las imágenes",
+    "imagesLead": "{count} imágenes, o sea {count} pares. Casi todas son claramente distintas; unas cuantas vienen en pares parecidos a propósito, porque ahí es donde la visión se equivoca.",
+    "themes": {
+      "animal": "Animales",
+      "food": "Comida",
+      "object": "Objetos"
+    }
+  },
+  "index": {
+    "choose": "Elige un idioma"
+  },
+  "players": {
+    "perfect-memory": "Bot de memoria perfecta",
+    "random": "Bot al azar"
+  },
+  "games": {
+    "title": "Partidas grabadas",
+    "lead": "Partidas reales de los dos bots que no usan IA. El bot al azar no recuerda nada; el de memoria perfecta nunca olvida una carta. Cualquier agente de IA va a quedar en algún punto entre los dos.",
+    "cards": "{cards} cartas",
+    "turns": "{turns} turnos",
+    "recorded": "partida grabada · {date}"
+  },
+  "replay": {
+    "allGames": "← Todas las partidas",
+    "title": "{player} · {cards} cartas",
+    "recorded": "partida grabada · {player} · {date}",
+    "boardLabel": "Tablero de {cards} cartas",
+    "cardDown": "Carta {pos}, boca abajo",
+    "card": {
+      "up": "Carta {pos}, boca arriba: {label}",
+      "match": "Carta {pos}: {label}, hace par",
+      "miss": "Carta {pos}: {label}, no hace par",
+      "found": "Carta {pos}: {label}, par encontrado"
+    },
+    "turnOf": "Turno {turn} de {turns}",
+    "pairsOf": "Pares encontrados: {found} de {pairs}",
+    "flipOf": "Volteo {step} de {steps}",
+    "start": "Inicio",
+    "back": "Atrás",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "again": "Ver otra vez",
+    "next": "Siguiente",
+    "end": "Final",
+    "speed": "Velocidad",
+    "perSecond": "{n} por segundo",
+    "captionStart": "Las {cards} cartas están boca abajo. Presiona Siguiente para voltear una carta a la vez, o Reproducir.",
+    "captionFlip": "Turno {turn}: carta {pos} — {label}.",
+    "captionMatch": "Hace par con la carta {other}: par encontrado.",
+    "captionMiss": "No hace par — la carta {other} era {label}. Las dos vuelven a quedar boca abajo."
+  },
+  "landing": {
+    "kicker": "Una evaluación de IA que puedes ver",
+    "heading": "No solo quién gana. Por qué falló cada turno.",
+    "lead": "Un agente de IA juega memorama. Solo ve cada carta a través de un modelo de visión, y cada error que comete se atribuye a una sola causa: visión, memoria o estrategia.",
+    "watch": "Ver una partida",
+    "learn": "Cómo funciona",
+    "scaleTitle": "La escala",
+    "scaleLead": "Turnos para vaciar cada tablero, según partidas grabadas. El bot al azar no recuerda nada; el de memoria perfecta nunca olvida una carta. Cualquier agente de IA va a quedar en algún punto entre los dos.",
+    "mistakesTitle": "Tres tipos de error",
+    "mistakesLead": "El juego sabe dónde está cada carta, así que cada turno perdido se puede atribuir a una sola causa.",
+    "howLink": "Así funciona un turno →"
+  },
+  "mistakes": {
+    "vision": {
+      "name": "Visión",
+      "text": "El modelo de visión describió distinto las dos cartas de un par, o igual dos cartas parecidas, y el agente no pudo distinguirlas."
+    },
+    "memory": {
+      "name": "Memoria",
+      "text": "El agente ya había visto la carta que hacía par, y la visión la describió igual, pero olvidó o confundió dónde estaba."
+    },
+    "strategy": {
+      "name": "Estrategia",
+      "text": "El agente volteó una carta que ya conocía, aunque todavía quedaban cartas que nunca había visto."
+    }
+  },
+  "how": {
+    "title": "Cómo funciona",
+    "lead": "Casi todas las demos de IA solo muestran un puntaje final. Aquí el propio juego sabe la verdad, así que se puede revisar cada turno y contar cada error según su causa.",
+    "turnTitle": "Un turno, paso a paso",
+    "steps": {
+      "engine": {
+        "name": "El juego sabe la verdad",
+        "text": "Solo el juego sabe qué imagen hay debajo de cada carta. Nadie más ve cómo están acomodadas."
+      },
+      "pick": {
+        "name": "El agente elige una carta",
+        "text": "La pide por su número, como una persona la señalaría con el dedo."
+      },
+      "vision": {
+        "name": "La visión solo ve píxeles",
+        "text": "La imagen de la carta se manda sola a un modelo de visión: sin nombre, sin nombre de archivo, sin etiqueta."
+      },
+      "memory": {
+        "name": "El agente recuerda lo que dijo la visión",
+        "text": "Anota el número de la carta y la descripción, y con esas notas elige las siguientes cartas. Nunca conoce la verdad."
+      },
+      "score": {
+        "name": "Se revisa cada turno",
+        "text": "Al terminar el turno, la respuesta se compara con la verdad, y cualquier error se clasifica en uno de tres tipos."
+      }
+    },
+    "mistakesTitle": "Tres tipos de error",
+    "mistakesLead": "Cada turno perdido tiene una sola causa, así que las cuentas cuadran.",
+    "boardsTitle": "Tres tamaños de tablero",
+    "boardsLead": "Las partidas empiezan con tableros chicos para que una persona pueda seguir cada volteo, y luego crecen.",
+    "boards": {
+      "30": {
+        "name": "30 cartas",
+        "text": "15 pares en una cuadrícula de 6 por 5"
+      },
+      "50": {
+        "name": "50 cartas",
+        "text": "25 pares en una cuadrícula de 10 por 5"
+      },
+      "100": {
+        "name": "100 cartas",
+        "text": "50 pares en una cuadrícula de 10 por 10"
+      }
+    },
+    "statusTitle": "Lo que ya está hecho",
+    "status": {
+      "game": "Listo: las reglas del juego y los tres tableros",
+      "bots": "Listo: el bot al azar y el bot de memoria perfecta",
+      "replays": "Listo: partidas grabadas que puedes ver paso a paso",
+      "vision": "Sigue: el paso de visión, probado por separado",
+      "agent": "Después: el agente de IA y la clasificación de sus errores",
+      "live": "Al final: jugar en vivo con tu propia clave de API"
+    },
+    "gamesLink": "Ver las partidas grabadas →"
+  },
+  "scale": {
+    "board": "Tablero"
+  },
+  "titles": {
+    "games": "Partidas",
+    "cards": "Cartas",
+    "how": "Cómo funciona",
+    "replay": "Repetición"
+  }
+}

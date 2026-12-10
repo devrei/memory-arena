@@ -153,5 +153,11 @@
   },
   "scale": {
     "board": "판"
+  },
+  "titles": {
+    "games": "경기",
+    "cards": "카드",
+    "how": "작동 방식",
+    "replay": "다시 보기"
   }
 }

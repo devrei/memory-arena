@@ -15,7 +15,7 @@ export function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ params }: Route.MetaArgs) {
-  return [{ title: pageTitle(params.lang, { en: "Games", ko: "경기" }) }];
+  return [{ title: pageTitle(params.lang, "titles.games") }];
 }
 
 export default function Games({ loaderData }: Route.ComponentProps) {

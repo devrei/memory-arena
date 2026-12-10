@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
 
-import { LANGUAGES, LANGUAGES_SHORT, LOCALES } from "~/i18n/locales";
+import { HTML_LANG, LANGUAGES, LANGUAGES_SHORT, LOCALES } from "~/i18n/locales";
 import { useLocale, useT } from "~/i18n/useT";
 
 import styles from "./SiteHeader.module.css";
@@ -43,6 +43,7 @@ export function SiteHeader() {
   // No trailing slash: "/ko/" would ask the static build for data it does not have.
   const rest = pathname.split("/").slice(2).filter(Boolean);
   const inLanguage = (l: string) => "/" + [l, ...rest].join("/");
+  const navigate = useNavigate();
 
   return (
     <header className={styles.header}>
@@ -66,20 +67,33 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className={styles.controls}>
-          <nav aria-label={t("header.language")} className={styles.segmented}>
+          {/* Wide screens: one button per language. Phones: a menu, which
+              fits however many languages there are. */}
+          <nav aria-label={t("header.language")} className={`${styles.segmented} ${styles.languageButtons}`}>
             {LOCALES.map((l) => (
               <Link
                 key={l}
                 to={inLanguage(l)}
-                lang={l}
+                lang={HTML_LANG[l]}
                 aria-current={l === locale ? "page" : undefined}
                 className={styles.segment}
               >
-                <span className={styles.long}>{LANGUAGES[l]}</span>
-                <span className={styles.short}>{LANGUAGES_SHORT[l]}</span>
+                {LANGUAGES[l]}
               </Link>
             ))}
           </nav>
+          <select
+            className={styles.languageMenu}
+            aria-label={t("header.language")}
+            value={locale}
+            onChange={(e) => navigate(inLanguage(e.target.value))}
+          >
+            {LOCALES.map((l) => (
+              <option key={l} value={l} lang={HTML_LANG[l]}>
+                {LANGUAGES_SHORT[l]}
+              </option>
+            ))}
+          </select>
           {/* Three buttons rather than a menu: one tap, and the choice is
               always in view. aria-pressed tells screen readers which is on. */}
           <div role="group" aria-label={t("header.theme")} className={styles.segmented}>

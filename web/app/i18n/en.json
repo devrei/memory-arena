@@ -153,5 +153,11 @@
   },
   "scale": {
     "board": "Board"
+  },
+  "titles": {
+    "games": "Games",
+    "cards": "Cards",
+    "how": "How it works",
+    "replay": "Replay"
   }
 }

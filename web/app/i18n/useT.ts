@@ -1,11 +1,8 @@
 import { useParams } from "react-router";
 
-import en from "./en.json";
-import ko from "./ko.json";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "./locales";
-import { translate, type Messages } from "./t";
-
-const MESSAGES: Record<Locale, Messages> = { en, ko };
+import { MESSAGES } from "./messages";
+import { translate } from "./t";
 
 /** The page's language, from the :lang part of the address. */
 export function useLocale(): Locale {

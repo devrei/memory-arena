@@ -120,8 +120,17 @@ button.segment {
   box-shadow: 0 0 0 1px var(--line);
 }
 
-.short {
+.languageMenu {
   display: none;
+  height: 2rem;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 
 /* Phones: brand and switches on top, the section links on a row below. */
@@ -152,12 +161,12 @@ button.segment {
     padding: 0 6px;
   }
 
-  .long {
+  .languageButtons {
     display: none;
   }
 
-  .short {
-    display: inline;
+  .languageMenu {
+    display: block;
   }
 }
 

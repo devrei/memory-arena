@@ -3,6 +3,7 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration }
 import type { Route } from "./+types/root";
 import "./app.css";
 import { SiteHeader } from "./components/SiteHeader";
+import { HTML_LANG } from "./i18n/locales";
 import { useLocale } from "./i18n/useT";
 
 // Runs before the page paints, so a chosen theme never flashes the other one.
@@ -14,7 +15,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     // The theme script below sets data-theme before React loads, so the
     // page's <html> can differ from the prerendered one on purpose.
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={HTML_LANG[locale]} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
