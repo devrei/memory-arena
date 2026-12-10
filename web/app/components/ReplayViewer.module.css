@@ -1,10 +1,29 @@
+/* The frame is a size container, so the viewer lays itself out by the room
+   it has, wherever it sits (a container cannot style itself, hence two
+   elements). */
+.frame {
+  container-type: inline-size;
+}
+
+/* Narrow: one column, controls above the board, so Play is on screen. */
 .viewer {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "controls"
+    "stats"
+    "board"
+    "caption"
+    "scrub";
   gap: var(--space-3);
 }
 
+.board {
+  grid-area: board;
+}
+
 .stats {
+  grid-area: stats;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
@@ -13,13 +32,15 @@
   font-weight: 700;
 }
 
-/* Room for two lines, so the controls below do not jump as captions change. */
+/* Room for two lines, so nothing below jumps as captions change. */
 .caption {
+  grid-area: caption;
   min-height: 3em;
   margin: 0;
 }
 
 .controls {
+  grid-area: controls;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -77,6 +98,7 @@
 }
 
 .scrub {
+  grid-area: scrub;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -87,4 +109,38 @@
 .range {
   width: 100%;
   accent-color: var(--accent);
+}
+
+/* Wide: the board on the left, a side panel on the right with Play at the
+   top, level with the board's first row. Last in the file, so it wins. */
+@container (min-width: 46rem) {
+  .viewer {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      "board controls"
+      "board stats"
+      "board caption"
+      "board scrub"
+      "board .";
+    column-gap: var(--space-5);
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buttons > .primary {
+    flex-basis: 100%;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .caption {
+    min-height: 6em;
+  }
 }

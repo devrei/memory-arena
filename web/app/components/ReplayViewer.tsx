@@ -11,7 +11,13 @@ import styles from "./ReplayViewer.module.css";
 const SPEEDS = [1, 2, 5, 20] as const;
 
 /** Steps through a recorded game one flip at a time, or plays it. */
-export function ReplayViewer({ replay, images }: { replay: Replay; images: Record<string, CardImage> }) {
+export function ReplayViewer({
+  replay,
+  images,
+}: {
+  replay: Replay;
+  images: Record<string, CardImage>;
+}) {
   const t = useT();
   const total = totalSteps(replay);
   const [step, setStep] = useState(0);
@@ -38,78 +44,140 @@ export function ReplayViewer({ replay, images }: { replay: Replay; images: Recor
   const board = boardAt(replay, step);
   const atEnd = step === total;
 
+  // The controls come first in the page, so Play is on screen without
+  // scrolling: beside the board on a wide screen, above it on a phone.
   return (
-    <div className={styles.viewer}>
-      <p className={styles.stats}>
-        <span>{t("replay.turnOf", { turn: board.turn, turns: replay.turns.length })}</span>
-        <span>{t("replay.pairsOf", { found: board.pairsFound, pairs: replay.size.cards / 2 })}</span>
-      </p>
-
-      <ReplayBoard size={replay.size} layout={replay.layout} board={board} images={images} />
-
-      {/* Read aloud on each step, but not while playing: it would never stop. */}
-      <p className={styles.caption} aria-live={playing ? "off" : "polite"}>
-        <Caption replay={replay} step={step} images={images} />
-      </p>
-
-      <div className={styles.controls}>
-        <div className={styles.buttons}>
-          <button type="button" className={styles.button} onClick={() => go(0)} disabled={step === 0}>
-            {t("replay.start")}
-          </button>
-          <button type="button" className={styles.button} onClick={() => go(step - 1)} disabled={step === 0}>
-            {t("replay.back")}
-          </button>
-          <button
-            type="button"
-            className={`${styles.button} ${styles.primary}`}
-            onClick={() => (atEnd ? go(0) : setPlaying(!playing))}
-          >
-            {playing ? t("replay.pause") : atEnd ? t("replay.again") : t("replay.play")}
-          </button>
-          <button type="button" className={styles.button} onClick={() => go(step + 1)} disabled={atEnd}>
-            {t("replay.next")}
-          </button>
-          <button type="button" className={styles.button} onClick={() => go(total)} disabled={atEnd}>
-            {t("replay.end")}
-          </button>
+    <div className={styles.frame}>
+      <div className={styles.viewer}>
+        <div className={styles.controls}>
+          <div className={styles.buttons}>
+            <button
+              type="button"
+              className={`${styles.button} ${styles.primary}`}
+              onClick={() => (atEnd ? go(0) : setPlaying(!playing))}
+            >
+              {playing
+                ? t("replay.pause")
+                : atEnd
+                  ? t("replay.again")
+                  : t("replay.play")}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => go(0)}
+              disabled={step === 0}
+            >
+              {t("replay.start")}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => go(step - 1)}
+              disabled={step === 0}
+            >
+              {t("replay.back")}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => go(step + 1)}
+              disabled={atEnd}
+            >
+              {t("replay.next")}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => go(total)}
+              disabled={atEnd}
+            >
+              {t("replay.end")}
+            </button>
+          </div>
+          <label className={styles.field}>
+            {t("replay.speed")}
+            <select
+              className={styles.select}
+              value={speed}
+              onChange={(e) => setSpeed(Number(e.target.value))}
+            >
+              {SPEEDS.map((n) => (
+                <option key={n} value={n}>
+                  {t("replay.perSecond", { n })}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
-        <label className={styles.field}>
-          {t("replay.speed")}
-          <select className={styles.select} value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
-            {SPEEDS.map((n) => (
-              <option key={n} value={n}>
-                {t("replay.perSecond", { n })}
-              </option>
-            ))}
-          </select>
+
+        <p className={styles.stats}>
+          <span>
+            {t("replay.turnOf", {
+              turn: board.turn,
+              turns: replay.turns.length,
+            })}
+          </span>
+          <span>
+            {t("replay.pairsOf", {
+              found: board.pairsFound,
+              pairs: replay.size.cards / 2,
+            })}
+          </span>
+        </p>
+
+        <div className={styles.board}>
+          <ReplayBoard
+            size={replay.size}
+            layout={replay.layout}
+            board={board}
+            images={images}
+          />
+        </div>
+
+        {/* Read aloud on each step, but not while playing: it would never stop. */}
+        <p className={styles.caption} aria-live={playing ? "off" : "polite"}>
+          <Caption replay={replay} step={step} images={images} />
+        </p>
+
+        <label className={styles.scrub}>
+          <span>{t("replay.flipOf", { step, steps: total })}</span>
+          <input
+            type="range"
+            min={0}
+            max={total}
+            value={step}
+            onChange={(e) => go(Number(e.target.value))}
+            className={styles.range}
+          />
         </label>
       </div>
-
-      <label className={styles.scrub}>
-        <span>{t("replay.flipOf", { step, steps: total })}</span>
-        <input
-          type="range"
-          min={0}
-          max={total}
-          value={step}
-          onChange={(e) => go(Number(e.target.value))}
-          className={styles.range}
-        />
-      </label>
     </div>
   );
 }
 
 /** What just happened, in words. */
-function Caption({ replay, step, images }: { replay: Replay; step: number; images: Record<string, CardImage> }) {
+function Caption({
+  replay,
+  step,
+  images,
+}: {
+  replay: Replay;
+  step: number;
+  images: Record<string, CardImage>;
+}) {
   const t = useT();
   const flip = flipAt(replay, step);
-  if (!flip) return <>{t("replay.captionStart", { cards: replay.size.cards })}</>;
+  if (!flip)
+    return <>{t("replay.captionStart", { cards: replay.size.cards })}</>;
 
   const turn = Math.ceil(step / 2);
   const label = (pos: number) => images[replay.layout[pos - 1]].label;
-  const shown = t("replay.captionFlip", { turn, pos: flip.pos, label: label(flip.pos) });
+  const shown = t("replay.captionFlip", {
+    turn,
+    pos: flip.pos,
+    label: label(flip.pos),
+  });
   if (!flip.second) return <>{shown}</>;
 
   const other = flip.turn.first;
