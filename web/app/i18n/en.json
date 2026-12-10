@@ -158,6 +158,14 @@
     "games": "Games",
     "cards": "Cards",
     "how": "How it works",
-    "replay": "Replay"
+    "replay": "Replay",
+    "home": "Memory Arena: an AI evaluation you can watch"
+  },
+  "descriptions": {
+    "home": "An AI agent plays the memory card game, seeing each card only through a vision model. Every mistake is traced to one cause: vision, memory or strategy.",
+    "games": "Recorded games by a random bot and a perfect-memory bot on boards of 30, 50 and 100 cards. Step through any game one flip at a time.",
+    "cards": "The 50 images in the deck: mostly clearly different subjects, plus nine look-alike pairs, where vision mistakes happen.",
+    "how": "How one turn works, how each mistake is blamed on vision, memory or strategy, and what is built so far.",
+    "replay": "{player} on a board of {cards} cards: {turns} turns. A recorded game you can step through one flip at a time."
   }
 }

@@ -3,7 +3,7 @@ import { data, Link } from "react-router";
 import { MistakeTypes } from "~/components/MistakeTypes";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
-import { pageTitle } from "~/lib/meta";
+import { metaText, pageMeta, pageTitle } from "~/lib/meta";
 import page from "~/styles/page.module.css";
 
 import type { Route } from "./+types/how";
@@ -18,7 +18,12 @@ export function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ params }: Route.MetaArgs) {
-  return [{ title: pageTitle(params.lang, "titles.how") }];
+  return pageMeta({
+    lang: params.lang,
+    path: "how",
+    title: pageTitle(params.lang, "titles.how"),
+    description: metaText(params.lang, "descriptions.how"),
+  });
 }
 
 export default function How({ params }: Route.ComponentProps) {

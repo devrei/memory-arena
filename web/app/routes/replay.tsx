@@ -5,7 +5,7 @@ import { ReplayViewer } from "~/components/ReplayViewer";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
 import { readAnswerKey } from "~/lib/key.server";
-import { pageTitle } from "~/lib/meta";
+import { metaText, pageMeta, pageTitle } from "~/lib/meta";
 import { readReplay } from "~/lib/replays.server";
 
 import type { Route } from "./+types/replay";
@@ -27,8 +27,17 @@ export function loader({ params }: Route.LoaderArgs) {
   return { replay, images };
 }
 
-export function meta({ params }: Route.MetaArgs) {
-  return [{ title: pageTitle(params.lang, "titles.replay") }];
+// The game's own title, e.g. "Perfect-memory bot · 30 cards · Memory Arena".
+export function meta({ params, loaderData }: Route.MetaArgs) {
+  const r = loaderData?.replay;
+  if (!r) return [{ title: pageTitle(params.lang, "titles.replay") }];
+  const player = metaText(params.lang, `players.${r.player.name}`);
+  return pageMeta({
+    lang: params.lang,
+    path: `replays/${params.id}`,
+    title: pageTitle(params.lang, "replay.title", { player, cards: r.size.cards }),
+    description: metaText(params.lang, "descriptions.replay", { player, cards: r.size.cards, turns: r.turns.length }),
+  });
 }
 
 export default function ReplayPage({ loaderData, params }: Route.ComponentProps) {

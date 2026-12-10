@@ -3,7 +3,7 @@ import { data } from "react-router";
 import { GameList } from "~/components/GameList";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
-import { pageTitle } from "~/lib/meta";
+import { metaText, pageMeta, pageTitle } from "~/lib/meta";
 import { replaySummaries } from "~/lib/replays.server";
 import page from "~/styles/page.module.css";
 
@@ -15,7 +15,12 @@ export function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ params }: Route.MetaArgs) {
-  return [{ title: pageTitle(params.lang, "titles.games") }];
+  return pageMeta({
+    lang: params.lang,
+    path: "games",
+    title: pageTitle(params.lang, "titles.games"),
+    description: metaText(params.lang, "descriptions.games"),
+  });
 }
 
 export default function Games({ loaderData }: Route.ComponentProps) {

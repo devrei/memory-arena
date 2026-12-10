@@ -4,7 +4,7 @@ import { ImageSet } from "~/components/ImageSet";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
 import { readAnswerKey } from "~/lib/key.server";
-import { pageTitle } from "~/lib/meta";
+import { metaText, pageMeta, pageTitle } from "~/lib/meta";
 import page from "~/styles/page.module.css";
 
 import type { Route } from "./+types/cards";
@@ -15,7 +15,12 @@ export function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ params }: Route.MetaArgs) {
-  return [{ title: pageTitle(params.lang, "titles.cards") }];
+  return pageMeta({
+    lang: params.lang,
+    path: "cards",
+    title: pageTitle(params.lang, "titles.cards"),
+    description: metaText(params.lang, "descriptions.cards"),
+  });
 }
 
 export default function Cards({ loaderData }: Route.ComponentProps) {

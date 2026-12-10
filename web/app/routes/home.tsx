@@ -4,7 +4,7 @@ import { MistakeTypes } from "~/components/MistakeTypes";
 import { ScaleTable } from "~/components/ScaleTable";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
-import { pageTitle } from "~/lib/meta";
+import { metaText, pageMeta } from "~/lib/meta";
 import { replaySummaries } from "~/lib/replays.server";
 import page from "~/styles/page.module.css";
 
@@ -18,7 +18,12 @@ export function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ params }: Route.MetaArgs) {
-  return [{ title: pageTitle(params.lang) }];
+  return pageMeta({
+    lang: params.lang,
+    path: "",
+    title: metaText(params.lang, "titles.home"),
+    description: metaText(params.lang, "descriptions.home"),
+  });
 }
 
 export default function Home({ loaderData, params }: Route.ComponentProps) {

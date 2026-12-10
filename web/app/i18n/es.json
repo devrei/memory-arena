@@ -158,6 +158,14 @@
     "games": "Partidas",
     "cards": "Cartas",
     "how": "Cómo funciona",
-    "replay": "Repetición"
+    "replay": "Repetición",
+    "home": "Memory Arena: una evaluación de IA que puedes ver"
+  },
+  "descriptions": {
+    "home": "Un agente de IA juega memorama y solo ve cada carta a través de un modelo de visión. Cada error se atribuye a una sola causa: visión, memoria o estrategia.",
+    "games": "Partidas grabadas de un bot al azar y un bot de memoria perfecta en tableros de 30, 50 y 100 cartas. Revisa cualquier partida volteo por volteo.",
+    "cards": "Las 50 imágenes del mazo: casi todas claramente distintas, más nueve pares parecidos, que es donde la visión se equivoca.",
+    "how": "Cómo funciona un turno, cómo cada error se atribuye a la visión, la memoria o la estrategia, y lo que ya está hecho.",
+    "replay": "{player} en un tablero de {cards} cartas: {turns} turnos. Una partida grabada que puedes revisar volteo por volteo."
   }
 }
