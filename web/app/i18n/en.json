@@ -76,8 +76,6 @@
     "lead": "An AI agent plays the memory card game. It sees each card only through a vision model, and every mistake it makes is traced to one cause: vision, memory or strategy.",
     "watch": "Watch a game",
     "learn": "How it works",
-    "demoTitle": "Watch a game",
-    "demoLead": "The smallest board: 30 cards, 15 pairs. Press Next to flip one card at a time, or Play.",
     "scaleTitle": "The scale",
     "scaleLead": "Turns to clear each board, from recorded games. The random bot remembers nothing; the perfect-memory bot never forgets a card. Every AI agent will land somewhere between the two.",
     "mistakesTitle": "Three kinds of mistake",
