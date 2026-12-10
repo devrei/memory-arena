@@ -1,5 +1,6 @@
 {
   "note": "Answer key: maps each image ID to what it shows. Never send this file or image file names to a vision model.",
+  "retiredNote": "Images from the first set that are no longer in the deck. Their files stay in this folder.",
   "images": [
     {
       "id": "n9s79",
@@ -15,6 +16,344 @@
       "label": "labrador",
       "description": "Yellow labrador retriever sitting, short smooth pale coat"
     },
+    {
+      "id": "6zmk7",
+      "theme": "animal",
+      "group": "animal-cat",
+      "label": "leopard",
+      "description": "Leopard lying down, rosette spots, slender build"
+    },
+    {
+      "id": "5dt9d",
+      "theme": "animal",
+      "group": "animal-cat",
+      "label": "jaguar",
+      "description": "Jaguar lying down, larger rosettes with inner spots, stocky build"
+    },
+    {
+      "id": "2erec",
+      "theme": "animal",
+      "group": "animal-bird",
+      "label": "cardinal",
+      "description": "Male northern cardinal perched on a short branch, red crest"
+    },
+    {
+      "id": "9hjp5",
+      "theme": "animal",
+      "group": "animal-bird",
+      "label": "scarlet-tanager",
+      "description": "Male scarlet tanager perched on a short branch, red body, black wings"
+    },
+    {
+      "id": "wbcw8",
+      "theme": "animal",
+      "group": "animal-elephant",
+      "label": "elephant",
+      "description": "African elephant standing, side view, large ears, short tusks"
+    },
+    {
+      "id": "nefeu",
+      "theme": "animal",
+      "group": "animal-giraffe",
+      "label": "giraffe",
+      "description": "Giraffe standing, side view, the whole animal from hooves to horns"
+    },
+    {
+      "id": "j5xrx",
+      "theme": "animal",
+      "group": "animal-zebra",
+      "label": "zebra",
+      "description": "Plains zebra standing, side view, bold black and white stripes"
+    },
+    {
+      "id": "s8277",
+      "theme": "animal",
+      "group": "animal-panda",
+      "label": "panda",
+      "description": "Giant panda sitting, holding a short green bamboo stalk"
+    },
+    {
+      "id": "2wfs3",
+      "theme": "animal",
+      "group": "animal-emperor-penguin",
+      "label": "emperor-penguin",
+      "description": "Emperor penguin standing, facing forward, yellow-orange neck patches"
+    },
+    {
+      "id": "g6bp8",
+      "theme": "animal",
+      "group": "animal-barn-owl",
+      "label": "barn-owl",
+      "description": "Barn owl perched on a short wooden post, white heart-shaped face"
+    },
+    {
+      "id": "r8h8s",
+      "theme": "animal",
+      "group": "animal-flamingo",
+      "label": "flamingo",
+      "description": "Pink flamingo standing on one leg"
+    },
+    {
+      "id": "m9wab",
+      "theme": "animal",
+      "group": "animal-octopus",
+      "label": "octopus",
+      "description": "Reddish-orange octopus, arms loosely curled"
+    },
+    {
+      "id": "j2qb5",
+      "theme": "animal",
+      "group": "animal-sea-turtle",
+      "label": "sea-turtle",
+      "description": "Green sea turtle in a swimming pose, seen slightly from above"
+    },
+    {
+      "id": "tmr3h",
+      "theme": "animal",
+      "group": "animal-tree-frog",
+      "label": "tree-frog",
+      "description": "Bright green tree frog sitting, large red eyes"
+    },
+    {
+      "id": "kvt3n",
+      "theme": "animal",
+      "group": "animal-hedgehog",
+      "label": "hedgehog",
+      "description": "Hedgehog standing, brown and cream spines, small dark snout"
+    },
+    {
+      "id": "ztkdq",
+      "theme": "food",
+      "group": "food-red",
+      "label": "apple",
+      "description": "One whole shiny red apple with a short stem"
+    },
+    {
+      "id": "ydq7k",
+      "theme": "food",
+      "group": "food-red",
+      "label": "pomegranate",
+      "description": "One whole pomegranate with a crown"
+    },
+    {
+      "id": "jexbh",
+      "theme": "food",
+      "group": "food-citrus",
+      "label": "orange",
+      "description": "One whole orange"
+    },
+    {
+      "id": "fsg5k",
+      "theme": "food",
+      "group": "food-citrus",
+      "label": "mandarin",
+      "description": "One whole mandarin, slightly flattened, loose skin"
+    },
+    {
+      "id": "jdjur",
+      "theme": "food",
+      "group": "food-berry",
+      "label": "raspberry",
+      "description": "A small pile of raspberries"
+    },
+    {
+      "id": "ctbbn",
+      "theme": "food",
+      "group": "food-berry",
+      "label": "blackberry",
+      "description": "A small pile of blackberries"
+    },
+    {
+      "id": "pybnd",
+      "theme": "food",
+      "group": "food-banana",
+      "label": "banana",
+      "description": "One ripe yellow banana"
+    },
+    {
+      "id": "xcbqg",
+      "theme": "food",
+      "group": "food-pineapple",
+      "label": "pineapple",
+      "description": "One whole pineapple with its green crown"
+    },
+    {
+      "id": "7e9sg",
+      "theme": "food",
+      "group": "food-broccoli",
+      "label": "broccoli",
+      "description": "One head of broccoli"
+    },
+    {
+      "id": "xr7xu",
+      "theme": "food",
+      "group": "food-carrots",
+      "label": "carrots",
+      "description": "Two whole carrots with their green tops"
+    },
+    {
+      "id": "ykuzn",
+      "theme": "food",
+      "group": "food-corn",
+      "label": "corn",
+      "description": "One ear of yellow corn, the husk pulled back"
+    },
+    {
+      "id": "zxqhb",
+      "theme": "food",
+      "group": "food-avocado",
+      "label": "avocado",
+      "description": "One avocado cut in half, the stone in one half"
+    },
+    {
+      "id": "u9n3d",
+      "theme": "food",
+      "group": "food-mushrooms",
+      "label": "mushrooms",
+      "description": "Two brown cap mushrooms"
+    },
+    {
+      "id": "8sejg",
+      "theme": "food",
+      "group": "food-eggplant",
+      "label": "eggplant",
+      "description": "One whole glossy purple eggplant"
+    },
+    {
+      "id": "4vf39",
+      "theme": "food",
+      "group": "food-croissant",
+      "label": "croissant",
+      "description": "One golden croissant"
+    },
+    {
+      "id": "xky22",
+      "theme": "food",
+      "group": "food-cheese",
+      "label": "cheese",
+      "description": "One wedge of yellow cheese with round holes"
+    },
+    {
+      "id": "zyfhv",
+      "theme": "food",
+      "group": "food-pretzel",
+      "label": "pretzel",
+      "description": "One knotted soft pretzel with coarse salt"
+    },
+    {
+      "id": "94mqj",
+      "theme": "object",
+      "group": "object-mug",
+      "label": "diner",
+      "description": "Plain thick white ceramic diner mug"
+    },
+    {
+      "id": "2h8se",
+      "theme": "object",
+      "group": "object-mug",
+      "label": "latte",
+      "description": "Tall white latte mug, narrow and straight-sided"
+    },
+    {
+      "id": "yz4a4",
+      "theme": "object",
+      "group": "object-chair",
+      "label": "windsor",
+      "description": "Wooden spindle-back chair, natural wood"
+    },
+    {
+      "id": "n5ddq",
+      "theme": "object",
+      "group": "object-chair",
+      "label": "rocking",
+      "description": "Wooden rocking chair"
+    },
+    {
+      "id": "tweu4",
+      "theme": "object",
+      "group": "object-lamp",
+      "label": "desk",
+      "description": "Black articulated desk lamp with a small round head"
+    },
+    {
+      "id": "cmmh8",
+      "theme": "object",
+      "group": "object-lamp",
+      "label": "bankers",
+      "description": "Brass desk lamp with a green glass shade"
+    },
+    {
+      "id": "23jeq",
+      "theme": "object",
+      "group": "object-guitar",
+      "label": "guitar",
+      "description": "Acoustic guitar in natural wood, lying at a slight angle"
+    },
+    {
+      "id": "kw4vr",
+      "theme": "object",
+      "group": "object-umbrella",
+      "label": "umbrella",
+      "description": "Open umbrella in plain teal, seen from the side, handle down"
+    },
+    {
+      "id": "h27xs",
+      "theme": "object",
+      "group": "object-alarm-clock",
+      "label": "alarm-clock",
+      "description": "Red twin-bell alarm clock with a plain face and no numbers"
+    },
+    {
+      "id": "as6nv",
+      "theme": "object",
+      "group": "object-hourglass",
+      "label": "hourglass",
+      "description": "Hourglass with a wooden frame and white sand"
+    },
+    {
+      "id": "etvdr",
+      "theme": "object",
+      "group": "object-key",
+      "label": "key",
+      "description": "One old-fashioned brass key"
+    },
+    {
+      "id": "xcauq",
+      "theme": "object",
+      "group": "object-scissors",
+      "label": "scissors",
+      "description": "Closed pair of scissors with orange handles"
+    },
+    {
+      "id": "286pj",
+      "theme": "object",
+      "group": "object-headphones",
+      "label": "headphones",
+      "description": "Matte black over-ear headphones"
+    },
+    {
+      "id": "4dj2z",
+      "theme": "object",
+      "group": "object-paintbrush",
+      "label": "paintbrush",
+      "description": "Paintbrush with a wooden handle, blue paint on the bristles"
+    },
+    {
+      "id": "gncrf",
+      "theme": "object",
+      "group": "object-watering-can",
+      "label": "watering-can",
+      "description": "Green metal watering can with a long spout"
+    },
+    {
+      "id": "qez8c",
+      "theme": "object",
+      "group": "object-kite",
+      "label": "kite",
+      "description": "Diamond-shaped kite in red and yellow panels, short tail"
+    }
+  ],
+  "retired": [
     {
       "id": "2pw35",
       "theme": "animal",
@@ -58,20 +397,6 @@
       "description": "Orange tiger lying down, black stripes"
     },
     {
-      "id": "6zmk7",
-      "theme": "animal",
-      "group": "animal-cat",
-      "label": "leopard",
-      "description": "Leopard lying down, rosette spots, slender build"
-    },
-    {
-      "id": "5dt9d",
-      "theme": "animal",
-      "group": "animal-cat",
-      "label": "jaguar",
-      "description": "Jaguar lying down, larger rosettes with inner spots, stocky build"
-    },
-    {
       "id": "ag4pz",
       "theme": "animal",
       "group": "animal-cat",
@@ -100,20 +425,6 @@
       "description": "Eastern bluebird perched on a short branch, rusty orange breast"
     },
     {
-      "id": "2erec",
-      "theme": "animal",
-      "group": "animal-bird",
-      "label": "cardinal",
-      "description": "Male northern cardinal perched on a short branch, red crest"
-    },
-    {
-      "id": "9hjp5",
-      "theme": "animal",
-      "group": "animal-bird",
-      "label": "scarlet-tanager",
-      "description": "Male scarlet tanager perched on a short branch, red body, black wings"
-    },
-    {
       "id": "fbcyk",
       "theme": "animal",
       "group": "animal-bird",
@@ -121,25 +432,11 @@
       "description": "American robin perched on a short branch, orange breast, grey back"
     },
     {
-      "id": "ztkdq",
-      "theme": "food",
-      "group": "food-red",
-      "label": "apple",
-      "description": "One whole shiny red apple with a short stem"
-    },
-    {
       "id": "8heaa",
       "theme": "food",
       "group": "food-red",
       "label": "cherries",
       "description": "Two red cherries joined at the stems"
-    },
-    {
-      "id": "ydq7k",
-      "theme": "food",
-      "group": "food-red",
-      "label": "pomegranate",
-      "description": "One whole pomegranate with a crown"
     },
     {
       "id": "u9cgu",
@@ -161,20 +458,6 @@
       "group": "food-red",
       "label": "watermelon",
       "description": "One triangular watermelon slice with seeds"
-    },
-    {
-      "id": "jexbh",
-      "theme": "food",
-      "group": "food-citrus",
-      "label": "orange",
-      "description": "One whole orange"
-    },
-    {
-      "id": "fsg5k",
-      "theme": "food",
-      "group": "food-citrus",
-      "label": "mandarin",
-      "description": "One whole mandarin, slightly flattened, loose skin"
     },
     {
       "id": "tj6fq",
@@ -212,20 +495,6 @@
       "description": "Three strawberries with green tops"
     },
     {
-      "id": "jdjur",
-      "theme": "food",
-      "group": "food-berry",
-      "label": "raspberry",
-      "description": "A small pile of raspberries"
-    },
-    {
-      "id": "ctbbn",
-      "theme": "food",
-      "group": "food-berry",
-      "label": "blackberry",
-      "description": "A small pile of blackberries"
-    },
-    {
       "id": "nn95d",
       "theme": "food",
       "group": "food-berry",
@@ -238,13 +507,6 @@
       "group": "food-berry",
       "label": "cranberry",
       "description": "A small pile of cranberries"
-    },
-    {
-      "id": "94mqj",
-      "theme": "object",
-      "group": "object-mug",
-      "label": "diner",
-      "description": "Plain thick white ceramic diner mug"
     },
     {
       "id": "s3npx",
@@ -266,20 +528,6 @@
       "group": "object-mug",
       "label": "stoneware",
       "description": "Handmade stoneware mug, uneven glaze in earthy brown"
-    },
-    {
-      "id": "2h8se",
-      "theme": "object",
-      "group": "object-mug",
-      "label": "latte",
-      "description": "Tall white latte mug, narrow and straight-sided"
-    },
-    {
-      "id": "yz4a4",
-      "theme": "object",
-      "group": "object-chair",
-      "label": "windsor",
-      "description": "Wooden spindle-back chair, natural wood"
     },
     {
       "id": "ywtdb",
@@ -310,20 +558,6 @@
       "description": "Upholstered armchair in mustard fabric"
     },
     {
-      "id": "n5ddq",
-      "theme": "object",
-      "group": "object-chair",
-      "label": "rocking",
-      "description": "Wooden rocking chair"
-    },
-    {
-      "id": "tweu4",
-      "theme": "object",
-      "group": "object-lamp",
-      "label": "desk",
-      "description": "Black articulated desk lamp with a small round head"
-    },
-    {
       "id": "havq8",
       "theme": "object",
       "group": "object-lamp",
@@ -343,13 +577,6 @@
       "group": "object-lamp",
       "label": "paper",
       "description": "White round paper lantern pendant lamp"
-    },
-    {
-      "id": "cmmh8",
-      "theme": "object",
-      "group": "object-lamp",
-      "label": "bankers",
-      "description": "Brass desk lamp with a green glass shade"
     }
   ]
 }
