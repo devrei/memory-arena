@@ -23,19 +23,6 @@ import (
 	"memory-arena/vision"
 )
 
-// Result is one image and what vision made of it.
-type Result struct {
-	Image string `json:"image"`
-	vision.Seen
-}
-
-// Run is one recorded run of the vision step.
-type Run struct {
-	RecordedAt string   `json:"recordedAt"`
-	Models     string   `json:"models"`
-	Results    []Result `json:"results"`
-}
-
 func main() {
 	envPath := flag.String("env", "../.env", "settings file with the Roboflow key")
 	ledgerPath := flag.String("ledger", "../data/roboflow-ledger.json", "credit ledger")
@@ -83,7 +70,7 @@ func run(envPath, ledgerPath, keyPath, imagesDir, outDir, one string, all bool) 
 	}
 
 	client := vision.NewClient(cfg, ledger)
-	out := Run{
+	out := vision.Run{
 		RecordedAt: time.Now().Format(time.DateOnly),
 		Models:     "roboflow serverless · CLIP ViT-B-32 + Florence-2 base, detailed caption",
 	}
@@ -98,7 +85,7 @@ func run(envPath, ledgerPath, keyPath, imagesDir, outDir, one string, all bool) 
 			_ = save(outDir, out)
 			return fmt.Errorf("image %d of %d: %w", i+1, len(ids), err)
 		}
-		out.Results = append(out.Results, Result{Image: id, Seen: seen})
+		out.Results = append(out.Results, vision.Result{Image: id, Seen: seen})
 		fmt.Fprintf(os.Stderr, "%2d/%d %s: %s\n", i+1, len(ids), id, seen.Caption)
 	}
 	if err := save(outDir, out); err != nil {
@@ -108,7 +95,7 @@ func run(envPath, ledgerPath, keyPath, imagesDir, outDir, one string, all bool) 
 	return nil
 }
 
-func save(dir string, r Run) error {
+func save(dir string, r vision.Run) error {
 	if len(r.Results) == 0 {
 		return nil
 	}
