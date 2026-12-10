@@ -42,8 +42,11 @@
   fill: var(--card-back);
 }
 
+/* The face-up card: cream with a green edge, so it reads in both themes. */
 .markUp {
-  fill: var(--accent);
+  fill: var(--card-number);
+  stroke: var(--card-back);
+  stroke-width: 1.5;
 }
 
 .nav {

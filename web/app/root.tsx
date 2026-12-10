@@ -10,6 +10,12 @@ import { useLocale } from "./i18n/useT";
 // With no choice saved, tokens.css follows the device's light or dark setting.
 const themeScript = `try{var t=localStorage.getItem("memory.theme");if(t==="light"||t==="night")document.documentElement.dataset.theme=t}catch(e){}`;
 
+// The card mark as the tab icon. BASE_URL keeps it working under
+// /memory-arena/ on GitHub Pages.
+export const links: Route.LinksFunction = () => [
+  { rel: "icon", type: "image/svg+xml", href: `${import.meta.env.BASE_URL}favicon.svg` },
+];
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
   return (
