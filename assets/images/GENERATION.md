@@ -654,3 +654,422 @@ Constraints: Keep the same generic white moulded-plastic shell seat, same three-
 - `ywtdb` has four independent plain straight wooden legs with no wire or metal cross-bracing.
 - No extra subjects, busy backgrounds, readable text, numbers, logos, brand names, or watermarks were observed.
 
+## Second run: replacement deck subjects
+
+### Run information
+
+- Date: 2026-12-10
+- Tool: OpenAI built-in `image_gen` image-generation tool
+- Model: provider-managed built-in image model; the tool did not expose a model identifier
+- Output: 32 new square PNG files, each normalized to 1024×1024
+- Style workflow: the existing `n9s79.png` golden retriever was attached to every request as the style, background, and lighting reference.
+- QA workflow: every new image was visually inspected by category for subject identity, required quantity, full framing, grey studio background, text/branding, and distinguishability from the 18 kept look-alike images and the other new subjects.
+
+### Batch progress
+
+| Batch | Result | Images |
+|---|---|---|
+| Animals | Complete (11/32) | `wbcw8` through `kvt3n` |
+| Food | Complete (22/32) | `pybnd` through `zyfhv` |
+| Everyday objects | Complete (32/32) | `23jeq` through `qez8c` |
+| Final QA | Pass (32/32) | No redraws required |
+
+### Exact prompts
+
+#### wbcw8
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: African elephant standing, side view, large ears, short tusks
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Show the whole elephant from feet to top of ears and the full tail, clean side profile. Exactly one adult elephant. No vegetation, rocks, scenery, harness, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### nefeu
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Giraffe standing, side view, the whole animal from hooves to horns
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Show the entire giraffe with all four hooves, long legs, full neck, head and ossicones visible, clean side profile. Exactly one adult giraffe. No vegetation, rocks, scenery, harness, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### j5xrx
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Plains zebra standing, side view, bold black and white stripes
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Show the whole zebra from hooves to ears and the full tail, clean side profile. Exactly one adult plains zebra with realistic stripe pattern. No vegetation, rocks, scenery, harness, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### s8277
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Giant panda sitting, holding a short green bamboo stalk
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Show the whole seated panda, exactly one animal holding exactly one short plain green bamboo stalk between its front paws. No extra bamboo, leaves, rocks, scenery, food, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### 2wfs3
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Emperor penguin standing, facing forward, yellow-orange neck patches
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Show the whole emperor penguin from feet to top of head, standing upright and facing directly forward. Exactly one adult penguin with clear yellow-orange neck patches. No snow, ice, water, rocks, scenery, eggs, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### g6bp8
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Barn owl perched on a short wooden post, white heart-shaped face
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one barn owl perched on exactly one short plain wooden post, facing forward with the whole bird, feet and post visible. White heart-shaped facial disc clearly defined. No branch, leaves, nest, scenery, rodents, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### r8h8s
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Pink flamingo standing on one leg
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Show the whole flamingo from the visible foot to the head, exactly one pink flamingo standing naturally on one leg with the other leg tucked up. Long neck and full body visible. No water, plants, rocks, scenery, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### m9wab
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Reddish-orange octopus, arms loosely curled
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one realistic reddish-orange octopus resting in a natural upright pose with all eight arms visible and loosely curled as one connected animal. No water scene, rocks, coral, sand, bubbles, container, food, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### j2qb5
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Green sea turtle in a swimming pose, seen slightly from above
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one green sea turtle in a natural swimming pose viewed slightly from above, with full shell, head, four flippers and tail visible. Isolated studio presentation as though suspended, with a subtle grounding shadow only. No water scene, bubbles, sand, rocks, coral, plants, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### tmr3h
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Bright green tree frog sitting, large red eyes
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one bright green red-eyed tree frog sitting naturally, full body and all four feet visible, facing slightly left. Large vivid red eyes clearly visible. No branch, leaf, plant, water, rocks, insects, scenery, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### kvt3n
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Hedgehog standing, brown and cream spines, small dark snout
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one small hedgehog standing in side three-quarter view, whole body and all feet visible, with brown-and-cream spines and a small dark snout. No leaves, grass, logs, food, scenery, accessories, or other animals. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic anatomy and natural colours; no text, labels, logos, or watermark.
+```
+
+#### pybnd
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One ripe yellow banana (a single banana, not a bunch)
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one whole ripe yellow banana, gently curved, fresh and unpeeled, with both ends visible. Three-quarter tabletop view. No second banana, bunch, cut pieces, leaves, plate, container, stickers, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### xcbqg
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One whole pineapple with its green crown
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one whole ripe pineapple standing upright, golden textured skin and its complete natural green leaf crown visible. No cut pieces, second fruit, plate, container, stickers, leaves on the floor, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### 7e9sg
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One head of broccoli
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one fresh whole head of broccoli standing naturally, dense dark-green florets and one short thick pale-green stalk visible. No loose florets, second head, plate, container, leaves, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### xr7xu
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Two whole carrots with their green tops
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly two whole orange carrots presented together as one grouped subject, both carrots fully visible with their attached leafy green tops. No third carrot, cut pieces, soil, plate, container, or other food. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### ykuzn
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One ear of yellow corn, the husk pulled back
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one whole ear of ripe yellow corn angled slightly upright, kernels fully visible and its own green husk neatly pulled back but still attached. No second cob, loose kernels, plate, container, other vegetables, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### zxqhb
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One avocado cut in half, the stone in one half
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one avocado cut into exactly two matching halves presented together as one subject, creamy green flesh visible, with one brown stone in exactly one half and an empty stone cavity in the other. No whole avocado, extra pieces, plate, leaves, container, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### u9n3d
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Two brown cap mushrooms
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly two whole brown cap mushrooms standing together as one grouped subject, both complete pale stems and rounded brown caps visible. No third mushroom, cut pieces, soil, moss, plate, container, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### 8sejg
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One whole glossy purple eggplant
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one whole glossy deep-purple eggplant, fresh and uncut, with its attached green calyx and short stem visible. Three-quarter tabletop view. No second eggplant, cut pieces, leaves, plate, container, stickers, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### 4vf39
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One golden croissant
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one plain golden-brown butter croissant, whole and uncut, crescent shape with clearly layered flaky pastry. Three-quarter tabletop view. No second pastry, crumbs scattered around, plate, napkin, container, garnish, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### xky22
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One wedge of yellow cheese with round holes
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one triangular wedge of firm yellow cheese with several clearly visible round holes, whole and unwrapped. Three-quarter tabletop view. No second piece, slices, rind label, plate, knife, container, crackers, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### zyfhv
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One knotted soft pretzel with coarse salt
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one whole knotted soft pretzel, warm golden-brown baked surface with a small amount of coarse white salt, classic symmetrical pretzel shape. No second pretzel, loose salt pile, plate, napkin, dip, container, or props. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural colour and texture; no text, labels, logos, or watermark.
+```
+
+#### 23jeq
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Acoustic guitar in natural wood, lying at a slight angle
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one complete generic six-string acoustic guitar in natural warm wood, shown end to end at a slight diagonal with body, neck, tuning pegs and strings fully visible. No case, stand, strap, pick, sheet music, brand marks, decorative text, or other instruments. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+#### kw4vr
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Open umbrella in plain teal, seen from the side, handle down
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one fully open plain teal umbrella viewed from the side, complete canopy, shaft and simple curved handle visible, handle pointing downward. Generic unbranded design. No person, hand, rain, water, stand, scenery, pattern, text, or other objects. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+#### h27xs
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Red twin-bell alarm clock with a plain face and no numbers
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one generic old-fashioned red twin-bell alarm clock standing upright, with two bells, feet and hands visible. The clock face must be completely plain with no numbers, letters, words, logos, tick marks, or symbols. No second clock, table props, cord, or scenery. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+#### as6nv
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Hourglass with a wooden frame and white sand
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one complete generic hourglass standing upright, simple natural wooden frame, two clear glass bulbs, and white sand visibly gathered in the lower bulb with a small stream through the centre. No numbers, text, markings, extra hourglass, books, table props, or scenery. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+#### etvdr
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: One old-fashioned brass key
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one complete generic old-fashioned brass key lying at a slight diagonal, with one ornate rounded bow, long shaft and simple teeth fully visible. No keyring, chain, lock, second key, engraved letters, symbols, table props, or scenery. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+#### xcauq
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Closed pair of scissors with orange handles
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one generic pair of scissors lying flat at a slight diagonal, two stainless-steel blades completely closed together and two plain orange handle loops visible. No open blades, second scissors, paper, thread, brand marks, text, or other objects. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+#### 286pj
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Matte black over-ear headphones, no logos
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one complete pair of generic matte-black over-ear headphones standing in a clean three-quarter view, full headband and two padded earcups visible. No cable, case, stand, device, controls with symbols, logos, text, brand styling, or other objects. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+#### 4dj2z
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Artist's paintbrush with a wooden handle, blue paint on the bristles
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one generic artist's flat paintbrush lying at a slight diagonal, complete natural wooden handle, plain metal ferrule and bristles tipped with a small amount of vivid blue paint. No second brush, paint tube, palette, paint pot, loose paint marks, letters, numbers, or other objects. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+#### gncrf
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Green metal watering can with a long spout
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one generic green-painted metal watering can standing in three-quarter side view, complete body, top handle, long narrow spout and plain round sprinkler rose visible. No flowers, plants, water stream, tools, decorative text, logos, or other objects. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+#### qez8c
+
+```text
+Studio photograph of a single subject, centred, filling about two thirds of the frame.
+Square image, 1024×1024. Plain soft light-grey background, soft even lighting, gentle shadow under the subject.
+Realistic, sharp, natural colours. One subject only.
+No text, letters, numbers, logos, brand names, watermarks, people or hands.
+Subject: Diamond-shaped kite in red and yellow panels, short tail, no string
+
+Match the style, background and lighting of the attached image exactly. Use case: photorealistic-natural. Asset type: memory-card game image. Composition/framing: Exactly one complete generic diamond-shaped kite shown front-on as a studio object, divided into plain red and yellow colour panels, with exactly one short simple ribbon tail attached at the bottom. No flying line or string, spool, person, hand, sky, clouds, scenery, letters, symbols, logos, or other objects. Centered, occupying about two thirds of the square frame. Constraints: clean seamless soft light-grey studio backdrop; one gentle floor shadow; realistic natural material texture and colour; no text, labels, logos, trademarks, or watermark; do not copy any real product or famous designer object.
+```
+
+### Redos
+
+None. All 32 first-pass images met the requested subject, quantity, background, framing, no-text/no-branding, and deck-distinguishability checks.
+
+### Final QA result
+
+- 32/32 requested new PNG files are present.
+- 32/32 final files are 1024×1024.
+- The 18 kept look-alike images were not regenerated or changed.
+- Required quantities pass: one banana, two carrots, two avocado halves with one stone, two mushrooms, one bamboo stalk, one owl post, one-legged flamingo pose, and one kite with a short tail and no flying string.
+- The alarm clock has a plain face with hands but no numbers, letters, words, tick marks, or symbols.
+- The guitar, umbrella, hourglass, key, scissors, headphones, paintbrush, watering can, and kite are generic and unbranded.
+- No extra subjects, busy backgrounds, readable text, numbers, logos, brand names, or watermarks were observed.

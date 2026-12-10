@@ -2,14 +2,21 @@
 
 50 unique images for a 100-card memory game (each image appears twice).
 Save each one in this folder as `<ID>.png`, using the random IDs in the tables below
-(for example `n9s79.png`). The IDs say nothing about the picture on purpose:
+(for example `wbcw8.png`). The IDs say nothing about the picture on purpose:
 a file name must never give the answer away. What each ID shows is recorded in
 `images.json`, the answer key.
 
-The images are grouped into look-alike sets on purpose: telling a golden
-retriever from a labrador is where vision models start to fail, and that is
-what the game measures. Make look-alikes in a group genuinely similar (same
-angle, similar size and lighting) but still distinguishable to a careful person.
+## What the deck is made of
+
+Like a real memory game, most images are clearly different subjects: an
+elephant, a pineapple, a guitar. A small part of the deck is harder on
+purpose: **9 look-alike pairs** (golden retriever and labrador, orange and
+mandarin…). Telling those apart is where vision models start to fail, so the
+results can be split into "different subjects" and "look-alikes".
+
+- **18 images are kept** from the first set: the 9 look-alike pairs below.
+  They already exist. Do not make them again.
+- **32 images are new.** Make these, and only these.
 
 ## Style prompt (paste first, every time)
 
@@ -20,80 +27,88 @@ angle, similar size and lighting) but still distinguishable to a careful person.
 > Subject: [SUBJECT DESCRIPTION]
 
 Tips:
-- Make `n9s79` (the golden retriever) first. Once it looks right, attach it to every later request with "Match the style, background and lighting of the attached image exactly".
-- Within a group, use the same viewpoint for every subject (for example all dogs sitting, facing slightly left).
+- Attach the existing `n9s79.png` (the golden retriever) to every request
+  with "Match the style, background and lighting of the attached image
+  exactly", so the new images match the 18 kept ones.
+- Show the whole subject: a giraffe's head and legs, a guitar end to end.
 - Do not copy any real product, brand or famous designer piece; describe generic designs only.
-- Reject an image with text, a second subject, a busy background, or one that could be mistaken for another image in its group by a careful person.
+- Reject an image with text or numbers, a second subject, a busy
+  background, or one that a careful person could mistake for **any other
+  image in the deck**, kept or new. Only the 9 pairs may look alike.
 
-## Images
+## New images to make (32)
 
-### Animals (17)
-
-| ID | Subject description |
-|---|---|
-| n9s79 | Golden retriever sitting, long wavy golden coat |
-| 4jk26 | Yellow labrador retriever sitting, short smooth pale coat |
-| 2pw35 | Red shiba inu sitting, curled tail, cream cheeks |
-| qhwu4 | Red and white corgi sitting, short legs, large upright ears |
-| ynbuu | Grey and white husky sitting, blue eyes |
-| q7pjg | Grey and white malamute sitting, brown eyes, heavier build |
-| cmzdx | Adult male lion lying down, full mane |
-| bfc65 | Orange tiger lying down, black stripes |
-| 6zmk7 | Leopard lying down, rosette spots, slender build |
-| 5dt9d | Jaguar lying down, larger rosettes with inner spots, stocky build |
-| ag4pz | Cheetah lying down, solid round spots, black tear lines |
-| 49v33 | Snow leopard lying down, pale grey coat, thick tail |
-| tkbtd | Blue jay perched on a short branch, crest raised |
-| 5gf3d | Eastern bluebird perched on a short branch, rusty orange breast |
-| 2erec | Male northern cardinal perched on a short branch, red crest |
-| 9hjp5 | Male scarlet tanager perched on a short branch, red body, black wings |
-| fbcyk | American robin perched on a short branch, orange breast, grey back |
-
-### Fruit and vegetables (17)
+### Animals (11)
 
 | ID | Subject description |
 |---|---|
-| ztkdq | One whole shiny red apple with a short stem |
-| 8heaa | Two red cherries joined at the stems |
-| ydq7k | One whole pomegranate with a crown |
-| u9cgu | One whole dark red plum |
-| c45qn | A small bunch of red grapes |
-| 948m8 | One triangular watermelon slice with seeds |
-| jexbh | One whole orange |
-| fsg5k | One whole mandarin, slightly flattened, loose skin |
-| tj6fq | One whole lemon |
-| pyu8d | One whole lime |
-| espkb | One whole pink grapefruit, larger, slightly blushed skin |
-| kxssa | Three small oval kumquats |
-| xqgxw | Three strawberries with green tops |
-| jdjur | A small pile of raspberries |
-| ctbbn | A small pile of blackberries |
-| nn95d | A small pile of blueberries |
-| 9fpyq | A small pile of cranberries |
+| wbcw8 | African elephant standing, side view, large ears, short tusks |
+| nefeu | Giraffe standing, side view, the whole animal from hooves to horns |
+| j5xrx | Plains zebra standing, side view, bold black and white stripes |
+| s8277 | Giant panda sitting, holding a short green bamboo stalk |
+| 2wfs3 | Emperor penguin standing, facing forward, yellow-orange neck patches |
+| g6bp8 | Barn owl perched on a short wooden post, white heart-shaped face |
+| r8h8s | Pink flamingo standing on one leg |
+| m9wab | Reddish-orange octopus, arms loosely curled |
+| j2qb5 | Green sea turtle in a swimming pose, seen slightly from above |
+| tmr3h | Bright green tree frog sitting, large red eyes |
+| kvt3n | Hedgehog standing, brown and cream spines, small dark snout |
 
-### Everyday objects (16)
+### Fruit, vegetables and food (11)
 
 | ID | Subject description |
 |---|---|
-| 94mqj | Plain thick white ceramic diner mug |
-| s3npx | White speckled enamel camping mug with a dark rim |
-| 5k3vu | Clear glass mug, empty |
-| ndwnm | Handmade stoneware mug, uneven glaze in earthy brown |
-| 2h8se | Tall white latte mug, narrow and straight-sided |
-| yz4a4 | Wooden spindle-back chair, natural wood |
-| ywtdb | Moulded plastic shell chair in white on thin wooden legs (generic design) |
-| xgntr | Black mesh office chair on wheels |
-| qnvzg | Grey metal folding chair |
-| s3e3a | Upholstered armchair in mustard fabric |
-| n5ddq | Wooden rocking chair |
-| tweu4 | Black articulated desk lamp with a small round head |
-| havq8 | Table lamp with a ceramic base and a white fabric drum shade |
-| gfxa5 | Floor lamp with a tall curved arc and a metal dome shade |
-| wxd7c | White round paper lantern pendant lamp |
-| cmmh8 | Brass desk lamp with a green glass shade |
+| pybnd | One ripe yellow banana (a single banana, not a bunch) |
+| xcbqg | One whole pineapple with its green crown |
+| 7e9sg | One head of broccoli |
+| xr7xu | Two whole carrots with their green tops |
+| ykuzn | One ear of yellow corn, the husk pulled back |
+| zxqhb | One avocado cut in half, the stone in one half |
+| u9n3d | Two brown cap mushrooms |
+| 8sejg | One whole glossy purple eggplant |
+| 4vf39 | One golden croissant |
+| xky22 | One wedge of yellow cheese with round holes |
+| zyfhv | One knotted soft pretzel with coarse salt |
+
+### Everyday objects (10)
+
+| ID | Subject description |
+|---|---|
+| 23jeq | Acoustic guitar in natural wood, lying at a slight angle |
+| kw4vr | Open umbrella in plain teal, seen from the side, handle down |
+| h27xs | Red twin-bell alarm clock with a plain face and no numbers |
+| as6nv | Hourglass with a wooden frame and white sand |
+| etvdr | One old-fashioned brass key |
+| xcauq | Closed pair of scissors with orange handles |
+| 286pj | Matte black over-ear headphones, no logos |
+| 4dj2z | Artist's paintbrush with a wooden handle, blue paint on the bristles |
+| gncrf | Green metal watering can with a long spout |
+| qez8c | Diamond-shaped kite in red and yellow panels, short tail, no string |
+
+## Kept from the first set (already made: do not regenerate)
+
+These 9 pairs are the look-alikes. They are listed so you can check that no
+new image resembles them.
+
+| Pair | IDs | Subjects |
+|---|---|---|
+| Dogs | n9s79, 4jk26 | Golden retriever sitting; yellow labrador sitting |
+| Big cats | 6zmk7, 5dt9d | Leopard lying down; jaguar lying down |
+| Red birds | 2erec, 9hjp5 | Northern cardinal; scarlet tanager |
+| Red fruit | ztkdq, ydq7k | Red apple; pomegranate |
+| Citrus | jexbh, fsg5k | Orange; mandarin |
+| Berries | jdjur, ctbbn | Raspberries; blackberries |
+| White mugs | 94mqj, 2h8se | Thick diner mug; tall latte mug |
+| Wooden chairs | yz4a4, n5ddq | Spindle-back chair; rocking chair |
+| Desk lamps | tweu4, cmmh8 | Black articulated desk lamp; brass lamp with green glass shade |
+
+The other 32 images of the first set stay in this folder but are no longer
+in the deck. Do not delete, rename or change them.
 
 ## Record keeping
 
-Also write `GENERATION.md` in this folder: the tool and model, the date (no
-location or timezone), the exact prompt used for each image, and which images
-were redone and why. Do not change any other files.
+Add a new section at the end of `GENERATION.md` for this run: the tool and
+model, the date (no location or timezone), the exact prompt used for each
+new image, and which images were redone and why. Do not change the record of
+the first run, and do not change any file other than `GENERATION.md` and the
+32 new images.
