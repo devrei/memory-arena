@@ -65,3 +65,16 @@ func TestAnEditedReplayFails(t *testing.T) {
 		}
 	}
 }
+
+func TestSlug(t *testing.T) {
+	for in, want := range map[string]string{
+		"perfect-memory":  "perfect-memory",
+		"random":          "random",
+		"gpt-oss:20b":     "gpt-oss-20b",
+		"Claude Opus 5.5": "claude-opus-5-5",
+	} {
+		if got := replay.Slug(in); got != want {
+			t.Errorf("Slug(%q) = %q, want %q", in, got, want)
+		}
+	}
+}

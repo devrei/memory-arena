@@ -10,6 +10,7 @@ package replay
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 
 	"memory-arena/game"
 )
@@ -17,10 +18,20 @@ import (
 // Format is bumped whenever the file layout changes.
 const Format = 1
 
-// Player says who played. Kind is "bot" for the players with no AI.
+// Player says who played. Kind is "bot" for the players with no AI, and
+// "agent" for an AI model, whose Name is the model ("gpt-oss:20b").
 type Player struct {
 	Kind string `json:"kind"`
 	Name string `json:"name"`
+}
+
+// Vision is what the vision model said about each picture in the game, so a
+// viewer can show what the player was told on every flip. Only an AI player
+// is told captions; the bots read the truth.
+type Vision struct {
+	Models     string            `json:"models"`
+	RecordedAt string            `json:"recordedAt"`
+	Captions   map[string]string `json:"captions"` // image id -> caption
 }
 
 // Replay is one finished game.
@@ -32,11 +43,33 @@ type Replay struct {
 	Size       game.Size   `json:"size"`
 	Layout     []string    `json:"layout"` // image id at each position, from 1
 	Turns      []game.Turn `json:"turns"`
+	Vision     *Vision     `json:"vision,omitempty"`
 }
 
-// ID names the file: who played, on which board, with which seed.
+// ID names the file: who played, on which board, with which seed. A model
+// name such as "gpt-oss:20b" becomes "gpt-oss-20b", safe in a file name and
+// a web address.
 func (r Replay) ID() string {
-	return fmt.Sprintf("%s-%d-seed%d", r.Player.Name, r.Size.Cards, r.Seed)
+	return fmt.Sprintf("%s-%d-seed%d", Slug(r.Player.Name), r.Size.Cards, r.Seed)
+}
+
+// Slug keeps lower-case letters and digits and turns every other run of
+// characters into one hyphen.
+func Slug(name string) string {
+	var b strings.Builder
+	gap := false
+	for _, c := range strings.ToLower(name) {
+		if c >= 'a' && c <= 'z' || c >= '0' && c <= '9' {
+			if gap && b.Len() > 0 {
+				b.WriteByte('-')
+			}
+			b.WriteRune(c)
+			gap = false
+			continue
+		}
+		gap = true
+	}
+	return b.String()
 }
 
 // Check plays every turn again through the rules and confirms the file
@@ -71,6 +104,13 @@ func Check(r Replay) error {
 	}
 	if !g.Over() {
 		return fmt.Errorf("the game stops before every pair is found")
+	}
+	if r.Vision != nil {
+		for _, id := range r.Layout {
+			if r.Vision.Captions[id] == "" {
+				return fmt.Errorf("vision has no caption for a card on the board")
+			}
+		}
 	}
 	return nil
 }
