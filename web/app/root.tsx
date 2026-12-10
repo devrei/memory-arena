@@ -12,7 +12,9 @@ const themeScript = `try{var t=localStorage.getItem("memory.theme");if(t==="ligh
 export function Layout({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
   return (
-    <html lang={locale}>
+    // The theme script below sets data-theme before React loads, so the
+    // page's <html> can differ from the prerendered one on purpose.
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
