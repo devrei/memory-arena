@@ -58,6 +58,9 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
   return (
     <main style={{ padding: "var(--space-6)" }}>
+      {/* React moves these into <head>. An error page is never listed. */}
+      <title>{message}</title>
+      <meta name="robots" content="noindex" />
       <h1>{message}</h1>
       <p>{details}</p>
     </main>
