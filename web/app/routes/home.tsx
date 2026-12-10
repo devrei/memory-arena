@@ -2,6 +2,7 @@ import { data, Link } from "react-router";
 
 import { MistakeTypes } from "~/components/MistakeTypes";
 import { ScaleTable } from "~/components/ScaleTable";
+import { ShareButton } from "~/components/ShareButton";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
 import { metaText, pageMeta } from "~/lib/meta";
@@ -42,6 +43,7 @@ export default function Home({ loaderData, params }: Route.ComponentProps) {
           <Link to={`/${params.lang}/how`} className={styles.secondary}>
             {t("landing.learn")}
           </Link>
+          <ShareButton title={t("meta.title")} />
         </div>
       </section>
 

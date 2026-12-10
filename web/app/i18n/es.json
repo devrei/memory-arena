@@ -167,5 +167,10 @@
     "cards": "Las 50 imágenes del mazo: casi todas claramente distintas, más nueve pares parecidos, que es donde la visión se equivoca.",
     "how": "Cómo funciona un turno, cómo cada error se atribuye a la visión, la memoria o la estrategia, y lo que ya está hecho.",
     "replay": "{player} en un tablero de {cards} cartas: {turns} turnos. Una partida grabada que puedes revisar volteo por volteo."
+  },
+  "share": {
+    "button": "Compartir",
+    "copied": "Enlace copiado",
+    "failed": "No se pudo copiar el enlace:"
   }
 }

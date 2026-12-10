@@ -2,6 +2,7 @@ import { data, Link } from "react-router";
 
 import type { CardImage } from "~/components/ReplayBoard";
 import { ReplayViewer } from "~/components/ReplayViewer";
+import { ShareButton } from "~/components/ShareButton";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
 import { readAnswerKey } from "~/lib/key.server";
@@ -49,7 +50,10 @@ export default function ReplayPage({ loaderData, params }: Route.ComponentProps)
       <Link to={`/${params.lang}/games`} className={styles.back}>
         {t("replay.allGames")}
       </Link>
-      <h1 className={styles.title}>{t("replay.title", { player, cards: replay.size.cards })}</h1>
+      <div className={styles.titleRow}>
+        <h1 className={styles.title}>{t("replay.title", { player, cards: replay.size.cards })}</h1>
+        <ShareButton title={t("replay.title", { player, cards: replay.size.cards })} />
+      </div>
       <p className={styles.label}>{t("replay.recorded", { player, date: replay.recordedAt })}</p>
       <ReplayViewer replay={replay} images={images} />
     </main>
