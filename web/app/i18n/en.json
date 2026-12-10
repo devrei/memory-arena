@@ -6,16 +6,64 @@
   "header": {
     "language": "Language",
     "theme": "Theme",
-    "themes": { "auto": "Device", "light": "Studio Light", "night": "Quiz Night" }
+    "themes": {
+      "auto": "Device",
+      "light": "Studio Light",
+      "night": "Quiz Night"
+    }
   },
   "home": {
     "title": "Memory Arena",
-    "lead": "An AI agent plays a memory game of 100 cards. Each flip sends one card image to a vision model, and every mistake is sorted into a vision, memory or strategy error.",
+    "lead": "An AI agent plays a memory game on boards of 30, 50 and 100 cards. Each flip sends one card image to a vision model, and every mistake is sorted into a vision, memory or strategy error.",
     "imagesTitle": "The image set",
     "imagesLead": "{count} images, so {count} pairs. Most are clearly different; a few come in look-alike pairs on purpose, because that is where vision mistakes happen.",
-    "themes": { "animal": "Animals", "food": "Food", "object": "Objects" }
+    "themes": {
+      "animal": "Animals",
+      "food": "Food",
+      "object": "Objects"
+    }
   },
   "index": {
     "choose": "Choose a language"
+  },
+  "players": {
+    "perfect-memory": "Perfect-memory bot",
+    "random": "Random bot"
+  },
+  "games": {
+    "title": "Recorded games",
+    "lead": "Real games by the two bots that need no AI. The random bot remembers nothing; the perfect-memory bot never forgets a card. Every AI agent will land somewhere between them.",
+    "cards": "{cards} cards",
+    "turns": "{turns} turns",
+    "recorded": "recorded run · {date}"
+  },
+  "replay": {
+    "allGames": "← All games",
+    "title": "{player} · {cards} cards",
+    "recorded": "recorded run · {player} · {date}",
+    "boardLabel": "Board of {cards} cards",
+    "cardDown": "Card {pos}, face down",
+    "card": {
+      "up": "Card {pos}, face up: {label}",
+      "match": "Card {pos}: {label}, a match",
+      "miss": "Card {pos}: {label}, not a match",
+      "found": "Card {pos}: {label}, pair found"
+    },
+    "turnOf": "Turn {turn} of {turns}",
+    "pairsOf": "Pairs found: {found} of {pairs}",
+    "flipOf": "Flip {step} of {steps}",
+    "start": "Start",
+    "back": "Back",
+    "play": "Play",
+    "pause": "Pause",
+    "again": "Play again",
+    "next": "Next",
+    "end": "End",
+    "speed": "Speed",
+    "perSecond": "{n} a second",
+    "captionStart": "All {cards} cards are face down. Press Next to flip one card at a time, or Play.",
+    "captionFlip": "Turn {turn}: card {pos} — {label}.",
+    "captionMatch": "It matches card {other}: pair found.",
+    "captionMiss": "Not a match — card {other} was {label}. Both turn face down again."
   }
 }

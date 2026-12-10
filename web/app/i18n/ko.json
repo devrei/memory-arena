@@ -6,16 +6,64 @@
   "header": {
     "language": "언어",
     "theme": "테마",
-    "themes": { "auto": "기기 설정", "light": "스튜디오 라이트", "night": "퀴즈 나이트" }
+    "themes": {
+      "auto": "기기 설정",
+      "light": "스튜디오 라이트",
+      "night": "퀴즈 나이트"
+    }
   },
   "home": {
     "title": "메모리 아레나",
-    "lead": "AI 에이전트가 카드 100장으로 기억력 게임을 합니다. 카드를 뒤집을 때마다 그 이미지 한 장을 비전 모델에 보내고, 실수는 비전·기억·전략 실수로 나눕니다.",
+    "lead": "AI 에이전트가 카드 30장, 50장, 100장짜리 판에서 기억력 게임을 합니다. 카드를 뒤집을 때마다 그 이미지 한 장을 비전 모델에 보내고, 실수는 비전·기억·전략 실수로 나눕니다.",
     "imagesTitle": "이미지 세트",
     "imagesLead": "이미지 {count}개, 그래서 {count}쌍입니다. 대부분은 확연히 다르지만, 일부는 일부러 닮은 짝으로 넣었습니다. 비전 실수가 나오는 곳이 바로 거기입니다.",
-    "themes": { "animal": "동물", "food": "음식", "object": "물건" }
+    "themes": {
+      "animal": "동물",
+      "food": "음식",
+      "object": "물건"
+    }
   },
   "index": {
     "choose": "언어를 고르세요"
+  },
+  "players": {
+    "perfect-memory": "완벽한 기억 봇",
+    "random": "무작위 봇"
+  },
+  "games": {
+    "title": "기록된 경기",
+    "lead": "AI가 필요 없는 두 봇이 실제로 한 경기입니다. 무작위 봇은 아무것도 기억하지 않고, 완벽한 기억 봇은 본 카드를 절대 잊지 않습니다. AI 에이전트는 모두 그 사이 어딘가에 놓이게 됩니다.",
+    "cards": "카드 {cards}장",
+    "turns": "{turns}턴",
+    "recorded": "기록된 경기 · {date}"
+  },
+  "replay": {
+    "allGames": "← 전체 경기",
+    "title": "{player} · 카드 {cards}장",
+    "recorded": "기록된 경기 · {player} · {date}",
+    "boardLabel": "카드 {cards}장짜리 판",
+    "cardDown": "카드 {pos}, 뒷면",
+    "card": {
+      "up": "카드 {pos}, 앞면: {label}",
+      "match": "카드 {pos}: {label}, 짝이 맞음",
+      "miss": "카드 {pos}: {label}, 짝이 아님",
+      "found": "카드 {pos}: {label}, 이미 찾은 짝"
+    },
+    "turnOf": "턴 {turn} / {turns}",
+    "pairsOf": "찾은 짝: {found} / {pairs}",
+    "flipOf": "뒤집기 {step} / {steps}",
+    "start": "처음",
+    "back": "이전",
+    "play": "재생",
+    "pause": "일시정지",
+    "again": "다시 재생",
+    "next": "다음",
+    "end": "끝",
+    "speed": "속도",
+    "perSecond": "초당 {n}번",
+    "captionStart": "카드 {cards}장이 모두 뒷면입니다. 다음을 눌러 한 장씩 뒤집거나 재생을 누르세요.",
+    "captionFlip": "턴 {turn}: 카드 {pos} — {label}.",
+    "captionMatch": "짝이 맞음 — 카드 {other}. 짝을 찾았습니다.",
+    "captionMiss": "짝이 아님 — 카드 {other}: {label}. 두 장 모두 다시 뒷면으로 뒤집힙니다."
   }
 }

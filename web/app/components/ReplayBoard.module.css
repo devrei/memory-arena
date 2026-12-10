@@ -1,0 +1,94 @@
+/* The grid: as many columns as the board has (6 or 10), cards always square.
+   The board is a size container, so card numbers scale with its width. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  /* Cards stop growing at about 7rem, so a 6-column board is not huge. */
+  max-width: calc(var(--cols) * 7.5rem);
+  gap: clamp(3px, 1cqi, var(--space-2));
+  margin: 0;
+  padding: clamp(var(--space-2), 2cqi, var(--space-4));
+  border-radius: var(--radius-panel);
+  background: var(--board);
+  list-style: none;
+  container-type: inline-size;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--card-back);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.number {
+  color: var(--card-number);
+  font-family: var(--font-display);
+  font-size: clamp(0.625rem, 3.2cqi, 1.25rem);
+  font-weight: 700;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+/* The card's number stays visible on a face-up card, in a corner. */
+.badge {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  min-width: 1.4em;
+  padding: 0 0.25em;
+  border-radius: var(--radius-pill);
+  background: var(--card-back);
+  color: var(--card-number);
+  font-size: clamp(0.5rem, 1.8cqi, 0.75rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* The caption under the board names each state in words too; the rings
+   and fading only repeat it. Rings are outlines, which paint on top of the
+   picture (an inset shadow would hide under it). */
+.card[data-state="up"],
+.card[data-state="match"],
+.card[data-state="miss"] {
+  outline: 4px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.card[data-state="match"] {
+  transform: scale(1.06);
+  z-index: 1;
+}
+
+.card[data-state="miss"] {
+  outline-color: var(--muted);
+  outline-style: dashed;
+}
+
+/* A found pair has left the game: grey and faint, like an empty seat. */
+.card[data-state="found"] {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card[data-state="match"] {
+    transform: none;
+  }
+}

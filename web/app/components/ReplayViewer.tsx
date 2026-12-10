@@ -1,0 +1,124 @@
+import { useEffect, useState } from "react";
+
+import { useT } from "~/i18n/useT";
+import { boardAt, flipAt, totalSteps, type Replay } from "~/lib/replay";
+
+import { type CardImage, ReplayBoard } from "./ReplayBoard";
+import styles from "./ReplayViewer.module.css";
+
+// Flips a second. The slow speed lets a person follow each card; the fast
+// ones are for the long random games.
+const SPEEDS = [1, 2, 5, 20] as const;
+
+/** Steps through a recorded game one flip at a time, or plays it. */
+export function ReplayViewer({ replay, images }: { replay: Replay; images: Record<string, CardImage> }) {
+  const t = useT();
+  const total = totalSteps(replay);
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<number>(SPEEDS[0]);
+
+  // While playing, move one flip on at the chosen speed; stop at the end.
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => {
+      setStep((s) => {
+        if (s + 1 >= total) setPlaying(false);
+        return Math.min(s + 1, total);
+      });
+    }, 1000 / speed);
+    return () => clearInterval(timer);
+  }, [playing, speed, total]);
+
+  const go = (s: number) => {
+    setPlaying(false);
+    setStep(Math.max(0, Math.min(s, total)));
+  };
+
+  const board = boardAt(replay, step);
+  const atEnd = step === total;
+
+  return (
+    <div className={styles.viewer}>
+      <p className={styles.stats}>
+        <span>{t("replay.turnOf", { turn: board.turn, turns: replay.turns.length })}</span>
+        <span>{t("replay.pairsOf", { found: board.pairsFound, pairs: replay.size.cards / 2 })}</span>
+      </p>
+
+      <ReplayBoard size={replay.size} layout={replay.layout} board={board} images={images} />
+
+      {/* Read aloud on each step, but not while playing: it would never stop. */}
+      <p className={styles.caption} aria-live={playing ? "off" : "polite"}>
+        <Caption replay={replay} step={step} images={images} />
+      </p>
+
+      <div className={styles.controls}>
+        <div className={styles.buttons}>
+          <button type="button" className={styles.button} onClick={() => go(0)} disabled={step === 0}>
+            {t("replay.start")}
+          </button>
+          <button type="button" className={styles.button} onClick={() => go(step - 1)} disabled={step === 0}>
+            {t("replay.back")}
+          </button>
+          <button
+            type="button"
+            className={`${styles.button} ${styles.primary}`}
+            onClick={() => (atEnd ? go(0) : setPlaying(!playing))}
+          >
+            {playing ? t("replay.pause") : atEnd ? t("replay.again") : t("replay.play")}
+          </button>
+          <button type="button" className={styles.button} onClick={() => go(step + 1)} disabled={atEnd}>
+            {t("replay.next")}
+          </button>
+          <button type="button" className={styles.button} onClick={() => go(total)} disabled={atEnd}>
+            {t("replay.end")}
+          </button>
+        </div>
+        <label className={styles.field}>
+          {t("replay.speed")}
+          <select className={styles.select} value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+            {SPEEDS.map((n) => (
+              <option key={n} value={n}>
+                {t("replay.perSecond", { n })}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <label className={styles.scrub}>
+        <span>{t("replay.flipOf", { step, steps: total })}</span>
+        <input
+          type="range"
+          min={0}
+          max={total}
+          value={step}
+          onChange={(e) => go(Number(e.target.value))}
+          className={styles.range}
+        />
+      </label>
+    </div>
+  );
+}
+
+/** What just happened, in words. */
+function Caption({ replay, step, images }: { replay: Replay; step: number; images: Record<string, CardImage> }) {
+  const t = useT();
+  const flip = flipAt(replay, step);
+  if (!flip) return <>{t("replay.captionStart", { cards: replay.size.cards })}</>;
+
+  const turn = Math.ceil(step / 2);
+  const label = (pos: number) => images[replay.layout[pos - 1]].label;
+  const shown = t("replay.captionFlip", { turn, pos: flip.pos, label: label(flip.pos) });
+  if (!flip.second) return <>{shown}</>;
+
+  const other = flip.turn.first;
+  const result = flip.turn.match
+    ? t("replay.captionMatch", { other })
+    : t("replay.captionMiss", { other, label: label(other) });
+  return (
+    <>
+      {shown} <strong>{result}</strong>
+    </>
+  );
+}
