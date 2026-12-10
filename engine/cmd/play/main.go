@@ -1,45 +1,40 @@
-// Command play runs one game with a bot and prints the record as JSON.
+// Command play runs one game with a bot and prints the replay as JSON, or
+// writes it into a folder with -out.
 //
 //	go run ./cmd/play -cards 30 -seed 7 -player memory
+//	go run ./cmd/play -cards 30 -seed 1 -player memory -out ../replays
 //
-// The record holds the full layout, so a replay never depends on how the
-// random numbers were made.
+// The replay is checked against the rules before it is written.
 package main
 
 import (
-	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
+	"time"
 
 	"memory-arena/bots"
 	"memory-arena/deck"
 	"memory-arena/game"
+	"memory-arena/replay"
 )
-
-// Record is one finished game.
-type Record struct {
-	Player string      `json:"player"`
-	Seed   uint64      `json:"seed"`
-	Size   game.Size   `json:"size"`
-	Layout []string    `json:"layout"` // image id at each position, from 1
-	Turns  []game.Turn `json:"turns"`
-}
 
 func main() {
 	cards := flag.Int("cards", 30, "board size: 30, 50 or 100")
 	seed := flag.Uint64("seed", 1, "seed for the deck, the layout and the bot")
 	who := flag.String("player", "memory", "random or memory")
 	keyPath := flag.String("key", "../assets/images/images.json", "the answer key")
+	out := flag.String("out", "", "folder to write the replay into (default: print it)")
 	flag.Parse()
 
-	if err := run(*cards, *seed, *who, *keyPath); err != nil {
+	if err := run(*cards, *seed, *who, *keyPath, *out); err != nil {
 		fmt.Fprintln(os.Stderr, "play:", err)
 		os.Exit(1)
 	}
 }
 
-func run(cards int, seed uint64, who, keyPath string) error {
+func run(cards int, seed uint64, who, keyPath, out string) error {
 	size, err := game.SizeFor(cards)
 	if err != nil {
 		return err
@@ -79,7 +74,27 @@ func run(cards int, seed uint64, who, keyPath string) error {
 		return err
 	}
 
-	out := json.NewEncoder(os.Stdout)
-	out.SetIndent("", "  ")
-	return out.Encode(Record{Player: p.Name(), Seed: seed, Size: size, Layout: g.Layout(), Turns: turns})
+	r := replay.Replay{
+		Format:     replay.Format,
+		Player:     replay.Player{Kind: "bot", Name: p.Name()},
+		RecordedAt: time.Now().Format(time.DateOnly),
+		Seed:       seed,
+		Size:       size,
+		Layout:     g.Layout(),
+		Turns:      turns,
+	}
+	b, err := replay.Encode(r)
+	if err != nil {
+		return err
+	}
+	if out == "" {
+		_, err = os.Stdout.Write(b)
+		return err
+	}
+	path := filepath.Join(out, r.ID()+".json")
+	if err := os.WriteFile(path, b, 0o644); err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "wrote %s (%d turns)\n", path, len(turns))
+	return nil
 }

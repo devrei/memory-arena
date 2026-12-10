@@ -1,0 +1,168 @@
+{
+  "format": 1,
+  "player": {
+    "kind": "bot",
+    "name": "perfect-memory"
+  },
+  "recordedAt": "2026-12-10",
+  "seed": 1,
+  "size": {
+    "cards": 30,
+    "cols": 6,
+    "rows": 5
+  },
+  "layout": [
+    "23jeq",
+    "fsg5k",
+    "2wfs3",
+    "nefeu",
+    "8sejg",
+    "qez8c",
+    "r8h8s",
+    "8sejg",
+    "nefeu",
+    "xcbqg",
+    "yz4a4",
+    "n9s79",
+    "23jeq",
+    "n5ddq",
+    "qez8c",
+    "xcbqg",
+    "xcauq",
+    "ykuzn",
+    "r8h8s",
+    "fsg5k",
+    "4jk26",
+    "4jk26",
+    "jexbh",
+    "jexbh",
+    "n9s79",
+    "2wfs3",
+    "xcauq",
+    "yz4a4",
+    "ykuzn",
+    "n5ddq"
+  ],
+  "turns": [
+    {
+      "first": 4,
+      "second": 8,
+      "match": false
+    },
+    {
+      "first": 5,
+      "second": 8,
+      "match": true
+    },
+    {
+      "first": 9,
+      "second": 4,
+      "match": true
+    },
+    {
+      "first": 30,
+      "second": 26,
+      "match": false
+    },
+    {
+      "first": 25,
+      "second": 16,
+      "match": false
+    },
+    {
+      "first": 19,
+      "second": 20,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 25,
+      "match": true
+    },
+    {
+      "first": 22,
+      "second": 18,
+      "match": false
+    },
+    {
+      "first": 21,
+      "second": 22,
+      "match": true
+    },
+    {
+      "first": 7,
+      "second": 19,
+      "match": true
+    },
+    {
+      "first": 15,
+      "second": 29,
+      "match": false
+    },
+    {
+      "first": 18,
+      "second": 29,
+      "match": true
+    },
+    {
+      "first": 3,
+      "second": 26,
+      "match": true
+    },
+    {
+      "first": 13,
+      "second": 27,
+      "match": false
+    },
+    {
+      "first": 23,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 2,
+      "second": 20,
+      "match": true
+    },
+    {
+      "first": 28,
+      "second": 14,
+      "match": false
+    },
+    {
+      "first": 14,
+      "second": 30,
+      "match": true
+    },
+    {
+      "first": 11,
+      "second": 28,
+      "match": true
+    },
+    {
+      "first": 24,
+      "second": 23,
+      "match": true
+    },
+    {
+      "first": 6,
+      "second": 15,
+      "match": true
+    },
+    {
+      "first": 10,
+      "second": 16,
+      "match": true
+    },
+    {
+      "first": 1,
+      "second": 13,
+      "match": true
+    },
+    {
+      "first": 17,
+      "second": 27,
+      "match": true
+    }
+  ]
+}

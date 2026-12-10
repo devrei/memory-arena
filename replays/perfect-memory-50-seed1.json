@@ -1,0 +1,263 @@
+{
+  "format": 1,
+  "player": {
+    "kind": "bot",
+    "name": "perfect-memory"
+  },
+  "recordedAt": "2026-12-10",
+  "seed": 1,
+  "size": {
+    "cards": 50,
+    "cols": 10,
+    "rows": 5
+  },
+  "layout": [
+    "h27xs",
+    "5dt9d",
+    "8sejg",
+    "jexbh",
+    "4jk26",
+    "qez8c",
+    "23jeq",
+    "u9n3d",
+    "4jk26",
+    "zxqhb",
+    "nefeu",
+    "yz4a4",
+    "ykuzn",
+    "jexbh",
+    "2wfs3",
+    "xcauq",
+    "n5ddq",
+    "kvt3n",
+    "nefeu",
+    "9hjp5",
+    "2erec",
+    "h27xs",
+    "ykuzn",
+    "u9n3d",
+    "qez8c",
+    "2erec",
+    "n9s79",
+    "23jeq",
+    "j2qb5",
+    "as6nv",
+    "as6nv",
+    "fsg5k",
+    "r8h8s",
+    "fsg5k",
+    "xcbqg",
+    "2wfs3",
+    "6zmk7",
+    "8sejg",
+    "r8h8s",
+    "xcbqg",
+    "5dt9d",
+    "6zmk7",
+    "j2qb5",
+    "kvt3n",
+    "n9s79",
+    "9hjp5",
+    "xcauq",
+    "yz4a4",
+    "zxqhb",
+    "n5ddq"
+  ],
+  "turns": [
+    {
+      "first": 7,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 8,
+      "second": 12,
+      "match": false
+    },
+    {
+      "first": 49,
+      "second": 43,
+      "match": false
+    },
+    {
+      "first": 41,
+      "second": 26,
+      "match": false
+    },
+    {
+      "first": 30,
+      "second": 32,
+      "match": false
+    },
+    {
+      "first": 20,
+      "second": 36,
+      "match": false
+    },
+    {
+      "first": 31,
+      "second": 30,
+      "match": true
+    },
+    {
+      "first": 34,
+      "second": 32,
+      "match": true
+    },
+    {
+      "first": 23,
+      "second": 13,
+      "match": true
+    },
+    {
+      "first": 28,
+      "second": 7,
+      "match": true
+    },
+    {
+      "first": 50,
+      "second": 6,
+      "match": false
+    },
+    {
+      "first": 29,
+      "second": 43,
+      "match": true
+    },
+    {
+      "first": 44,
+      "second": 38,
+      "match": false
+    },
+    {
+      "first": 10,
+      "second": 49,
+      "match": true
+    },
+    {
+      "first": 24,
+      "second": 8,
+      "match": true
+    },
+    {
+      "first": 35,
+      "second": 21,
+      "match": false
+    },
+    {
+      "first": 21,
+      "second": 26,
+      "match": true
+    },
+    {
+      "first": 48,
+      "second": 12,
+      "match": true
+    },
+    {
+      "first": 14,
+      "second": 18,
+      "match": false
+    },
+    {
+      "first": 18,
+      "second": 44,
+      "match": true
+    },
+    {
+      "first": 25,
+      "second": 6,
+      "match": true
+    },
+    {
+      "first": 2,
+      "second": 41,
+      "match": true
+    },
+    {
+      "first": 9,
+      "second": 5,
+      "match": true
+    },
+    {
+      "first": 15,
+      "second": 36,
+      "match": true
+    },
+    {
+      "first": 39,
+      "second": 11,
+      "match": false
+    },
+    {
+      "first": 33,
+      "second": 39,
+      "match": true
+    },
+    {
+      "first": 22,
+      "second": 3,
+      "match": false
+    },
+    {
+      "first": 3,
+      "second": 38,
+      "match": true
+    },
+    {
+      "first": 27,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 11,
+      "second": 19,
+      "match": true
+    },
+    {
+      "first": 45,
+      "second": 27,
+      "match": true
+    },
+    {
+      "first": 4,
+      "second": 14,
+      "match": true
+    },
+    {
+      "first": 16,
+      "second": 1,
+      "match": false
+    },
+    {
+      "first": 1,
+      "second": 22,
+      "match": true
+    },
+    {
+      "first": 40,
+      "second": 35,
+      "match": true
+    },
+    {
+      "first": 47,
+      "second": 16,
+      "match": true
+    },
+    {
+      "first": 46,
+      "second": 20,
+      "match": true
+    },
+    {
+      "first": 42,
+      "second": 37,
+      "match": true
+    },
+    {
+      "first": 17,
+      "second": 50,
+      "match": true
+    }
+  ]
+}
