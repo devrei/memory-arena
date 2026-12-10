@@ -18,6 +18,7 @@
   --card-back: #1f3a8a;
   --card-number: #dce4ff;
   --error: #c2410c; /* vision mistakes */
+  --memory: #7c3aed; /* memory mistakes */
   color-scheme: light;
 }
 
@@ -34,6 +35,7 @@
   --card-back: #2a2f7a;
   --card-number: #c9ccff;
   --error: #ff8a7a;
+  --memory: #b9a3ff;
   color-scheme: dark;
 }
 
@@ -53,6 +55,7 @@
     --card-back: #2a2f7a;
     --card-number: #c9ccff;
     --error: #ff8a7a;
+  --memory: #b9a3ff;
     color-scheme: dark;
   }
 }
