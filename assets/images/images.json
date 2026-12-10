@@ -1,0 +1,355 @@
+{
+  "note": "Answer key: maps each image ID to what it shows. Never send this file or image file names to a vision model.",
+  "images": [
+    {
+      "id": "n9s79",
+      "theme": "animal",
+      "group": "animal-dog",
+      "label": "golden-retriever",
+      "description": "Golden retriever sitting, long wavy golden coat"
+    },
+    {
+      "id": "4jk26",
+      "theme": "animal",
+      "group": "animal-dog",
+      "label": "labrador",
+      "description": "Yellow labrador retriever sitting, short smooth pale coat"
+    },
+    {
+      "id": "2pw35",
+      "theme": "animal",
+      "group": "animal-dog",
+      "label": "shiba-inu",
+      "description": "Red shiba inu sitting, curled tail, cream cheeks"
+    },
+    {
+      "id": "qhwu4",
+      "theme": "animal",
+      "group": "animal-dog",
+      "label": "corgi",
+      "description": "Red and white corgi sitting, short legs, large upright ears"
+    },
+    {
+      "id": "ynbuu",
+      "theme": "animal",
+      "group": "animal-dog",
+      "label": "husky",
+      "description": "Grey and white husky sitting, blue eyes"
+    },
+    {
+      "id": "q7pjg",
+      "theme": "animal",
+      "group": "animal-dog",
+      "label": "malamute",
+      "description": "Grey and white malamute sitting, brown eyes, heavier build"
+    },
+    {
+      "id": "cmzdx",
+      "theme": "animal",
+      "group": "animal-cat",
+      "label": "lion",
+      "description": "Adult male lion lying down, full mane"
+    },
+    {
+      "id": "bfc65",
+      "theme": "animal",
+      "group": "animal-cat",
+      "label": "tiger",
+      "description": "Orange tiger lying down, black stripes"
+    },
+    {
+      "id": "6zmk7",
+      "theme": "animal",
+      "group": "animal-cat",
+      "label": "leopard",
+      "description": "Leopard lying down, rosette spots, slender build"
+    },
+    {
+      "id": "5dt9d",
+      "theme": "animal",
+      "group": "animal-cat",
+      "label": "jaguar",
+      "description": "Jaguar lying down, larger rosettes with inner spots, stocky build"
+    },
+    {
+      "id": "ag4pz",
+      "theme": "animal",
+      "group": "animal-cat",
+      "label": "cheetah",
+      "description": "Cheetah lying down, solid round spots, black tear lines"
+    },
+    {
+      "id": "49v33",
+      "theme": "animal",
+      "group": "animal-cat",
+      "label": "snow-leopard",
+      "description": "Snow leopard lying down, pale grey coat, thick tail"
+    },
+    {
+      "id": "tkbtd",
+      "theme": "animal",
+      "group": "animal-bird",
+      "label": "blue-jay",
+      "description": "Blue jay perched on a short branch, crest raised"
+    },
+    {
+      "id": "5gf3d",
+      "theme": "animal",
+      "group": "animal-bird",
+      "label": "eastern-bluebird",
+      "description": "Eastern bluebird perched on a short branch, rusty orange breast"
+    },
+    {
+      "id": "2erec",
+      "theme": "animal",
+      "group": "animal-bird",
+      "label": "cardinal",
+      "description": "Male northern cardinal perched on a short branch, red crest"
+    },
+    {
+      "id": "9hjp5",
+      "theme": "animal",
+      "group": "animal-bird",
+      "label": "scarlet-tanager",
+      "description": "Male scarlet tanager perched on a short branch, red body, black wings"
+    },
+    {
+      "id": "fbcyk",
+      "theme": "animal",
+      "group": "animal-bird",
+      "label": "robin",
+      "description": "American robin perched on a short branch, orange breast, grey back"
+    },
+    {
+      "id": "ztkdq",
+      "theme": "food",
+      "group": "food-red",
+      "label": "apple",
+      "description": "One whole shiny red apple with a short stem"
+    },
+    {
+      "id": "8heaa",
+      "theme": "food",
+      "group": "food-red",
+      "label": "cherries",
+      "description": "Two red cherries joined at the stems"
+    },
+    {
+      "id": "ydq7k",
+      "theme": "food",
+      "group": "food-red",
+      "label": "pomegranate",
+      "description": "One whole pomegranate with a crown"
+    },
+    {
+      "id": "u9cgu",
+      "theme": "food",
+      "group": "food-red",
+      "label": "plum",
+      "description": "One whole dark red plum"
+    },
+    {
+      "id": "c45qn",
+      "theme": "food",
+      "group": "food-red",
+      "label": "grapes",
+      "description": "A small bunch of red grapes"
+    },
+    {
+      "id": "948m8",
+      "theme": "food",
+      "group": "food-red",
+      "label": "watermelon",
+      "description": "One triangular watermelon slice with seeds"
+    },
+    {
+      "id": "jexbh",
+      "theme": "food",
+      "group": "food-citrus",
+      "label": "orange",
+      "description": "One whole orange"
+    },
+    {
+      "id": "fsg5k",
+      "theme": "food",
+      "group": "food-citrus",
+      "label": "mandarin",
+      "description": "One whole mandarin, slightly flattened, loose skin"
+    },
+    {
+      "id": "tj6fq",
+      "theme": "food",
+      "group": "food-citrus",
+      "label": "lemon",
+      "description": "One whole lemon"
+    },
+    {
+      "id": "pyu8d",
+      "theme": "food",
+      "group": "food-citrus",
+      "label": "lime",
+      "description": "One whole lime"
+    },
+    {
+      "id": "espkb",
+      "theme": "food",
+      "group": "food-citrus",
+      "label": "grapefruit",
+      "description": "One whole pink grapefruit, larger, slightly blushed skin"
+    },
+    {
+      "id": "kxssa",
+      "theme": "food",
+      "group": "food-citrus",
+      "label": "kumquat",
+      "description": "Three small oval kumquats"
+    },
+    {
+      "id": "xqgxw",
+      "theme": "food",
+      "group": "food-berry",
+      "label": "strawberry",
+      "description": "Three strawberries with green tops"
+    },
+    {
+      "id": "jdjur",
+      "theme": "food",
+      "group": "food-berry",
+      "label": "raspberry",
+      "description": "A small pile of raspberries"
+    },
+    {
+      "id": "ctbbn",
+      "theme": "food",
+      "group": "food-berry",
+      "label": "blackberry",
+      "description": "A small pile of blackberries"
+    },
+    {
+      "id": "nn95d",
+      "theme": "food",
+      "group": "food-berry",
+      "label": "blueberry",
+      "description": "A small pile of blueberries"
+    },
+    {
+      "id": "9fpyq",
+      "theme": "food",
+      "group": "food-berry",
+      "label": "cranberry",
+      "description": "A small pile of cranberries"
+    },
+    {
+      "id": "94mqj",
+      "theme": "object",
+      "group": "object-mug",
+      "label": "diner",
+      "description": "Plain thick white ceramic diner mug"
+    },
+    {
+      "id": "s3npx",
+      "theme": "object",
+      "group": "object-mug",
+      "label": "enamel",
+      "description": "White speckled enamel camping mug with a dark rim"
+    },
+    {
+      "id": "5k3vu",
+      "theme": "object",
+      "group": "object-mug",
+      "label": "glass",
+      "description": "Clear glass mug, empty"
+    },
+    {
+      "id": "ndwnm",
+      "theme": "object",
+      "group": "object-mug",
+      "label": "stoneware",
+      "description": "Handmade stoneware mug, uneven glaze in earthy brown"
+    },
+    {
+      "id": "2h8se",
+      "theme": "object",
+      "group": "object-mug",
+      "label": "latte",
+      "description": "Tall white latte mug, narrow and straight-sided"
+    },
+    {
+      "id": "yz4a4",
+      "theme": "object",
+      "group": "object-chair",
+      "label": "windsor",
+      "description": "Wooden spindle-back chair, natural wood"
+    },
+    {
+      "id": "ywtdb",
+      "theme": "object",
+      "group": "object-chair",
+      "label": "shell",
+      "description": "Moulded plastic shell chair in white on thin wooden legs (generic design)"
+    },
+    {
+      "id": "xgntr",
+      "theme": "object",
+      "group": "object-chair",
+      "label": "office",
+      "description": "Black mesh office chair on wheels"
+    },
+    {
+      "id": "qnvzg",
+      "theme": "object",
+      "group": "object-chair",
+      "label": "folding",
+      "description": "Grey metal folding chair"
+    },
+    {
+      "id": "s3e3a",
+      "theme": "object",
+      "group": "object-chair",
+      "label": "armchair",
+      "description": "Upholstered armchair in mustard fabric"
+    },
+    {
+      "id": "n5ddq",
+      "theme": "object",
+      "group": "object-chair",
+      "label": "rocking",
+      "description": "Wooden rocking chair"
+    },
+    {
+      "id": "tweu4",
+      "theme": "object",
+      "group": "object-lamp",
+      "label": "desk",
+      "description": "Black articulated desk lamp with a small round head"
+    },
+    {
+      "id": "havq8",
+      "theme": "object",
+      "group": "object-lamp",
+      "label": "table",
+      "description": "Table lamp with a ceramic base and a white fabric drum shade"
+    },
+    {
+      "id": "gfxa5",
+      "theme": "object",
+      "group": "object-lamp",
+      "label": "floor-arc",
+      "description": "Floor lamp with a tall curved arc and a metal dome shade"
+    },
+    {
+      "id": "wxd7c",
+      "theme": "object",
+      "group": "object-lamp",
+      "label": "paper",
+      "description": "White round paper lantern pendant lamp"
+    },
+    {
+      "id": "cmmh8",
+      "theme": "object",
+      "group": "object-lamp",
+      "label": "bankers",
+      "description": "Brass desk lamp with a green glass shade"
+    }
+  ]
+}
