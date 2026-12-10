@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 
-import { LANGUAGES, LOCALES } from "~/i18n/locales";
+import { LANGUAGES, LANGUAGES_SHORT, LOCALES } from "~/i18n/locales";
 import { useLocale, useT } from "~/i18n/useT";
 
 import styles from "./SiteHeader.module.css";
@@ -33,7 +33,7 @@ function chooseTheme(next: Theme) {
 // The site's sections, in the order they appear in the header.
 const SECTIONS = ["games", "cards", "how"] as const;
 
-/** Brand, section links, language links and theme picker. */
+/** Brand, section links, language switch and theme switch. */
 export function SiteHeader() {
   const t = useT();
   const locale = useLocale();
@@ -46,42 +46,105 @@ export function SiteHeader() {
 
   return (
     <header className={styles.header}>
-      <Link to={`/${locale}`} className={styles.brand}>
-        {t("meta.title")}
-      </Link>
-      <nav aria-label={t("header.sections")} className={styles.nav}>
-        {SECTIONS.map((s) => (
-          // A game's page belongs to Games, so that link stays marked there too.
-          <NavLink
-            key={s}
-            to={`/${locale}/${s}`}
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive || (s === "games" && rest[0] === "replays") ? styles.navActive : ""}`
-            }
-          >
-            {t(`header.links.${s}`)}
-          </NavLink>
-        ))}
-      </nav>
-      <div className={styles.controls}>
-        <nav aria-label={t("header.language")} className={styles.languages}>
-          {LOCALES.map((l) => (
-            <Link key={l} to={inLanguage(l)} lang={l} aria-current={l === locale ? "page" : undefined} className={styles.language}>
-              {LANGUAGES[l]}
-            </Link>
+      <div className={styles.inner}>
+        <Link to={`/${locale}`} className={styles.brand}>
+          <BrandMark />
+          <span className={styles.brandText}>{t("meta.title")}</span>
+        </Link>
+        <nav aria-label={t("header.sections")} className={styles.nav}>
+          {SECTIONS.map((s) => (
+            // A game's page belongs to Games, so that link stays marked there too.
+            <NavLink
+              key={s}
+              to={`/${locale}/${s}`}
+              className={({ isActive }) =>
+                `${styles.navLink} ${isActive || (s === "games" && rest[0] === "replays") ? styles.navActive : ""}`
+              }
+            >
+              {t(`header.links.${s}`)}
+            </NavLink>
           ))}
         </nav>
-        <label className={styles.field}>
-          {t("header.theme")}
-          <select className={styles.select} value={theme} onChange={(e) => chooseTheme(e.target.value as Theme)}>
-            {THEMES.map((th) => (
-              <option key={th} value={th}>
-                {t(`header.themes.${th}`)}
-              </option>
+        <div className={styles.controls}>
+          <nav aria-label={t("header.language")} className={styles.segmented}>
+            {LOCALES.map((l) => (
+              <Link
+                key={l}
+                to={inLanguage(l)}
+                lang={l}
+                aria-current={l === locale ? "page" : undefined}
+                className={styles.segment}
+              >
+                <span className={styles.long}>{LANGUAGES[l]}</span>
+                <span className={styles.short}>{LANGUAGES_SHORT[l]}</span>
+              </Link>
             ))}
-          </select>
-        </label>
+          </nav>
+          {/* Three buttons rather than a menu: one tap, and the choice is
+              always in view. aria-pressed tells screen readers which is on. */}
+          <div role="group" aria-label={t("header.theme")} className={styles.segmented}>
+            {THEMES.map((th) => (
+              <button
+                key={th}
+                type="button"
+                className={styles.segment}
+                aria-pressed={theme === th}
+                aria-label={t(`header.themes.${th}`)}
+                title={t(`header.themes.${th}`)}
+                onClick={() => chooseTheme(th)}
+              >
+                <ThemeIcon theme={th} />
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </header>
+  );
+}
+
+/** Four cards in a 2×2 grid, one turned face up: the game in a glance. */
+function BrandMark() {
+  return (
+    <svg className={styles.mark} viewBox="0 0 24 24" aria-hidden="true">
+      <rect className={styles.markBack} x="1" y="1" width="10" height="10" rx="2.5" />
+      <rect className={styles.markBack} x="13" y="1" width="10" height="10" rx="2.5" />
+      <rect className={styles.markBack} x="1" y="13" width="10" height="10" rx="2.5" />
+      <rect className={styles.markUp} x="13" y="13" width="10" height="10" rx="2.5" />
+    </svg>
+  );
+}
+
+/** Device (a screen), Light (a sun) and Night (a moon). */
+function ThemeIcon({ theme }: { theme: Theme }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    width: 16,
+    height: 16,
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  if (theme === "auto")
+    return (
+      <svg {...common}>
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </svg>
+    );
+  if (theme === "light")
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+    </svg>
   );
 }
