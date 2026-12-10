@@ -1,0 +1,56 @@
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+
+import type { Route } from "./+types/root";
+import "./app.css";
+import { SiteHeader } from "./components/SiteHeader";
+import { useLocale } from "./i18n/useT";
+
+// Runs before the page paints, so a chosen theme never flashes the other one.
+// With no choice saved, tokens.css follows the device's light or dark setting.
+const themeScript = `try{var t=localStorage.getItem("memory.theme");if(t==="light"||t==="night")document.documentElement.dataset.theme=t}catch(e){}`;
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  const locale = useLocale();
+  return (
+    <html lang={locale}>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <SiteHeader />
+      <Outlet />
+    </>
+  );
+}
+
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  let message = "Error";
+  let details = "Something went wrong.";
+  if (isRouteErrorResponse(error)) {
+    message = error.status === 404 ? "404" : "Error";
+    details = error.status === 404 ? "This page does not exist." : error.statusText || details;
+  } else if (import.meta.env.DEV && error instanceof Error) {
+    details = error.message;
+  }
+  return (
+    <main style={{ padding: "var(--space-6)" }}>
+      <h1>{message}</h1>
+      <p>{details}</p>
+    </main>
+  );
+}

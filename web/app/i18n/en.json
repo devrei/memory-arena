@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "Memory Arena",
+    "description": "An AI agent plays a memory game, seeing each card through a vision model."
+  },
+  "header": {
+    "language": "Language",
+    "theme": "Theme",
+    "themes": { "auto": "Device", "light": "Studio Light", "night": "Quiz Night" }
+  },
+  "home": {
+    "title": "Memory Arena",
+    "lead": "An AI agent plays a memory game of 100 cards. Each flip sends one card image to a vision model, and every mistake is sorted into a vision, memory or strategy error.",
+    "imagesTitle": "The image set",
+    "imagesLead": "{count} images, so {count} pairs. Look-alikes come in groups on purpose: that is where vision mistakes happen.",
+    "themes": { "animal": "Animals", "food": "Food", "object": "Objects" }
+  },
+  "index": {
+    "choose": "Choose a language"
+  }
+}

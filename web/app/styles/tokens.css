@@ -1,0 +1,84 @@
+/*
+ * Design tokens: the two themes from the plan. Studio Light is the default;
+ * Quiz Night follows a dark device setting unless the visitor chose a theme
+ * (then <html data-theme> says which, set before paint in root.tsx).
+ * Components use only these variables, never raw colours.
+ */
+:root,
+[data-theme="light"] {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --board: #e6e9ef;
+  --text: #14171c;
+  --muted: #5b6270;
+  --line: #d9dde4;
+  --accent: #2f5bea; /* the agent's picks, buttons */
+  --on-accent: #ffffff;
+  --accent-2: #e07b12; /* strategy */
+  --card-back: #1f3a8a;
+  --card-number: #dce4ff;
+  --error: #c2410c; /* vision mistakes */
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --bg: #0b1020;
+  --surface: #141a2e;
+  --board: #0f1528;
+  --text: #eef1fa;
+  --muted: #a3abc2;
+  --line: #262e48;
+  --accent: #35d0e0;
+  --on-accent: #04121a;
+  --accent-2: #f25fa8;
+  --card-back: #2a2f7a;
+  --card-number: #c9ccff;
+  --error: #ff8a7a;
+  color-scheme: dark;
+}
+
+/* The same values again: CSS cannot share one block between an attribute
+   selector and a media query. Keep the two in step. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0b1020;
+    --surface: #141a2e;
+    --board: #0f1528;
+    --text: #eef1fa;
+    --muted: #a3abc2;
+    --line: #262e48;
+    --accent: #35d0e0;
+    --on-accent: #04121a;
+    --accent-2: #f25fa8;
+    --card-back: #2a2f7a;
+    --card-number: #c9ccff;
+    --error: #ff8a7a;
+    color-scheme: dark;
+  }
+}
+
+:root {
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-text: "Inter Variable", system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 2rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+
+  --radius-card: 8px;
+  --radius-panel: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --control-height: 2.25rem;
+}

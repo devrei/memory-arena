@@ -1,0 +1,10 @@
+.DS_Store
+.env
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+
+# Copied from ../assets by scripts/copy-assets.mjs before dev and build
+/public/images/
