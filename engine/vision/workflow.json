@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "inputs": [{ "type": "WorkflowImage", "name": "image" }],
+  "steps": [
+    {
+      "type": "roboflow_core/clip@v1",
+      "name": "clip",
+      "data": "$inputs.image",
+      "version": "ViT-B-32"
+    },
+    {
+      "type": "roboflow_core/florence_2@v2",
+      "name": "caption",
+      "images": "$inputs.image",
+      "model_version": "florence-2-base",
+      "task_type": "detailed-caption"
+    }
+  ],
+  "outputs": [
+    { "type": "JsonField", "name": "embedding", "selector": "$steps.clip.embedding" },
+    { "type": "JsonField", "name": "caption", "selector": "$steps.caption.raw_output" }
+  ]
+}
