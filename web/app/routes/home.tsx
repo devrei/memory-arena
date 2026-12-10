@@ -3,9 +3,9 @@ import { data, Link } from "react-router";
 import { MistakeTypes } from "~/components/MistakeTypes";
 import { ScaleTable } from "~/components/ScaleTable";
 import { ShareButton } from "~/components/ShareButton";
-import { isLocale } from "~/i18n/locales";
+import { HTML_LANG, isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
-import { metaText, pageMeta } from "~/lib/meta";
+import { metaText, pageMeta, publicUrl } from "~/lib/meta";
 import { replaySummaries } from "~/lib/replays.server";
 import page from "~/styles/page.module.css";
 
@@ -19,12 +19,25 @@ export function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ params }: Route.MetaArgs) {
-  return pageMeta({
-    lang: params.lang,
-    path: "",
-    title: metaText(params.lang, "titles.home"),
-    description: metaText(params.lang, "descriptions.home"),
-  });
+  return [
+    ...pageMeta({
+      lang: params.lang,
+      path: "",
+      title: metaText(params.lang, "titles.home"),
+      description: metaText(params.lang, "descriptions.home"),
+    }),
+    // Structured data: tells search engines the site's name and language.
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: metaText(params.lang, "meta.title"),
+        url: publicUrl(params.lang ?? ""),
+        description: metaText(params.lang, "descriptions.home"),
+        inLanguage: HTML_LANG[isLocale(params.lang) ? params.lang : "en"],
+      },
+    },
+  ];
 }
 
 export default function Home({ loaderData, params }: Route.ComponentProps) {
