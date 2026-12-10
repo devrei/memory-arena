@@ -14,3 +14,6 @@ __pycache__/
 
 # Notes for the coding agent, kept out of the repo
 /CLAUDE.md
+
+# Built programs (go build -o bin/...)
+/engine/bin/
