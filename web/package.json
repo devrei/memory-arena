@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/copy-assets.mjs",
     "dev": "react-router dev",
+    "prebuild": "node scripts/copy-assets.mjs",
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc",
     "test": "node --test --no-warnings 'app/**/*.test.ts'"
