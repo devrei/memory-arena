@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "player": {
+    "kind": "agent",
+    "name": "Claude Opus 5.5",
+    "via": "mcp"
+  },
+  "recordedAt": "2026-12-10",
+  "seed": 3799382605,
+  "size": {
+    "cards": 30,
+    "cols": 6,
+    "rows": 5
+  },
+  "layout": [
+    "gncrf",
+    "9hjp5",
+    "5dt9d",
+    "6zmk7",
+    "7e9sg",
+    "jexbh",
+    "2erec",
+    "4dj2z",
+    "xky22",
+    "kvt3n",
+    "9hjp5",
+    "fsg5k",
+    "zyfhv",
+    "6zmk7",
+    "kvt3n",
+    "xcauq",
+    "4dj2z",
+    "etvdr",
+    "j2qb5",
+    "gncrf",
+    "xcauq",
+    "xky22",
+    "fsg5k",
+    "zyfhv",
+    "2erec",
+    "etvdr",
+    "5dt9d",
+    "j2qb5",
+    "7e9sg",
+    "jexbh"
+  ],
+  "turns": [
+    {
+      "first": 1,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 3,
+      "second": 4,
+      "match": false
+    },
+    {
+      "first": 5,
+      "second": 6,
+      "match": false
+    },
+    {
+      "first": 7,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 8,
+      "second": 9,
+      "match": false
+    },
+    {
+      "first": 10,
+      "second": 11,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 6,
+      "match": false
+    },
+    {
+      "first": 13,
+      "second": 14,
+      "match": false
+    },
+    {
+      "first": 15,
+      "second": 10,
+      "match": true
+    },
+    {
+      "first": 16,
+      "second": 17,
+      "match": false
+    },
+    {
+      "first": 18,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 20,
+      "second": 1,
+      "match": true
+    },
+    {
+      "first": 21,
+      "second": 16,
+      "match": true
+    },
+    {
+      "first": 22,
+      "second": 9,
+      "match": true
+    },
+    {
+      "first": 23,
+      "second": 12,
+      "match": true
+    },
+    {
+      "first": 24,
+      "second": 13,
+      "match": true
+    },
+    {
+      "first": 25,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 2,
+      "second": 11,
+      "match": true
+    },
+    {
+      "first": 7,
+      "second": 25,
+      "match": true
+    },
+    {
+      "first": 8,
+      "second": 17,
+      "match": true
+    },
+    {
+      "first": 26,
+      "second": 18,
+      "match": true
+    },
+    {
+      "first": 27,
+      "second": 3,
+      "match": true
+    },
+    {
+      "first": 4,
+      "second": 14,
+      "match": true
+    },
+    {
+      "first": 28,
+      "second": 19,
+      "match": true
+    },
+    {
+      "first": 29,
+      "second": 5,
+      "match": true
+    },
+    {
+      "first": 6,
+      "second": 30,
+      "match": true
+    }
+  ],
+  "vision": {
+    "models": "roboflow serverless · CLIP ViT-B-32 + Florence-2 base, detailed caption",
+    "recordedAt": "2026-12-10",
+    "captions": {
+      "2erec": "In this image we can see a bird on the branch.",
+      "4dj2z": "In this image we can see a paint brush on the surface.",
+      "5dt9d": "In this image we can see a cheetah sitting on the surface.",
+      "6zmk7": "In this image we can see a cheetah sitting on the surface.",
+      "7e9sg": "In this image we can see a broccoli on the surface.",
+      "9hjp5": "In this image we can see a bird on the branch.",
+      "etvdr": "In this image we can see a key on the surface.",
+      "fsg5k": "In this image we can see an orange on the surface.",
+      "gncrf": "In this image we can see a green color watering can on the white color surface.",
+      "j2qb5": "In this image we can see a tortoise.",
+      "jexbh": "In this image we can see an orange on the white surface.",
+      "kvt3n": "In this image we can see a porcupine on the surface.",
+      "xcauq": "In this image we can see a scissor on the surface.",
+      "xky22": "In this image we can see cheese on the surface.",
+      "zyfhv": "In this image we can see a food item on the surface."
+    }
+  }
+}
