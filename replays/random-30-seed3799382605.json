@@ -1,0 +1,848 @@
+{
+  "format": 1,
+  "player": {
+    "kind": "bot",
+    "name": "random"
+  },
+  "recordedAt": "2026-12-10",
+  "seed": 3799382605,
+  "size": {
+    "cards": 30,
+    "cols": 6,
+    "rows": 5
+  },
+  "layout": [
+    "gncrf",
+    "9hjp5",
+    "5dt9d",
+    "6zmk7",
+    "7e9sg",
+    "jexbh",
+    "2erec",
+    "4dj2z",
+    "xky22",
+    "kvt3n",
+    "9hjp5",
+    "fsg5k",
+    "zyfhv",
+    "6zmk7",
+    "kvt3n",
+    "xcauq",
+    "4dj2z",
+    "etvdr",
+    "j2qb5",
+    "gncrf",
+    "xcauq",
+    "xky22",
+    "fsg5k",
+    "zyfhv",
+    "2erec",
+    "etvdr",
+    "5dt9d",
+    "j2qb5",
+    "7e9sg",
+    "jexbh"
+  ],
+  "turns": [
+    {
+      "first": 8,
+      "second": 15,
+      "match": false
+    },
+    {
+      "first": 24,
+      "second": 6,
+      "match": false
+    },
+    {
+      "first": 11,
+      "second": 18,
+      "match": false
+    },
+    {
+      "first": 28,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 19,
+      "second": 16,
+      "match": false
+    },
+    {
+      "first": 2,
+      "second": 5,
+      "match": false
+    },
+    {
+      "first": 14,
+      "second": 10,
+      "match": false
+    },
+    {
+      "first": 5,
+      "second": 29,
+      "match": true
+    },
+    {
+      "first": 26,
+      "second": 11,
+      "match": false
+    },
+    {
+      "first": 9,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 13,
+      "second": 25,
+      "match": false
+    },
+    {
+      "first": 7,
+      "second": 4,
+      "match": false
+    },
+    {
+      "first": 9,
+      "second": 1,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 13,
+      "second": 30,
+      "match": false
+    },
+    {
+      "first": 20,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 18,
+      "second": 3,
+      "match": false
+    },
+    {
+      "first": 30,
+      "second": 10,
+      "match": false
+    },
+    {
+      "first": 9,
+      "second": 12,
+      "match": false
+    },
+    {
+      "first": 19,
+      "second": 18,
+      "match": false
+    },
+    {
+      "first": 30,
+      "second": 4,
+      "match": false
+    },
+    {
+      "first": 15,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 7,
+      "second": 27,
+      "match": false
+    },
+    {
+      "first": 25,
+      "second": 15,
+      "match": false
+    },
+    {
+      "first": 21,
+      "second": 1,
+      "match": false
+    },
+    {
+      "first": 3,
+      "second": 6,
+      "match": false
+    },
+    {
+      "first": 15,
+      "second": 4,
+      "match": false
+    },
+    {
+      "first": 26,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 13,
+      "second": 16,
+      "match": false
+    },
+    {
+      "first": 18,
+      "second": 16,
+      "match": false
+    },
+    {
+      "first": 15,
+      "second": 9,
+      "match": false
+    },
+    {
+      "first": 14,
+      "second": 4,
+      "match": true
+    },
+    {
+      "first": 17,
+      "second": 16,
+      "match": false
+    },
+    {
+      "first": 16,
+      "second": 15,
+      "match": false
+    },
+    {
+      "first": 8,
+      "second": 11,
+      "match": false
+    },
+    {
+      "first": 30,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 16,
+      "match": false
+    },
+    {
+      "first": 10,
+      "second": 11,
+      "match": false
+    },
+    {
+      "first": 7,
+      "second": 26,
+      "match": false
+    },
+    {
+      "first": 16,
+      "second": 15,
+      "match": false
+    },
+    {
+      "first": 25,
+      "second": 10,
+      "match": false
+    },
+    {
+      "first": 24,
+      "second": 16,
+      "match": false
+    },
+    {
+      "first": 10,
+      "second": 21,
+      "match": false
+    },
+    {
+      "first": 22,
+      "second": 1,
+      "match": false
+    },
+    {
+      "first": 30,
+      "second": 8,
+      "match": false
+    },
+    {
+      "first": 21,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 22,
+      "second": 3,
+      "match": false
+    },
+    {
+      "first": 28,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 19,
+      "second": 1,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 27,
+      "match": false
+    },
+    {
+      "first": 15,
+      "second": 9,
+      "match": false
+    },
+    {
+      "first": 30,
+      "second": 3,
+      "match": false
+    },
+    {
+      "first": 1,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 19,
+      "second": 24,
+      "match": false
+    },
+    {
+      "first": 16,
+      "second": 27,
+      "match": false
+    },
+    {
+      "first": 22,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 10,
+      "second": 12,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 18,
+      "match": false
+    },
+    {
+      "first": 10,
+      "second": 24,
+      "match": false
+    },
+    {
+      "first": 27,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 18,
+      "second": 26,
+      "match": true
+    },
+    {
+      "first": 3,
+      "second": 30,
+      "match": false
+    },
+    {
+      "first": 21,
+      "second": 8,
+      "match": false
+    },
+    {
+      "first": 3,
+      "second": 1,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 30,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 27,
+      "match": false
+    },
+    {
+      "first": 11,
+      "second": 21,
+      "match": false
+    },
+    {
+      "first": 21,
+      "second": 16,
+      "match": true
+    },
+    {
+      "first": 30,
+      "second": 15,
+      "match": false
+    },
+    {
+      "first": 15,
+      "second": 11,
+      "match": false
+    },
+    {
+      "first": 30,
+      "second": 3,
+      "match": false
+    },
+    {
+      "first": 2,
+      "second": 15,
+      "match": false
+    },
+    {
+      "first": 3,
+      "second": 10,
+      "match": false
+    },
+    {
+      "first": 24,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 27,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 11,
+      "second": 10,
+      "match": false
+    },
+    {
+      "first": 15,
+      "second": 9,
+      "match": false
+    },
+    {
+      "first": 7,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 1,
+      "second": 25,
+      "match": false
+    },
+    {
+      "first": 7,
+      "second": 12,
+      "match": false
+    },
+    {
+      "first": 17,
+      "second": 6,
+      "match": false
+    },
+    {
+      "first": 9,
+      "second": 11,
+      "match": false
+    },
+    {
+      "first": 3,
+      "second": 25,
+      "match": false
+    },
+    {
+      "first": 30,
+      "second": 15,
+      "match": false
+    },
+    {
+      "first": 10,
+      "second": 28,
+      "match": false
+    },
+    {
+      "first": 13,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 13,
+      "second": 3,
+      "match": false
+    },
+    {
+      "first": 27,
+      "second": 3,
+      "match": true
+    },
+    {
+      "first": 19,
+      "second": 22,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 1,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 22,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 7,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 7,
+      "match": false
+    },
+    {
+      "first": 9,
+      "second": 17,
+      "match": false
+    },
+    {
+      "first": 24,
+      "second": 20,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 28,
+      "match": false
+    },
+    {
+      "first": 28,
+      "second": 25,
+      "match": false
+    },
+    {
+      "first": 28,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 9,
+      "second": 24,
+      "match": false
+    },
+    {
+      "first": 24,
+      "second": 12,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 25,
+      "match": false
+    },
+    {
+      "first": 25,
+      "second": 8,
+      "match": false
+    },
+    {
+      "first": 23,
+      "second": 1,
+      "match": false
+    },
+    {
+      "first": 8,
+      "second": 12,
+      "match": false
+    },
+    {
+      "first": 24,
+      "second": 30,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 8,
+      "match": false
+    },
+    {
+      "first": 13,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 25,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 10,
+      "second": 17,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 17,
+      "second": 2,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 10,
+      "match": false
+    },
+    {
+      "first": 8,
+      "second": 24,
+      "match": false
+    },
+    {
+      "first": 1,
+      "second": 20,
+      "match": true
+    },
+    {
+      "first": 17,
+      "second": 28,
+      "match": false
+    },
+    {
+      "first": 13,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 28,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 12,
+      "match": false
+    },
+    {
+      "first": 2,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 10,
+      "match": false
+    },
+    {
+      "first": 8,
+      "second": 28,
+      "match": false
+    },
+    {
+      "first": 11,
+      "second": 24,
+      "match": false
+    },
+    {
+      "first": 17,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 30,
+      "second": 9,
+      "match": false
+    },
+    {
+      "first": 22,
+      "second": 6,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 6,
+      "match": false
+    },
+    {
+      "first": 25,
+      "second": 22,
+      "match": false
+    },
+    {
+      "first": 2,
+      "second": 11,
+      "match": true
+    },
+    {
+      "first": 8,
+      "second": 9,
+      "match": false
+    },
+    {
+      "first": 13,
+      "second": 10,
+      "match": false
+    },
+    {
+      "first": 24,
+      "second": 25,
+      "match": false
+    },
+    {
+      "first": 25,
+      "second": 28,
+      "match": false
+    },
+    {
+      "first": 9,
+      "second": 7,
+      "match": false
+    },
+    {
+      "first": 23,
+      "second": 28,
+      "match": false
+    },
+    {
+      "first": 9,
+      "second": 7,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 25,
+      "match": false
+    },
+    {
+      "first": 15,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 28,
+      "second": 9,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 12,
+      "match": false
+    },
+    {
+      "first": 23,
+      "second": 13,
+      "match": false
+    },
+    {
+      "first": 6,
+      "second": 30,
+      "match": true
+    },
+    {
+      "first": 10,
+      "second": 28,
+      "match": false
+    },
+    {
+      "first": 22,
+      "second": 15,
+      "match": false
+    },
+    {
+      "first": 7,
+      "second": 25,
+      "match": true
+    },
+    {
+      "first": 19,
+      "second": 23,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 28,
+      "second": 9,
+      "match": false
+    },
+    {
+      "first": 17,
+      "second": 8,
+      "match": true
+    },
+    {
+      "first": 28,
+      "second": 10,
+      "match": false
+    },
+    {
+      "first": 15,
+      "second": 10,
+      "match": true
+    },
+    {
+      "first": 23,
+      "second": 9,
+      "match": false
+    },
+    {
+      "first": 24,
+      "second": 13,
+      "match": true
+    },
+    {
+      "first": 23,
+      "second": 22,
+      "match": false
+    },
+    {
+      "first": 9,
+      "second": 22,
+      "match": true
+    },
+    {
+      "first": 12,
+      "second": 19,
+      "match": false
+    },
+    {
+      "first": 12,
+      "second": 23,
+      "match": true
+    },
+    {
+      "first": 19,
+      "second": 28,
+      "match": true
+    }
+  ]
+}
