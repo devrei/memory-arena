@@ -3,7 +3,7 @@
 // the strings directly.
 import { DEFAULT_LOCALE, HTML_LANG, isLocale, LOCALES, type Locale } from "~/i18n/locales";
 import { MESSAGES } from "~/i18n/messages";
-import { translate } from "~/i18n/t";
+import { type MessageKey, translate, type Vars } from "~/i18n/t";
 
 /** Where the site is published (GitHub Pages). Previews need full URLs. */
 export const SITE_URL = "https://devrei.github.io/memory-arena";
@@ -24,14 +24,14 @@ export function publicUrl(pathname: string): string {
 }
 
 /** pageTitle("es", "titles.games") → "Partidas · Memory Arena" */
-export function pageTitle(lang: string | undefined, key?: string, vars?: Record<string, string | number>) {
+export function pageTitle(lang: string | undefined, key?: MessageKey, vars?: Vars) {
   const messages = MESSAGES[localeOf(lang)];
   const site = translate(messages, "meta.title");
   return key ? `${translate(messages, key, vars)} · ${site}` : site;
 }
 
 /** A string in the page's language, for meta() functions. */
-export function metaText(lang: string | undefined, key: string, vars?: Record<string, string | number>) {
+export function metaText(lang: string | undefined, key: MessageKey, vars?: Vars) {
   return translate(MESSAGES[localeOf(lang)], key, vars);
 }
 

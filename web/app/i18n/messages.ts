@@ -3,6 +3,7 @@ import en from "./en.json";
 import es from "./es.json";
 import ko from "./ko.json";
 import type { Locale } from "./locales";
-import type { Messages } from "./t";
 
-export const MESSAGES: Record<Locale, Messages> = { en, ko, es };
+// Typed as English's shape: a language missing a key English has is a type
+// error here, before any test runs.
+export const MESSAGES: Record<Locale, typeof en> = { en, ko, es };

@@ -5,18 +5,26 @@
 // A "step" is one flip. Step 0 is the start, with every card face down; a
 // game of T turns has 2T steps.
 
+import type { MessageKey } from "../i18n/t.ts";
 import type { MistakeType } from "./mistakes.ts";
 
 export type Size = { cards: number; cols: number; rows: number };
 export type Turn = { first: number; second: number; match: boolean };
 
+/** The two players with no AI, named by a key the site translates. */
+export type BotName = "random" | "perfect-memory";
+
 /**
- * Who played. Bots are named by a key ("perfect-memory") that the site
- * translates; an AI player by its model ("gpt-oss:20b"), shown as it is.
- * `via` says how an AI was run: "ollama" (a local model: the name is
- * known) or "mcp" (an outside client that named its own model).
+ * How an AI player was run: "ollama" (a local model: the name is known) or
+ * "mcp" (an outside client that named its own model).
  */
-export type Player = { kind: "bot" | "agent"; name: string; via?: "ollama" | "mcp" };
+export type Via = "ollama" | "mcp";
+
+/**
+ * Who played: a bot, or an AI player named by its model ("gpt-oss:20b"),
+ * shown as it is. Only an AI player has `via`, and it always has one.
+ */
+export type Player = { kind: "bot"; name: BotName } | { kind: "agent"; name: string; via: Via };
 
 /** What the vision model said about each picture: image id -> caption. */
 export type Vision = { models: string; recordedAt: string; captions: Record<string, string> };
@@ -122,5 +130,5 @@ export function flipAt(r: Replay, step: number): { pos: number; second: boolean;
 }
 
 /** A player's name for people: a bot's is translated, a model's shown as it is. */
-export const playerName = (p: Player, translate: (key: string) => string) =>
+export const playerName = (p: Player, translate: (key: MessageKey) => string) =>
   p.kind === "bot" ? translate(`players.${p.name}`) : p.name;

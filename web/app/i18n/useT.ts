@@ -2,7 +2,7 @@ import { useParams } from "react-router";
 
 import { DEFAULT_LOCALE, isLocale, type Locale } from "./locales";
 import { MESSAGES } from "./messages";
-import { translate } from "./t";
+import { type MessageKey, translate, type Vars } from "./t";
 
 /** The page's language, from the :lang part of the address. */
 export function useLocale(): Locale {
@@ -13,5 +13,5 @@ export function useLocale(): Locale {
 /** t("meta.title"), t("home.imagesLead", { count: 50 }) in the page's language. */
 export function useT() {
   const locale = useLocale();
-  return (key: string, vars?: Record<string, string | number>) => translate(MESSAGES[locale], key, vars);
+  return (key: MessageKey, vars?: Vars) => translate(MESSAGES[locale], key, vars);
 }

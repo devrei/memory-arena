@@ -33,7 +33,7 @@ export function GameList({ games }: { games: ReplaySummary[] }) {
                   <Link to={`/${locale}/replays/${g.id}`} className={styles.game}>
                     <span className={styles.player}>{playerName(g.player, t)}</span>
                     <span className={styles.kind} data-kind={g.player.kind}>
-                      {t(`games.kind.${g.player.kind === "bot" ? "bot" : (g.player.via ?? "ollama")}`)}
+                      {t(`games.kind.${g.player.kind === "bot" ? "bot" : g.player.via}`)}
                     </span>
                     <span className={styles.turns}>{t("games.turns", { turns: g.turns })}</span>
                     {/* Turns against the slowest game in the group, so the gap shows at a glance. */}
