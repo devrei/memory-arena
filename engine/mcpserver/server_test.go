@@ -19,7 +19,7 @@ import (
 func connect(t *testing.T, saved *[]replay.Replay) *mcp.ClientSession {
 	t.Helper()
 	k := keyfile.Load(t)
-	v := table.Vision{Models: "test", RecordedAt: "test", Captions: map[string]string{}}
+	v := table.Vision{Models: "test", RecordedAt: "test", Captions: map[game.ImageID]string{}}
 	for _, im := range k.Images {
 		v.Captions[im.ID] = im.Description
 	}

@@ -20,7 +20,7 @@ func deal(t *testing.T, cards int, seed uint64) *game.Game {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var ids []string
+	var ids []game.ImageID
 	for _, im := range images {
 		ids = append(ids, im.ID)
 	}
@@ -55,7 +55,7 @@ func TestPositionsReadLikeABook(t *testing.T) {
 func TestEveryImageIsDealtTwice(t *testing.T) {
 	for _, s := range game.Sizes {
 		g := deal(t, s.Cards, 5)
-		count := map[string]int{}
+		count := map[game.ImageID]int{}
 		for _, id := range g.Layout() {
 			count[id]++
 		}

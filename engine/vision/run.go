@@ -6,11 +6,13 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+
+	"memory-arena/game"
 )
 
 // Result is one image and what vision made of it.
 type Result struct {
-	Image string `json:"image"` // the image id: kept on this machine, never sent
+	Image game.ImageID `json:"image"` // the image id: kept on this machine, never sent
 	Seen
 }
 
@@ -37,7 +39,7 @@ func ReadRun(path string) (Run, error) {
 // LatestRun reads the newest saved run in dir that has an answer for every
 // image in ids. Runs are named by the time they were made, so the newest
 // sorts last.
-func LatestRun(dir string, ids []string) (Run, string, error) {
+func LatestRun(dir string, ids []game.ImageID) (Run, string, error) {
 	paths, err := filepath.Glob(filepath.Join(dir, "*.json"))
 	if err != nil {
 		return Run{}, "", err
@@ -61,12 +63,12 @@ func LatestRun(dir string, ids []string) (Run, string, error) {
 // picture always gets the same answer (checked on 2026-12-10: identical
 // captions and embeddings), so a recorded answer is exactly what a live
 // call would say, at no cost.
-func (r Run) Captions(ids []string) (map[string]string, error) {
-	have := map[string]string{}
+func (r Run) Captions(ids []game.ImageID) (map[game.ImageID]string, error) {
+	have := map[game.ImageID]string{}
 	for _, res := range r.Results {
 		have[res.Image] = res.Caption
 	}
-	out := map[string]string{}
+	out := map[game.ImageID]string{}
 	for _, id := range ids {
 		c, ok := have[id]
 		if !ok || c == "" {

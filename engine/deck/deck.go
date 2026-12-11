@@ -11,15 +11,17 @@ import (
 	"math"
 	"math/rand/v2"
 	"sort"
+
+	"memory-arena/game"
 )
 
 // Image is one entry of the answer key.
 type Image struct {
-	ID          string `json:"id"`
-	Theme       string `json:"theme"`
-	Group       string `json:"group"`
-	Label       string `json:"label"`
-	Description string `json:"description"`
+	ID          game.ImageID `json:"id"`
+	Theme       string       `json:"theme"`
+	Group       string       `json:"group"`
+	Label       string       `json:"label"`
+	Description string       `json:"description"`
 }
 
 // Key is the whole answer key. Retired images are not in the deck, so they
@@ -39,7 +41,7 @@ func Parse(data []byte) (Key, error) {
 	if len(k.Images) == 0 {
 		return Key{}, fmt.Errorf("the answer key has no images")
 	}
-	seen := map[string]bool{}
+	seen := map[game.ImageID]bool{}
 	for _, im := range k.Images {
 		if im.ID == "" || im.Group == "" {
 			return Key{}, fmt.Errorf("an image in the answer key has no id or group")
@@ -55,7 +57,7 @@ func Parse(data []byte) (Key, error) {
 // LookAlike says whether an image shares its group with another image in
 // the key (a golden retriever and a labrador, say). Those are the pairs
 // vision is most likely to mix up, so results are reported apart for them.
-func (k Key) LookAlike(id string) bool {
+func (k Key) LookAlike(id game.ImageID) bool {
 	var group string
 	for _, im := range k.Images {
 		if im.ID == id {

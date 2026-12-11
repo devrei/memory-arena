@@ -46,21 +46,21 @@ type Player struct {
 // viewer can show what the player was told on every flip. Only an AI player
 // is told captions; the bots read the truth.
 type Vision struct {
-	Models     string            `json:"models"`
-	RecordedAt string            `json:"recordedAt"`
-	Captions   map[string]string `json:"captions"` // image id -> caption
+	Models     string                  `json:"models"`
+	RecordedAt string                  `json:"recordedAt"`
+	Captions   map[game.ImageID]string `json:"captions"` // image id -> caption
 }
 
 // Replay is one finished game.
 type Replay struct {
-	Format     int         `json:"format"`
-	Player     Player      `json:"player"`
-	RecordedAt string      `json:"recordedAt"` // the day it was played, YYYY-MM-DD
-	Seed       uint64      `json:"seed"`
-	Size       game.Size   `json:"size"`
-	Layout     []string    `json:"layout"` // image id at each position, from 1
-	Turns      []game.Turn `json:"turns"`
-	Vision     *Vision     `json:"vision,omitempty"`
+	Format     int            `json:"format"`
+	Player     Player         `json:"player"`
+	RecordedAt string         `json:"recordedAt"` // the day it was played, YYYY-MM-DD
+	Seed       uint64         `json:"seed"`
+	Size       game.Size      `json:"size"`
+	Layout     []game.ImageID `json:"layout"` // image id at each position, from 1
+	Turns      []game.Turn    `json:"turns"`
+	Vision     *Vision        `json:"vision,omitempty"`
 }
 
 // ID names the file: who played, on which board, with which seed. A model

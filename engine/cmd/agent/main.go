@@ -98,7 +98,7 @@ func run(a *agent.Agent, cards int, seed uint64, keyPath, visionDir, out string)
 	if err != nil {
 		return err
 	}
-	var ids []string
+	var ids []game.ImageID
 	for _, im := range key.Images {
 		ids = append(ids, im.ID)
 	}

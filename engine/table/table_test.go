@@ -16,7 +16,7 @@ import (
 func deal(t *testing.T, cards int, seed uint64) (*Table, deck.Key) {
 	t.Helper()
 	k := keyfile.Load(t)
-	v := Vision{Models: "test: the answer key's descriptions", RecordedAt: "test", Captions: map[string]string{}}
+	v := Vision{Models: "test: the answer key's descriptions", RecordedAt: "test", Captions: map[game.ImageID]string{}}
 	for _, im := range k.Images {
 		v.Captions[im.ID] = im.Description
 	}
@@ -77,7 +77,7 @@ func TestThePlayerNeverHearsAnImageID(t *testing.T) {
 	}
 	for _, s := range said {
 		for _, im := range k.Images {
-			if strings.Contains(s, im.ID) {
+			if strings.Contains(s, string(im.ID)) {
 				t.Fatalf("image id %s reached the player in %q", im.ID, s)
 			}
 		}
@@ -89,7 +89,7 @@ func TestThePlayerNeverHearsAnImageID(t *testing.T) {
 
 func TestEachCaptionIsTheCardsOwn(t *testing.T) {
 	tb, k := deal(t, 30, 2)
-	want := map[string]string{}
+	want := map[game.ImageID]string{}
 	for _, im := range k.Images {
 		want[im.ID] = im.Description
 	}

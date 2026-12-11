@@ -4,6 +4,7 @@ import (
 	"slices"
 	"testing"
 
+	"memory-arena/game"
 	"memory-arena/internal/keyfile"
 )
 
@@ -43,12 +44,12 @@ func TestDrawKeepsTheMix(t *testing.T) {
 
 func TestDrawIsRepeatable(t *testing.T) {
 	k := keyfile.Load(t)
-	ids := func(seed uint64) []string {
+	ids := func(seed uint64) []game.ImageID {
 		images, err := k.Draw(15, seed)
 		if err != nil {
 			t.Fatal(err)
 		}
-		var out []string
+		var out []game.ImageID
 		for _, im := range images {
 			out = append(out, im.ID)
 		}

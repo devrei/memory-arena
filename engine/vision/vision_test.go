@@ -20,7 +20,7 @@ import (
 func TestARequestCarriesPixelsOnly(t *testing.T) {
 	k := keyfile.Load(t)
 	for _, im := range k.Images {
-		pixels, err := os.ReadFile(filepath.Join("..", "..", "assets", "images", im.ID+".webp"))
+		pixels, err := os.ReadFile(filepath.Join("..", "..", "assets", "images", string(im.ID)+".webp"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -55,7 +55,7 @@ func TestARequestCarriesPixelsOnly(t *testing.T) {
 		}
 		// Everything but the pixels, checked for anything from the answer key.
 		rest := strings.ToLower(string(req.Specification))
-		for _, word := range []string{im.ID, im.Label, im.Group, im.Description, ".webp", ".png"} {
+		for _, word := range []string{string(im.ID), im.Label, im.Group, im.Description, ".webp", ".png"} {
 			if word != "" && strings.Contains(rest, strings.ToLower(word)) {
 				t.Errorf("%s: the workflow sent mentions %q", im.ID, word)
 			}

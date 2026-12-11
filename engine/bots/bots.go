@@ -17,7 +17,7 @@ import (
 type Player interface {
 	Name() string
 	Choose(v View) int
-	Saw(pos int, image string)
+	Saw(pos int, image game.ImageID)
 }
 
 // View is the board as any player may see it: which cards are still in
@@ -42,7 +42,7 @@ func NewRandom(seed uint64) *Random { return &Random{rng: rand.New(rand.NewPCG(s
 
 func (r *Random) Name() string { return "random" }
 
-func (r *Random) Saw(int, string) {} // it remembers nothing
+func (r *Random) Saw(int, game.ImageID) {} // it remembers nothing
 
 func (r *Random) Choose(v View) int {
 	options := without(v.OnBoard, v.First)
@@ -59,18 +59,18 @@ func (r *Random) Choose(v View) int {
 // Which unseen card it picks is random (by seed), as a person's would be.
 type Memory struct {
 	rng  *rand.Rand
-	seen map[int]string // position -> image, for cards still in play
+	seen map[int]game.ImageID // position -> image, for cards still in play
 }
 
 // NewMemory makes a perfect-memory player. Stream 4 keeps its choices apart
 // from the other uses of the same seed.
 func NewMemory(seed uint64) *Memory {
-	return &Memory{rng: rand.New(rand.NewPCG(seed, 4)), seen: map[int]string{}}
+	return &Memory{rng: rand.New(rand.NewPCG(seed, 4)), seen: map[int]game.ImageID{}}
 }
 
 func (m *Memory) Name() string { return "perfect-memory" }
 
-func (m *Memory) Saw(pos int, image string) { m.seen[pos] = image }
+func (m *Memory) Saw(pos int, image game.ImageID) { m.seen[pos] = image }
 
 func (m *Memory) Choose(v View) int {
 	// Forget cards that have left the board: their pair was found.
@@ -103,7 +103,7 @@ func (m *Memory) Choose(v View) int {
 
 // knownPair finds two seen cards that show the same image, lowest first.
 func (m *Memory) knownPair(onBoard []int) (int, int, bool) {
-	at := map[string]int{}
+	at := map[game.ImageID]int{}
 	for _, p := range onBoard {
 		img, ok := m.seen[p]
 		if !ok {

@@ -44,7 +44,7 @@ var FlipTool = struct {
 type Vision struct {
 	Models     string
 	RecordedAt string
-	Captions   map[string]string // image id -> caption
+	Captions   map[game.ImageID]string // image id -> caption
 }
 
 // Table is one game with an AI player.
@@ -62,7 +62,7 @@ func Deal(key deck.Key, size game.Size, seed uint64, v Vision) (*Table, error) {
 	if err != nil {
 		return nil, err
 	}
-	ids := make([]string, len(images))
+	ids := make([]game.ImageID, len(images))
 	for i, im := range images {
 		ids[i] = im.ID
 		if v.Captions[im.ID] == "" {
@@ -176,7 +176,7 @@ func refusal(pos int, err error) error {
 // checked against the rules when it is encoded.
 func (t *Table) Replay(player replay.Player, recordedAt string) replay.Replay {
 	layout := t.g.Layout()
-	captions := map[string]string{}
+	captions := map[game.ImageID]string{}
 	for _, id := range layout {
 		captions[id] = t.vision.Captions[id]
 	}

@@ -9,6 +9,14 @@ import (
 	"math/rand/v2"
 )
 
+// ImageID names one picture: a short random code such as "n9s79", which is
+// also its file name. It says nothing about the picture, on purpose. It
+// has its own type so it cannot be mixed up with other text, such as a
+// caption or a label: turning one into the other takes a written
+// conversion, easy to spot when checking that an id never reaches a
+// vision model.
+type ImageID string
+
 // Size is a board: how many cards, laid out in a grid like the traditional
 // table game. Positions are numbered from 1, left to right, then top to
 // bottom, so position 1 is the top-left card.
@@ -61,8 +69,8 @@ type Turn struct {
 
 // Flip is what a player learns from flipping one card.
 type Flip struct {
-	Pos   int    `json:"pos"`
-	Image string `json:"image"` // image id: for the engine and the scorer, never for a vision model
+	Pos   int     `json:"pos"`
+	Image ImageID `json:"image"` // image id: for the engine and the scorer, never for a vision model
 	// Set on the second flip of a turn, when the turn is over.
 	TurnOver bool `json:"turnOver"`
 	Match    bool `json:"match"`
@@ -71,21 +79,21 @@ type Flip struct {
 // Game is one game in progress.
 type Game struct {
 	size   Size
-	layout []string // layout[pos-1] is the image id at pos
-	found  []bool   // found[pos-1] is true once that card's pair is found
-	first  int      // first card flipped this turn, or 0
+	layout []ImageID // layout[pos-1] is the image id at pos
+	found  []bool    // found[pos-1] is true once that card's pair is found
+	first  int       // first card flipped this turn, or 0
 	turns  []Turn
 	left   int // pairs not yet found
 }
 
 // New deals a game: every image twice, shuffled by the seed. The same seed
 // and images always give the same layout.
-func New(size Size, images []string, seed uint64) (*Game, error) {
+func New(size Size, images []ImageID, seed uint64) (*Game, error) {
 	if len(images) != size.Pairs() {
 		return nil, fmt.Errorf("a %d-card board needs %d images, got %d", size.Cards, size.Pairs(), len(images))
 	}
-	seen := map[string]bool{}
-	layout := make([]string, 0, size.Cards)
+	seen := map[ImageID]bool{}
+	layout := make([]ImageID, 0, size.Cards)
 	for _, id := range images {
 		if seen[id] {
 			return nil, fmt.Errorf("image %q was given twice", id)
@@ -101,11 +109,11 @@ func New(size Size, images []string, seed uint64) (*Game, error) {
 
 // FromLayout sets up a game with a known layout, as a replay does. Each
 // image must appear exactly twice.
-func FromLayout(size Size, layout []string) (*Game, error) {
+func FromLayout(size Size, layout []ImageID) (*Game, error) {
 	if len(layout) != size.Cards {
 		return nil, fmt.Errorf("a %d-card board needs %d cards, got %d", size.Cards, size.Cards, len(layout))
 	}
-	count := map[string]int{}
+	count := map[ImageID]int{}
 	for _, id := range layout {
 		count[id]++
 	}
@@ -116,7 +124,7 @@ func FromLayout(size Size, layout []string) (*Game, error) {
 	}
 	return &Game{
 		size:   size,
-		layout: append([]string(nil), layout...),
+		layout: append([]ImageID(nil), layout...),
 		found:  make([]bool, size.Cards),
 		left:   size.Pairs(),
 	}, nil
@@ -180,4 +188,4 @@ func (g *Game) Turns() []Turn { return append([]Turn(nil), g.turns...) }
 
 // Layout is the whole hidden layout. Only the scorer and the replay writer
 // may read it, never a player.
-func (g *Game) Layout() []string { return append([]string(nil), g.layout...) }
+func (g *Game) Layout() []ImageID { return append([]ImageID(nil), g.layout...) }

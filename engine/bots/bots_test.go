@@ -14,7 +14,7 @@ func deal(t *testing.T, size game.Size, seed uint64) *game.Game {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var ids []string
+	var ids []game.ImageID
 	for _, im := range images {
 		ids = append(ids, im.ID)
 	}

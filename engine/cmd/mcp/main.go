@@ -45,7 +45,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	var ids []string
+	var ids []game.ImageID
 	for _, im := range key.Images {
 		ids = append(ids, im.ID)
 	}

@@ -54,7 +54,7 @@ func run(cards int, seed uint64, who, keyPath, out string) error {
 	if err != nil {
 		return err
 	}
-	ids := make([]string, len(images))
+	ids := make([]game.ImageID, len(images))
 	for i, im := range images {
 		ids[i] = im.ID
 	}

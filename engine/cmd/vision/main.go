@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"memory-arena/deck"
+	"memory-arena/game"
 	"memory-arena/vision"
 )
 
@@ -62,9 +63,9 @@ func run(envPath, ledgerPath, keyPath, imagesDir, outDir, one string, all bool) 
 	if err != nil {
 		return err
 	}
-	var ids []string
+	var ids []game.ImageID
 	for _, im := range key.Images {
-		if all || im.ID == one {
+		if all || im.ID == game.ImageID(one) {
 			ids = append(ids, im.ID)
 		}
 	}
@@ -78,11 +79,14 @@ func run(envPath, ledgerPath, keyPath, imagesDir, outDir, one string, all bool) 
 		Models:     "roboflow serverless · CLIP ViT-B-32 + Florence-2 base, detailed caption",
 	}
 	for i, id := range ids {
-		pixels, err := os.ReadFile(filepath.Join(imagesDir, id+".webp"))
+		pixels, err := os.ReadFile(filepath.Join(imagesDir, string(id)+".webp"))
 		if err != nil {
 			return err
 		}
-		seen, err := client.Describe(pixels, id)
+		// Only the pixels are sent. The id is written as plain text into the
+		// local credit ledger, to say which image a charge was for; it never
+		// leaves this machine.
+		seen, err := client.Describe(pixels, string(id))
 		if err != nil {
 			// Keep what was seen so far, then stop.
 			_ = save(outDir, out)
