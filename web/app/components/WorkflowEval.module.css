@@ -1,0 +1,241 @@
+/* The eval as a diagram: the question (two cards) on top, the two methods
+   side by side below, each ending in its answer for the example pair. On a
+   phone the lanes stack. */
+.diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--board);
+}
+
+.question,
+.method {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.question {
+  align-items: center;
+  text-align: center;
+}
+
+.pictures {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.pictures img {
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.truth,
+.method span,
+.example span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+}
+
+/* Subgrid lines up each step across the two lanes, whatever the text
+   length: the connector, the method, the example and the answer. */
+.lane {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  gap: var(--space-2);
+}
+
+/* The connectors: a short line into each method, and from each step on. */
+.lane::before,
+.example::before,
+.answer::before {
+  content: "";
+  justify-self: center;
+  width: 2px;
+  height: var(--space-4);
+  background: var(--accent);
+}
+
+.example,
+.answer {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  text-align: center;
+}
+
+.quote {
+  font-style: italic;
+}
+
+.answer {
+  align-self: end;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.answer[data-ok="true"] {
+  color: var(--accent);
+}
+
+.answer[data-ok="false"] {
+  color: var(--error);
+}
+
+.figcaption {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.scoreName,
+.scoreNote {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.score strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.bar {
+  display: block;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--error);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.note {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.subTitle {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-lg);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.groupTitle span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 40%), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.thumbs {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.thumbs img {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.names {
+  font-size: var(--text-xs);
+  text-transform: capitalize;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  list-style: none;
+}
+
+.marks [data-ok="true"] {
+  color: var(--accent);
+}
+
+.marks [data-ok="false"] {
+  color: var(--error);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
