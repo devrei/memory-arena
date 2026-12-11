@@ -158,9 +158,10 @@
       "game": "Done: the game rules and the three boards",
       "bots": "Done: the random bot and the perfect-memory bot",
       "replays": "Done: recorded games you can step through",
-      "vision": "Next: the vision step, tested on its own",
-      "agent": "Then: the AI agent, and sorting its mistakes",
-      "live": "Last: playing live with your own API key"
+      "vision": "Done: the vision step, a Roboflow workflow",
+      "agent": "Done: AI players, a local model and Claude through MCP",
+      "live": "Last: playing live with your own API key",
+      "mistakes": "Next: sorting each AI mistake into vision, memory or strategy"
     },
     "gamesLink": "See the recorded games →",
     "workflow": {

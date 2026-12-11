@@ -158,9 +158,10 @@
       "game": "Listo: las reglas del juego y los tres tableros",
       "bots": "Listo: el bot al azar y el bot de memoria perfecta",
       "replays": "Listo: partidas grabadas que puedes ver paso a paso",
-      "vision": "Sigue: el paso de visión, probado por separado",
-      "agent": "Después: el agente de IA y la clasificación de sus errores",
-      "live": "Al final: jugar en vivo con tu propia clave de API"
+      "vision": "Listo: el paso de visión, un workflow de Roboflow",
+      "agent": "Listo: jugadores de IA, un modelo local y Claude por MCP",
+      "live": "Al final: jugar en vivo con tu propia clave de API",
+      "mistakes": "Sigue: clasificar cada error de la IA como de visión, memoria o estrategia"
     },
     "gamesLink": "Ver las partidas grabadas →",
     "workflow": {
