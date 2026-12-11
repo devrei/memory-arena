@@ -32,11 +32,33 @@
   font-weight: 700;
 }
 
-/* Room for two lines, so nothing below jumps as captions change. */
+/* Room for two lines, so nothing below jumps as captions change; more in
+   an AI game, which also shows what vision said. */
 .caption {
   grid-area: caption;
   min-height: 3em;
   margin: 0;
+}
+
+.caption:has(.vision) {
+  min-height: 7.5em;
+}
+
+/* What vision told the player: its own line, set apart from the truth. */
+.vision {
+  display: block;
+  margin-block: var(--space-1);
+  padding-inline-start: var(--space-2);
+  border-inline-start: 3px solid var(--accent);
+  font-style: italic;
+}
+
+/* Two different pictures, one description: a vision mistake waiting to happen. */
+.same {
+  display: block;
+  margin-block-start: var(--space-1);
+  color: var(--error);
+  font-weight: 700;
 }
 
 .controls {
@@ -142,5 +164,9 @@
 
   .caption {
     min-height: 6em;
+  }
+
+  .caption:has(.vision) {
+    min-height: 12em;
   }
 }

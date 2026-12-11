@@ -74,7 +74,14 @@
     "captionStart": "Las {cards} cartas están boca abajo. Presiona Siguiente para voltear una carta a la vez, o Reproducir.",
     "captionFlip": "Turno {turn}: carta {pos} — {label}.",
     "captionMatch": "Hace par con la carta {other}: par encontrado.",
-    "captionMiss": "No hace par — la carta {other} era {label}. Las dos vuelven a quedar boca abajo."
+    "captionMiss": "No hace par — la carta {other} era {label}. Las dos vuelven a quedar boca abajo.",
+    "via": {
+      "ollama": "Se corrió en la computadora del proyecto con Ollama.",
+      "mcp": "Jugada por MCP. El nombre del modelo es el que dio el jugador; no se verifica."
+    },
+    "visionNote": "El jugador nunca vio las imágenes: en cada volteo solo recibió la descripción del modelo de visión ({models}, grabada el {date}). Las imágenes de aquí son para ti.",
+    "visionSaid": "La visión dijo: “{caption}”",
+    "sameCaption": "La visión describió las dos imágenes con las mismas palabras."
   },
   "landing": {
     "kicker": "Una evaluación de IA que puedes ver",

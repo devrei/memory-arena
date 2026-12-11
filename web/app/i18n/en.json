@@ -74,7 +74,14 @@
     "captionStart": "All {cards} cards are face down. Press Next to flip one card at a time, or Play.",
     "captionFlip": "Turn {turn}: card {pos} — {label}.",
     "captionMatch": "It matches card {other}: pair found.",
-    "captionMiss": "Not a match — card {other} was {label}. Both turn face down again."
+    "captionMiss": "Not a match — card {other} was {label}. Both turn face down again.",
+    "via": {
+      "ollama": "Run on this project's machine with Ollama.",
+      "mcp": "Played through MCP. The model name is the one the player gave; it is not checked."
+    },
+    "visionNote": "The player never saw the pictures: on each flip it was told only the vision model's caption ({models}, recorded {date}). The pictures here are for you.",
+    "visionSaid": "Vision said: “{caption}”",
+    "sameCaption": "Vision described both pictures in the same words."
   },
   "landing": {
     "kicker": "An AI evaluation you can watch",

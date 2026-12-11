@@ -56,6 +56,12 @@ export default function ReplayPage({ loaderData, params }: Route.ComponentProps)
         <ShareButton title={t("replay.title", { player, cards: replay.size.cards })} />
       </div>
       <p className={styles.label}>{t("replay.recorded", { player, date: replay.recordedAt })}</p>
+      {replay.player.via && <p className={styles.note}>{t(`replay.via.${replay.player.via}`)}</p>}
+      {replay.vision && (
+        <p className={styles.note}>
+          {t("replay.visionNote", { models: replay.vision.models, date: replay.vision.recordedAt })}
+        </p>
+      )}
       <ReplayViewer replay={replay} images={images} />
     </main>
   );

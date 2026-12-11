@@ -74,7 +74,14 @@
     "captionStart": "카드 {cards}장이 모두 뒷면입니다. 다음을 눌러 한 장씩 뒤집거나 재생을 누르세요.",
     "captionFlip": "턴 {turn}: 카드 {pos} — {label}.",
     "captionMatch": "짝이 맞음 — 카드 {other}. 짝을 찾았습니다.",
-    "captionMiss": "짝이 아님 — 카드 {other}: {label}. 두 장 모두 다시 뒷면으로 뒤집힙니다."
+    "captionMiss": "짝이 아님 — 카드 {other}: {label}. 두 장 모두 다시 뒷면으로 뒤집힙니다.",
+    "via": {
+      "ollama": "이 프로젝트의 컴퓨터에서 Ollama로 실행했습니다.",
+      "mcp": "MCP로 참여한 경기입니다. 모델 이름은 플레이어가 직접 밝힌 것이며 확인하지 않았습니다."
+    },
+    "visionNote": "플레이어는 그림을 보지 못했습니다. 카드를 넘길 때마다 비전 모델의 설명만 들었습니다 (모델: {models} · 기록: {date}). 여기 보이는 그림은 보는 사람을 위한 것입니다.",
+    "visionSaid": "비전 모델의 설명: “{caption}”",
+    "sameCaption": "비전 모델이 두 그림을 똑같은 말로 설명했습니다."
   },
   "landing": {
     "kicker": "지켜볼 수 있는 AI 평가",

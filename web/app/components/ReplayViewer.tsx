@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { useT } from "~/i18n/useT";
-import { boardAt, flipAt, totalSteps, type Replay } from "~/lib/replay";
+import { boardAt, flipAt, sameCaption, totalSteps, type Replay } from "~/lib/replay";
 
 import { type CardImage, ReplayBoard } from "./ReplayBoard";
 import styles from "./ReplayViewer.module.css";
@@ -156,7 +156,10 @@ export function ReplayViewer({
   );
 }
 
-/** What just happened, in words. */
+/**
+ * What just happened, in words. In an AI game it also says what vision told
+ * the player about the card, which is all the player knew of it.
+ */
 function Caption({
   replay,
   step,
@@ -178,7 +181,18 @@ function Caption({
     pos: flip.pos,
     label: label(flip.pos),
   });
-  if (!flip.second) return <>{shown}</>;
+  const said = replay.vision && (
+    <span className={styles.vision}>
+      {t("replay.visionSaid", { caption: replay.vision.captions[replay.layout[flip.pos - 1]] })}
+    </span>
+  );
+  if (!flip.second)
+    return (
+      <>
+        {shown}
+        {said}
+      </>
+    );
 
   const other = flip.turn.first;
   const result = flip.turn.match
@@ -186,7 +200,11 @@ function Caption({
     : t("replay.captionMiss", { other, label: label(other) });
   return (
     <>
-      {shown} <strong>{result}</strong>
+      {shown}
+      {said} <strong>{result}</strong>
+      {sameCaption(replay, flip.turn.first, flip.turn.second) && (
+        <span className={styles.same}>{t("replay.sameCaption")}</span>
+      )}
     </>
   );
 }
