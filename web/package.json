@@ -9,6 +9,7 @@
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc",
     "test": "node --test --no-warnings 'app/**/*.test.ts'",
+    "prebuild:pages": "node scripts/copy-assets.mjs",
     "build:pages": "BASE_PATH=${BASE_PATH:-/memory-arena} react-router build && BASE_PATH=${BASE_PATH:-/memory-arena} node scripts/flatten-pages.mjs"
   },
   "dependencies": {
