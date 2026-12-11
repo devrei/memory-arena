@@ -18,15 +18,28 @@ import (
 // Format is bumped whenever the file layout changes.
 const Format = 1
 
-// Player says who played. Kind is "bot" for the players with no AI, and
-// "agent" for an AI model, whose Name is the model ("gpt-oss:20b").
+// Kind says what sort of player played.
+type Kind string
+
+const (
+	Bot   Kind = "bot"   // a player with no AI, reading the truth
+	Agent Kind = "agent" // an AI model, told only vision's captions
+)
+
+// Via says how an AI player was run.
+type Via string
+
+const (
+	ViaOllama Via = "ollama" // a local model, run by cmd/agent, so the name is known
+	ViaMCP    Via = "mcp"    // an outside client, which names its own model: self-reported, not checked
+)
+
+// Player says who played. A bot's Name is its key ("perfect-memory"); an
+// AI player's is its model ("gpt-oss:20b"), and only an AI player has Via.
 type Player struct {
-	Kind string `json:"kind"`
+	Kind Kind   `json:"kind"`
 	Name string `json:"name"`
-	// Via says how an AI player was run: "ollama" (a local model, run by
-	// cmd/agent, so the name is known) or "mcp" (an outside client, which
-	// names its own model: self-reported, not checked).
-	Via string `json:"via,omitempty"`
+	Via  Via    `json:"via,omitempty"`
 }
 
 // Vision is what the vision model said about each picture in the game, so a
@@ -87,6 +100,9 @@ func Check(r Replay) error {
 	if err != nil {
 		return err
 	}
+	if err := checkPlayer(r); err != nil {
+		return err
+	}
 	if size != r.Size {
 		return fmt.Errorf("board %+v is not the standard %d-card grid", r.Size, r.Size.Cards)
 	}
@@ -115,6 +131,33 @@ func Check(r Replay) error {
 				return fmt.Errorf("vision has no caption for a card on the board")
 			}
 		}
+	}
+	return nil
+}
+
+// checkPlayer holds a replay to the two shapes a player can have: a bot,
+// with no Via and no captions (it reads the truth), or an AI player, run
+// one of the known ways and told vision's captions. The site's types say
+// the same, so a file that passes here is one the site can show.
+func checkPlayer(r Replay) error {
+	p := r.Player
+	if p.Name == "" {
+		return fmt.Errorf("the player has no name")
+	}
+	switch p.Kind {
+	case Bot:
+		if p.Via != "" || r.Vision != nil {
+			return fmt.Errorf("bot %q has a via or captions; bots read the truth", p.Name)
+		}
+	case Agent:
+		if p.Via != ViaOllama && p.Via != ViaMCP {
+			return fmt.Errorf("AI player %q was run via %q; want %q or %q", p.Name, p.Via, ViaOllama, ViaMCP)
+		}
+		if r.Vision == nil {
+			return fmt.Errorf("AI player %q has no captions; an AI player is told only vision's captions", p.Name)
+		}
+	default:
+		return fmt.Errorf("player kind %q; want %q or %q", p.Kind, Bot, Agent)
 	}
 	return nil
 }

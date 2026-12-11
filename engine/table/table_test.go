@@ -82,7 +82,7 @@ func TestThePlayerNeverHearsAnImageID(t *testing.T) {
 			}
 		}
 	}
-	if _, err := replay.Encode(tb.Replay(replay.Player{Kind: "agent", Name: "test"}, "test")); err != nil {
+	if _, err := replay.Encode(tb.Replay(replay.Player{Kind: replay.Agent, Name: "test", Via: replay.ViaMCP}, "test")); err != nil {
 		t.Fatal(err)
 	}
 }

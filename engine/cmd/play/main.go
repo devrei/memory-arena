@@ -79,7 +79,7 @@ func run(cards int, seed uint64, who, keyPath, out string) error {
 
 	r := replay.Replay{
 		Format:     replay.Format,
-		Player:     replay.Player{Kind: "bot", Name: p.Name()},
+		Player:     replay.Player{Kind: replay.Bot, Name: p.Name()},
 		RecordedAt: time.Now().Format(time.DateOnly),
 		Seed:       seed,
 		Size:       size,

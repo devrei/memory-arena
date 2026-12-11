@@ -150,7 +150,7 @@ func (s *Server) keepUnfinished() string {
 	if s.tb == nil || s.tb.Over() || s.save == nil || len(s.log.Flips) == 0 {
 		return ""
 	}
-	dir, err := s.save(s.tb.Replay(replay.Player{Kind: "agent", Name: s.log.Player, Via: "mcp"}, s.started.Format(time.DateOnly)), *s.log, false)
+	dir, err := s.save(s.tb.Replay(replay.Player{Kind: replay.Agent, Name: s.log.Player, Via: replay.ViaMCP}, s.started.Format(time.DateOnly)), *s.log, false)
 	if err != nil {
 		return "The unfinished game's log was not saved: " + err.Error() + "\n\n"
 	}
@@ -196,7 +196,7 @@ func (s *Server) flip(_ context.Context, req *mcp.CallToolRequest) (*mcp.CallToo
 		return refuse("Refused: %s", err), nil
 	}
 	if s.tb.Over() && s.save != nil {
-		dir, err := s.save(s.tb.Replay(replay.Player{Kind: "agent", Name: s.log.Player, Via: "mcp"}, s.started.Format(time.DateOnly)), *s.log, true)
+		dir, err := s.save(s.tb.Replay(replay.Player{Kind: replay.Agent, Name: s.log.Player, Via: replay.ViaMCP}, s.started.Format(time.DateOnly)), *s.log, true)
 		if err != nil {
 			return text("%s\nNot saved: %s", out, err), nil
 		}

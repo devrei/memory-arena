@@ -98,7 +98,7 @@ func TestAGameOverMCPIsSavedWhenItEnds(t *testing.T) {
 	if len(saved) != 1 {
 		t.Fatalf("%d games saved, want 1", len(saved))
 	}
-	if p := saved[0].Player; p.Kind != "agent" || p.Name != "test player" || p.Via != "mcp" {
+	if p := saved[0].Player; p.Kind != replay.Agent || p.Name != "test player" || p.Via != replay.ViaMCP {
 		t.Errorf("player %+v", p)
 	}
 	if board, _ := call(t, cs, "board", nil); !strings.Contains(board, "The game is over") {

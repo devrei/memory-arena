@@ -126,7 +126,7 @@ func run(a *agent.Agent, cards int, seed uint64, keyPath, visionDir, out string)
 		lg.Result = playErr.Error()
 	}
 
-	r := tb.Replay(replay.Player{Kind: "agent", Name: a.Model, Via: "ollama"}, started.Format(time.DateOnly))
+	r := tb.Replay(replay.Player{Kind: replay.Agent, Name: a.Model, Via: replay.ViaOllama}, started.Format(time.DateOnly))
 	dir, saveErr := table.Save(out, started, r, lg, playErr == nil)
 	fmt.Fprintf(os.Stderr, "%d turns, %d flips, %d refused, %d unreadable calls, %d loose calls played, %d text-only replies, %s waiting; most context used %d of %d tokens\n",
 		tb.Turns(), stats.Flips, stats.Refused, stats.BadCalls, stats.LooseCalls, stats.TextReplies, time.Duration(stats.WaitMs)*time.Millisecond, stats.MaxPrompt, a.Context)
