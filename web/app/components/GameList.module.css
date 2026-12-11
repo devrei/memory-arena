@@ -1,3 +1,19 @@
+.groups {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.board {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
 .list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
@@ -11,6 +27,7 @@
   display: grid;
   grid-template-columns: 1fr auto;
   gap: var(--space-1) var(--space-3);
+  height: 100%;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
@@ -23,9 +40,8 @@
   border-color: var(--accent);
 }
 
-.cards {
+.player {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
   font-weight: 700;
 }
 
@@ -35,8 +51,35 @@
   font-weight: 700;
 }
 
-.player {
+.kind {
   grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.kind[data-kind="agent"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 0.375rem;
+  border-radius: 99px;
+  background: var(--board);
+  overflow: hidden;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
 }
 
 .recorded {

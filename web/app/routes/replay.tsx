@@ -7,6 +7,7 @@ import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
 import { readAnswerKey } from "~/lib/key.server";
 import { metaText, pageMeta, pageTitle } from "~/lib/meta";
+import { playerName } from "~/lib/replay";
 import { readReplay } from "~/lib/replays.server";
 
 import type { Route } from "./+types/replay";
@@ -32,7 +33,7 @@ export function loader({ params }: Route.LoaderArgs) {
 export function meta({ params, loaderData }: Route.MetaArgs) {
   const r = loaderData?.replay;
   if (!r) return [{ title: pageTitle(params.lang, "titles.replay") }];
-  const player = metaText(params.lang, `players.${r.player.name}`);
+  const player = playerName(r.player, (key) => metaText(params.lang, key));
   return pageMeta({
     lang: params.lang,
     path: `replays/${params.id}`,
@@ -44,7 +45,7 @@ export function meta({ params, loaderData }: Route.MetaArgs) {
 export default function ReplayPage({ loaderData, params }: Route.ComponentProps) {
   const t = useT();
   const { replay, images } = loaderData;
-  const player = t(`players.${replay.player.name}`);
+  const player = playerName(replay.player, t);
   return (
     <main className={styles.page}>
       <Link to={`/${params.lang}/games`} className={styles.back}>

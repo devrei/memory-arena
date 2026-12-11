@@ -8,21 +8,60 @@
 export type Size = { cards: number; cols: number; rows: number };
 export type Turn = { first: number; second: number; match: boolean };
 
+/**
+ * Who played. Bots are named by a key ("perfect-memory") that the site
+ * translates; an AI player by its model ("gpt-oss:20b"), shown as it is.
+ * `via` says how an AI was run: "ollama" (a local model: the name is
+ * known) or "mcp" (an outside client that named its own model).
+ */
+export type Player = { kind: "bot" | "agent"; name: string; via?: "ollama" | "mcp" };
+
+/** What the vision model said about each picture: image id -> caption. */
+export type Vision = { models: string; recordedAt: string; captions: Record<string, string> };
+
 export type Replay = {
   format: 1;
-  player: { kind: "bot"; name: string };
+  player: Player;
   recordedAt: string; // YYYY-MM-DD, the day it was played
   seed: number;
   size: Size;
   layout: string[]; // image id at each position; layout[0] is position 1
   turns: Turn[];
+  vision?: Vision; // AI games only: the bots read the truth
 };
 
 /** What a list of games shows about each one. */
-export type ReplaySummary = { id: string; player: string; cards: number; turns: number; recordedAt: string };
+export type ReplaySummary = {
+  id: string;
+  player: Player;
+  cards: number;
+  seed: number;
+  turns: number;
+  recordedAt: string;
+};
+
+/**
+ * Lower-case letters and digits, every other run of characters one hyphen:
+ * "gpt-oss:20b" -> "gpt-oss-20b". The same rule as the engine's Slug.
+ */
+export const slug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
 /** The replay's file name without .json, as the engine names it. */
-export const replayId = (r: Replay) => `${r.player.name}-${r.size.cards}-seed${r.seed}`;
+export const replayId = (r: Replay) => `${slug(r.player.name)}-${r.size.cards}-seed${r.seed}`;
+
+/**
+ * True when vision described two different pictures in the same words: the
+ * player could not tell them apart, whatever its memory.
+ */
+export function sameCaption(r: Replay, a: number, b: number): boolean {
+  if (!r.vision) return false;
+  const [ia, ib] = [r.layout[a - 1], r.layout[b - 1]];
+  return ia !== ib && r.vision.captions[ia] === r.vision.captions[ib];
+}
 
 /**
  * How one card looks at a step:
@@ -78,3 +117,7 @@ export function flipAt(r: Replay, step: number): { pos: number; second: boolean;
   const second = step % 2 === 0;
   return { pos: second ? turn.second : turn.first, second, turn };
 }
+
+/** A player's name for people: a bot's is translated, a model's shown as it is. */
+export const playerName = (p: Player, translate: (key: string) => string) =>
+  p.kind === "bot" ? translate(`players.${p.name}`) : p.name;

@@ -8,14 +8,15 @@ import styles from "./ScaleTable.module.css";
 const PLAYERS = ["perfect-memory", "random"] as const;
 
 /**
- * Turns taken by each bot on each board, from the recorded games: the two
- * ends of the scale every AI agent is measured on. Each number links to
- * the game it came from.
+ * Turns taken by each bot on each board, from the recorded games on deal 1
+ * (the one deal recorded at every size): the two ends of the scale every AI
+ * agent is measured on. Each number links to the game it came from.
  */
 export function ScaleTable({ games }: { games: ReplaySummary[] }) {
   const t = useT();
   const locale = useLocale();
-  const boards = [...new Set(games.map((g) => g.cards))].sort((a, b) => a - b);
+  const bots = games.filter((g) => g.player.kind === "bot" && g.seed === 1);
+  const boards = [...new Set(bots.map((g) => g.cards))].sort((a, b) => a - b);
   return (
     <table className={styles.table}>
       <thead>
@@ -33,7 +34,7 @@ export function ScaleTable({ games }: { games: ReplaySummary[] }) {
           <tr key={cards}>
             <th scope="row">{t("games.cards", { cards })}</th>
             {PLAYERS.map((p) => {
-              const g = games.find((x) => x.cards === cards && x.player === p);
+              const g = bots.find((x) => x.cards === cards && x.player.name === p);
               return (
                 <td key={p}>
                   {g ? <Link to={`/${locale}/replays/${g.id}`}>{t("games.turns", { turns: g.turns })}</Link> : "—"}

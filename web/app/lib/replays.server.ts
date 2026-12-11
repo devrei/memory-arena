@@ -22,12 +22,19 @@ export function readReplay(id: string): Replay | null {
 }
 
 /**
- * A short summary of every replay, for lists: smallest board first, perfect
- * memory before random. Lists never carry whole games, which can be large.
+ * A short summary of every replay, for lists: smallest board first, then by
+ * deal, then fewest turns. Lists never carry whole games, which can be large.
  */
 export function replaySummaries(): ReplaySummary[] {
   return replayIds()
     .map((id) => readReplay(id)!)
-    .sort((a, b) => a.size.cards - b.size.cards || a.player.name.localeCompare(b.player.name))
-    .map((r) => ({ id: replayId(r), player: r.player.name, cards: r.size.cards, turns: r.turns.length, recordedAt: r.recordedAt }));
+    .sort((a, b) => a.size.cards - b.size.cards || a.seed - b.seed || a.turns.length - b.turns.length)
+    .map((r) => ({
+      id: replayId(r),
+      player: r.player,
+      cards: r.size.cards,
+      seed: r.seed,
+      turns: r.turns.length,
+      recordedAt: r.recordedAt,
+    }));
 }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { boardAt, flipAt, replayId, totalSteps, type Replay } from "./replay.ts";
+import { boardAt, flipAt, replayId, slug, totalSteps, type Replay } from "./replay.ts";
 
 // The committed replays: real bot games, checked by the engine when written.
 const dir = new URL("../../../replays/", import.meta.url);
@@ -63,4 +63,11 @@ test("steps outside the game are clamped or empty", () => {
   assert.deepEqual(boardAt(r, totalSteps(r) + 9), boardAt(r, totalSteps(r)));
   assert.equal(flipAt(r, 0), null);
   assert.equal(flipAt(r, totalSteps(r) + 1), null);
+});
+
+test("slug names files as the engine does", () => {
+  // The same cases as the engine's TestSlug.
+  assert.equal(slug("perfect-memory"), "perfect-memory");
+  assert.equal(slug("gpt-oss:20b"), "gpt-oss-20b");
+  assert.equal(slug("Claude Opus 5.5"), "claude-opus-5-5");
 });

@@ -36,10 +36,16 @@
   },
   "games": {
     "title": "Recorded games",
-    "lead": "Real games by the two bots that need no AI. The random bot remembers nothing; the perfect-memory bot never forgets a card. Every AI agent will land somewhere between them.",
+    "lead": "Real games, grouped by board. Every player in a group got the same cards in the same places, so their turns compare directly. The bots mark the two ends: the random bot remembers nothing, the perfect-memory bot never forgets a card. The AI players hear each card only as a vision model's caption.",
     "cards": "{cards} cards",
     "turns": "{turns} turns",
-    "recorded": "recorded run · {date}"
+    "recorded": "recorded run · {date}",
+    "board": "{cards} cards · deal {seed}",
+    "kind": {
+      "bot": "Bot",
+      "ollama": "AI · run locally",
+      "mcp": "AI · through MCP"
+    }
   },
   "replay": {
     "allGames": "← All games",
@@ -163,7 +169,7 @@
   },
   "descriptions": {
     "home": "An AI agent plays the memory card game, seeing each card only through a vision model. Every mistake is traced to one cause: vision, memory or strategy.",
-    "games": "Recorded games by a random bot and a perfect-memory bot on boards of 30, 50 and 100 cards. Step through any game one flip at a time.",
+    "games": "Recorded games by bots and AI players on the same boards. Step through any game one flip at a time, with what vision told the AI on each flip.",
     "cards": "The 50 images in the deck: mostly clearly different subjects, plus nine look-alike pairs, where vision mistakes happen.",
     "how": "How one turn works, how each mistake is blamed on vision, memory or strategy, and what is built so far.",
     "replay": "{player} on a board of {cards} cards: {turns} turns. A recorded game you can step through one flip at a time."

@@ -36,10 +36,16 @@
   },
   "games": {
     "title": "Partidas grabadas",
-    "lead": "Partidas reales de los dos bots que no usan IA. El bot al azar no recuerda nada; el de memoria perfecta nunca olvida una carta. Cualquier agente de IA va a quedar en algún punto entre los dos.",
+    "lead": "Partidas reales, agrupadas por tablero. Todos los jugadores de un grupo tuvieron las mismas cartas en los mismos lugares, así que sus turnos se comparan directo. Los bots marcan los dos extremos: el bot al azar no recuerda nada y el de memoria perfecta nunca olvida una carta. Los jugadores de IA solo conocen cada carta por la descripción de un modelo de visión.",
     "cards": "{cards} cartas",
     "turns": "{turns} turnos",
-    "recorded": "partida grabada · {date}"
+    "recorded": "partida grabada · {date}",
+    "board": "{cards} cartas · reparto {seed}",
+    "kind": {
+      "bot": "Bot",
+      "ollama": "IA · en local",
+      "mcp": "IA · por MCP"
+    }
   },
   "replay": {
     "allGames": "← Todas las partidas",
@@ -163,7 +169,7 @@
   },
   "descriptions": {
     "home": "Un agente de IA juega memorama y solo ve cada carta a través de un modelo de visión. Cada error se atribuye a una sola causa: visión, memoria o estrategia.",
-    "games": "Partidas grabadas de un bot al azar y un bot de memoria perfecta en tableros de 30, 50 y 100 cartas. Revisa cualquier partida volteo por volteo.",
+    "games": "Partidas grabadas de bots y jugadores de IA en los mismos tableros. Revisa cualquier partida volteo por volteo, con lo que la visión le dijo a la IA en cada uno.",
     "cards": "Las 50 imágenes del mazo: casi todas claramente distintas, más nueve pares parecidos, que es donde la visión se equivoca.",
     "how": "Cómo funciona un turno, cómo cada error se atribuye a la visión, la memoria o la estrategia, y lo que ya está hecho.",
     "replay": "{player} en un tablero de {cards} cartas: {turns} turnos. Una partida grabada que puedes revisar volteo por volteo."
