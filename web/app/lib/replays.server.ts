@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import { mistakeCounts } from "./mistakes.ts";
 import { replayId, type Replay, type ReplaySummary } from "./replay.ts";
 
 // Builds run from web/, so the repo root is one level up.
@@ -36,5 +37,6 @@ export function replaySummaries(): ReplaySummary[] {
       seed: r.seed,
       turns: r.turns.length,
       recordedAt: r.recordedAt,
+      mistakes: mistakeCounts(r),
     }));
 }

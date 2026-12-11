@@ -81,7 +81,20 @@
     },
     "visionNote": "The player never saw the pictures: on each flip it was told only the vision model's caption ({models}, recorded {date}). The pictures here are for you.",
     "visionSaid": "Vision said: “{caption}”",
-    "sameCaption": "Vision described both pictures in the same words."
+    "sameCaption": "Vision described both pictures in the same words.",
+    "mistake": {
+      "vision": "Vision mistake.",
+      "memory": "Memory mistake.",
+      "strategy": "Strategy mistake."
+    },
+    "reason": {
+      "alike": "It paired two different pictures that vision described in the same words.",
+      "twoWays": "It had seen the match, card {partner}, but vision described the two differently.",
+      "unsure": "It had seen the match, card {partner}, but also a different picture described in the same words, so it could not tell which.",
+      "forgot": "It had already seen the match, card {partner}, but turned another card.",
+      "knownFirst": "It started with a card it already knew, with no known match, while unseen cards were still face down.",
+      "knownSecond": "Nothing it knew pointed to a match, yet it turned a card it already knew instead of a new one."
+    }
   },
   "landing": {
     "kicker": "An AI evaluation you can watch",
@@ -110,6 +123,14 @@
     "strategy": {
       "name": "Strategy",
       "text": "The agent flipped a card it already knew, while cards it had never seen were still on the board."
+    },
+    "none": "No wasted turns",
+    "wasted": "Wasted turns:",
+    "howLink": "How mistakes are sorted",
+    "count": {
+      "vision": "{n} vision",
+      "memory": "{n} memory",
+      "strategy": "{n} strategy"
     }
   },
   "how": {
@@ -139,7 +160,7 @@
       }
     },
     "mistakesTitle": "Three kinds of mistake",
-    "mistakesLead": "Each wasted turn gets exactly one cause, so the counts add up.",
+    "mistakesLead": "A wasted turn is a miss that a player who remembered everything it was told would not have made; misses while exploring new cards do not count. Each wasted turn gets exactly one cause, so the counts add up.",
     "boardsTitle": "Three board sizes",
     "boardsLead": "Games start small so a person can follow every flip, then grow.",
     "boards": {
@@ -164,7 +185,7 @@
       "vision": "Done: the vision step, a Roboflow workflow",
       "agent": "Done: AI players, a local model and Claude through MCP",
       "live": "Last: playing live with your own API key",
-      "mistakes": "Next: sorting each AI mistake into vision, memory or strategy"
+      "mistakes": "Each wasted turn sorted into vision, memory or strategy"
     },
     "gamesLink": "See the recorded games →",
     "workflow": {

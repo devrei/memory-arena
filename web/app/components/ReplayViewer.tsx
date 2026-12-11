@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { useT } from "~/i18n/useT";
+import { type Mistake, mistakes } from "~/lib/mistakes";
 import { boardAt, flipAt, sameCaption, totalSteps, type Replay } from "~/lib/replay";
 
 import { type CardImage, ReplayBoard } from "./ReplayBoard";
@@ -23,6 +24,8 @@ export function ReplayViewer({
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<number>(SPEEDS[0]);
+  // Worked out once: a game's mistakes never change.
+  const wasted = useMemo(() => mistakes(replay), [replay]);
 
   // While playing, move one flip on at the chosen speed; stop at the end.
   useEffect(() => {
@@ -137,7 +140,7 @@ export function ReplayViewer({
 
         {/* Read aloud on each step, but not while playing: it would never stop. */}
         <p className={styles.caption} aria-live={playing ? "off" : "polite"}>
-          <Caption replay={replay} step={step} images={images} />
+          <Caption replay={replay} step={step} images={images} wasted={wasted} />
         </p>
 
         <label className={styles.scrub}>
@@ -164,10 +167,12 @@ function Caption({
   replay,
   step,
   images,
+  wasted,
 }: {
   replay: Replay;
   step: number;
   images: Record<string, CardImage>;
+  wasted: (Mistake | null)[];
 }) {
   const t = useT();
   const flip = flipAt(replay, step);
@@ -195,6 +200,8 @@ function Caption({
     );
 
   const other = flip.turn.first;
+  // A wasted turn is explained once both of its cards are showing.
+  const mistake = wasted[turn - 1];
   const result = flip.turn.match
     ? t("replay.captionMatch", { other })
     : t("replay.captionMiss", { other, label: label(other) });
@@ -202,8 +209,15 @@ function Caption({
     <>
       {shown}
       {said} <strong>{result}</strong>
-      {sameCaption(replay, flip.turn.first, flip.turn.second) && (
-        <span className={styles.same}>{t("replay.sameCaption")}</span>
+      {mistake ? (
+        <span className={styles.mistake} data-type={mistake.type}>
+          <strong>{t(`replay.mistake.${mistake.type}`)}</strong>{" "}
+          {t(`replay.reason.${mistake.reason}`, { first: flip.turn.first, second: flip.turn.second, partner: mistake.partner })}
+        </span>
+      ) : (
+        sameCaption(replay, flip.turn.first, flip.turn.second) && (
+          <span className={styles.same}>{t("replay.sameCaption")}</span>
+        )
       )}
     </>
   );

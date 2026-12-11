@@ -82,6 +82,10 @@
   background: var(--accent);
 }
 
+.mistakes {
+  grid-column: 1 / -1;
+}
+
 .recorded {
   grid-column: 1 / -1;
   color: var(--muted);

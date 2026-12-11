@@ -1,0 +1,35 @@
+/* One chip per kind of mistake, its colour on the border and the text, so
+   the kind is never told by colour alone. The colours match the How page. */
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.label,
+.none {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.count {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--type-colour);
+  border-radius: var(--radius-pill);
+  color: var(--type-colour);
+  font-weight: 700;
+}
+
+.count[data-type="vision"] {
+  --type-colour: var(--error);
+}
+
+.count[data-type="memory"] {
+  --type-colour: var(--memory);
+}
+
+.count[data-type="strategy"] {
+  --type-colour: var(--accent-2);
+}

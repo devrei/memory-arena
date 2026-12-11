@@ -61,6 +61,30 @@
   font-weight: 700;
 }
 
+/* Why a turn was wasted, coloured by its kind and named in words. */
+.mistake {
+  display: block;
+  margin-block-start: var(--space-1);
+  padding-inline-start: var(--space-2);
+  border-inline-start: 3px solid var(--type-colour);
+}
+
+.mistake strong {
+  color: var(--type-colour);
+}
+
+.mistake[data-type="vision"] {
+  --type-colour: var(--error);
+}
+
+.mistake[data-type="memory"] {
+  --type-colour: var(--memory);
+}
+
+.mistake[data-type="strategy"] {
+  --type-colour: var(--accent-2);
+}
+
 .controls {
   grid-area: controls;
   display: flex;

@@ -5,6 +5,8 @@
 // A "step" is one flip. Step 0 is the start, with every card face down; a
 // game of T turns has 2T steps.
 
+import type { MistakeType } from "./mistakes.ts";
+
 export type Size = { cards: number; cols: number; rows: number };
 export type Turn = { first: number; second: number; match: boolean };
 
@@ -32,6 +34,7 @@ export type Replay = {
 
 /** What a list of games shows about each one. */
 export type ReplaySummary = {
+  mistakes: Record<MistakeType, number>; // wasted turns by cause
   id: string;
   player: Player;
   cards: number;

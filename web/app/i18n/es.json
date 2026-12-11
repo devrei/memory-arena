@@ -81,7 +81,20 @@
     },
     "visionNote": "El jugador nunca vio las imágenes: en cada volteo solo recibió la descripción del modelo de visión ({models}, grabada el {date}). Las imágenes de aquí son para ti.",
     "visionSaid": "La visión dijo: “{caption}”",
-    "sameCaption": "La visión describió las dos imágenes con las mismas palabras."
+    "sameCaption": "La visión describió las dos imágenes con las mismas palabras.",
+    "mistake": {
+      "vision": "Error de visión.",
+      "memory": "Error de memoria.",
+      "strategy": "Error de estrategia."
+    },
+    "reason": {
+      "alike": "Juntó dos imágenes distintas que la visión describió con las mismas palabras.",
+      "twoWays": "Ya había visto la pareja, la carta {partner}, pero la visión describió las dos de forma distinta.",
+      "unsure": "Ya había visto la pareja, la carta {partner}, pero también otra imagen descrita con las mismas palabras, así que no podía saber cuál era.",
+      "forgot": "Ya había visto la pareja, la carta {partner}, pero volteó otra carta.",
+      "knownFirst": "Empezó con una carta que ya conocía, sin pareja conocida, cuando aún quedaban cartas sin ver.",
+      "knownSecond": "Nada de lo que sabía apuntaba a una pareja, y aun así volteó una carta conocida en vez de una nueva."
+    }
   },
   "landing": {
     "kicker": "Una evaluación de IA que puedes ver",
@@ -110,6 +123,14 @@
     "strategy": {
       "name": "Estrategia",
       "text": "El agente volteó una carta que ya conocía, aunque todavía quedaban cartas que nunca había visto."
+    },
+    "none": "Ningún turno perdido",
+    "wasted": "Turnos perdidos:",
+    "howLink": "Cómo se clasifican los errores",
+    "count": {
+      "vision": "{n} de visión",
+      "memory": "{n} de memoria",
+      "strategy": "{n} de estrategia"
     }
   },
   "how": {
@@ -139,7 +160,7 @@
       }
     },
     "mistakesTitle": "Tres tipos de error",
-    "mistakesLead": "Cada turno perdido tiene una sola causa, así que las cuentas cuadran.",
+    "mistakesLead": "Un turno perdido es un fallo que no habría cometido un jugador que recordara todo lo que le dijeron; los fallos al explorar cartas nuevas no cuentan. Cada turno perdido tiene una sola causa, así que las cuentas cuadran.",
     "boardsTitle": "Tres tamaños de tablero",
     "boardsLead": "Las partidas empiezan con tableros chicos para que una persona pueda seguir cada volteo, y luego crecen.",
     "boards": {
@@ -164,7 +185,7 @@
       "vision": "Listo: el paso de visión, un workflow de Roboflow",
       "agent": "Listo: jugadores de IA, un modelo local y Claude por MCP",
       "live": "Al final: jugar en vivo con tu propia clave de API",
-      "mistakes": "Sigue: clasificar cada error de la IA como de visión, memoria o estrategia"
+      "mistakes": "Cada turno perdido clasificado como de visión, memoria o estrategia"
     },
     "gamesLink": "Ver las partidas grabadas →",
     "workflow": {

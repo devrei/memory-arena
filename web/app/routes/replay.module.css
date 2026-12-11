@@ -41,3 +41,17 @@
   color: var(--muted);
   font-size: var(--text-sm);
 }
+
+/* The game's wasted turns by cause, and where the rules are explained. */
+.mistakes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.how {
+  color: var(--accent);
+  font-size: var(--text-xs);
+}

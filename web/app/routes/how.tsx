@@ -118,7 +118,7 @@ export default function How({ params, loaderData }: Route.ComponentProps) {
           <li data-done="true">{t("how.status.replays")}</li>
           <li data-done="true">{t("how.status.vision")}</li>
           <li data-done="true">{t("how.status.agent")}</li>
-          <li>{t("how.status.mistakes")}</li>
+          <li data-done="true">{t("how.status.mistakes")}</li>
           <li>{t("how.status.live")}</li>
         </ul>
         <p>

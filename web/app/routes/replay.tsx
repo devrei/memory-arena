@@ -1,12 +1,14 @@
 import { data, Link } from "react-router";
 
 import type { CardImage } from "~/components/ReplayBoard";
+import { MistakeCounts } from "~/components/MistakeCounts";
 import { ReplayViewer } from "~/components/ReplayViewer";
 import { ShareButton } from "~/components/ShareButton";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
 import { readAnswerKey } from "~/lib/key.server";
 import { metaText, pageMeta, pageTitle } from "~/lib/meta";
+import { mistakeCounts } from "~/lib/mistakes";
 import { playerName } from "~/lib/replay";
 import { readReplay } from "~/lib/replays.server";
 
@@ -62,6 +64,12 @@ export default function ReplayPage({ loaderData, params }: Route.ComponentProps)
           {t("replay.visionNote", { models: replay.vision.models, date: replay.vision.recordedAt })}
         </p>
       )}
+      <p className={styles.mistakes}>
+        <MistakeCounts counts={mistakeCounts(replay)} />
+        <Link to={`/${params.lang}/how#mistakes-title`} className={styles.how}>
+          {t("mistakes.howLink")}
+        </Link>
+      </p>
       <ReplayViewer replay={replay} images={images} />
     </main>
   );

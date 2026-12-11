@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { useLocale, useT } from "~/i18n/useT";
 import { playerName, type ReplaySummary } from "~/lib/replay";
 
+import { MistakeCounts } from "./MistakeCounts";
 import styles from "./GameList.module.css";
 
 /**
@@ -38,6 +39,9 @@ export function GameList({ games }: { games: ReplaySummary[] }) {
                     {/* Turns against the slowest game in the group, so the gap shows at a glance. */}
                     <span className={styles.bar} aria-hidden="true">
                       <span style={{ inlineSize: `${(g.turns / most) * 100}%` }} />
+                    </span>
+                    <span className={styles.mistakes}>
+                      <MistakeCounts counts={g.mistakes} />
                     </span>
                     <span className={styles.recorded}>{t("games.recorded", { date: g.recordedAt })}</span>
                   </Link>
