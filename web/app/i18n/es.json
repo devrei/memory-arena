@@ -197,6 +197,41 @@
       "definition": "La definición del workflow",
       "definitionNote": "Es justo el archivo que el motor manda con cada petición.",
       "source": "Ver el archivo en GitHub"
+    },
+    "eval": {
+      "title": "Poniendo a prueba la visión",
+      "lead": "¿La visión distingue dos cartas? Le pedimos a Workflow Evals de Roboflow que lo revisara con 22 pares de cartas cuya respuesta ya conocemos. Dos métodos hicieron la misma prueba.",
+      "question": "¿Es la misma imagen?",
+      "truth": "Respuesta correcta: no. Un cardenal y una piranga escarlata.",
+      "captions": {
+        "name": "Describir con palabras",
+        "short": "Palabras",
+        "how": "Florence-2 escribe una oración sobre cada carta. La misma oración significa la misma imagen. Esto es lo que hoy reciben los jugadores de IA.",
+        "example": "Las dos cartas reciben esta oración.",
+        "answer": "Dice: igual. Incorrecto"
+      },
+      "clip": {
+        "name": "Comparar cómo se ven",
+        "short": "Aspecto",
+        "how": "CLIP convierte cada carta en una lista de números que resume cómo se ve. Si las dos listas se parecen mucho (una puntuación de {threshold} o más sobre 1), es la misma imagen.",
+        "example": "Las dos listas se parecen, pero no lo suficiente.",
+        "answer": "Dice: diferente. Correcto"
+      },
+      "figcaption": "Uno de los 22 pares de prueba, pasado por los dos métodos como workflows de Roboflow. Las palabras pueden ser muy vagas: dos aves distintas reciben la misma oración.",
+      "scoreValue": "{right} de {total} correctas",
+      "mistakes": "{n} respuestas incorrectas",
+      "noMistakes": "Ninguna respuesta incorrecta",
+      "pairsTitle": "Todos los pares de la prueba",
+      "pairsLead": "Nueve parecidos del mazo, siete pares claramente distintos y seis donde las dos cartas son la misma imagen. ✓ significa que el método acertó, ✗ que falló.",
+      "kinds": {
+        "look-alike": "Parecidos: imágenes distintas que se ven similares",
+        "different": "Imágenes claramente distintas",
+        "same": "La misma imagen dos veces"
+      },
+      "right": "correcto",
+      "wrong": "incorrecto",
+      "caveat": "Una advertencia honesta: elegimos el corte de {threshold} después de ver que las dos imágenes distintas más cercanas sacaron {closest}. Así que la puntuación perfecta muestra que el corte sirve para estas cartas, no que funcione con otras nuevas.",
+      "method": "Se corrió en Roboflow el {date}. Tiempo típico por par: {captions} s con palabras, {clip} s por aspecto. Todas las respuestas incorrectas dijeron que dos imágenes distintas eran iguales, el error que pone a un jugador a buscar un par que no existe."
     }
   },
   "scale": {

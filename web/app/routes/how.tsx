@@ -2,11 +2,13 @@ import { data, Link } from "react-router";
 
 import { MistakeTypes } from "~/components/MistakeTypes";
 import { VisionWorkflow } from "~/components/VisionWorkflow";
+import { WorkflowEval } from "~/components/WorkflowEval";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
 import { readAnswerKey } from "~/lib/key.server";
 import { metaText, pageMeta, pageTitle } from "~/lib/meta";
 import { VISION_RUN } from "~/lib/vision-run";
+import { WORKFLOW_EVAL } from "~/lib/workflow-eval";
 import { readWorkflow, WORKFLOW_SOURCE } from "~/lib/workflow.server";
 import page from "~/styles/page.module.css";
 
@@ -19,10 +21,18 @@ const BOARDS = ["30", "50", "100"] as const;
 // Build time only: the workflow file and the labels of the pictures shown.
 export function loader({ params }: Route.LoaderArgs) {
   if (!isLocale(params.lang)) throw data(null, { status: 404 });
-  const shown = new Set<string>(VISION_RUN.shared.flatMap((s) => s.ids));
+  const shown = new Set<string>([
+    ...VISION_RUN.shared.flatMap((s) => s.ids),
+    ...WORKFLOW_EVAL.pairs.flatMap((p) => [p.a, p.b]),
+  ]);
   const labels: Record<string, string> = {};
   for (const im of readAnswerKey().images) {
-    if (shown.has(im.id)) labels[im.id] = im.label.replaceAll("-", " ");
+    if (!shown.has(im.id)) continue;
+    // Object labels are short ("windsor"), so add the kind of thing from
+    // the group ("object-chair"): "windsor chair".
+    const kind = im.theme === "object" ? im.group.replace(/^object-/, "") : "";
+    const label = im.label.replaceAll("-", " ");
+    labels[im.id] = kind && !label.includes(kind) ? `${label} ${kind}` : label;
   }
   return { workflow: readWorkflow(), source: WORKFLOW_SOURCE, labels };
 }
@@ -65,6 +75,14 @@ export default function How({ params, loaderData }: Route.ComponentProps) {
         </h2>
         <p className={page.lead}>{t("how.workflow.lead")}</p>
         <VisionWorkflow {...loaderData} />
+      </section>
+
+      <section className={page.section} aria-labelledby="eval-title">
+        <h2 id="eval-title" className={page.sectionTitle}>
+          {t("how.eval.title")}
+        </h2>
+        <p className={page.lead}>{t("how.eval.lead")}</p>
+        <WorkflowEval labels={loaderData.labels} />
       </section>
 
       <section className={page.section} aria-labelledby="mistakes-title">

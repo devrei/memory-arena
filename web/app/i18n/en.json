@@ -197,6 +197,41 @@
       "definition": "The workflow definition",
       "definitionNote": "Exactly the file the engine sends with every request.",
       "source": "View the file on GitHub"
+    },
+    "eval": {
+      "title": "Testing the vision step",
+      "lead": "Can the vision step tell two cards apart? We asked Roboflow's Workflow Evals to check, with 22 pairs of cards whose right answer we already know. Two methods took the same test.",
+      "question": "Same picture?",
+      "truth": "Right answer: no. A cardinal and a scarlet tanager.",
+      "captions": {
+        "name": "Describe in words",
+        "short": "Words",
+        "how": "Florence-2 writes a sentence about each card. The same sentence means the same picture. This is what the AI players are told today.",
+        "example": "Both cards get this sentence.",
+        "answer": "Says: same. Wrong"
+      },
+      "clip": {
+        "name": "Compare how they look",
+        "short": "Look",
+        "how": "CLIP turns each card into a list of numbers that sums up how it looks. If the two lists match closely (a score of {threshold} or more out of 1), it is the same picture.",
+        "example": "The two lists are close, but not close enough.",
+        "answer": "Says: different. Right"
+      },
+      "figcaption": "One of the 22 test pairs, run through both methods as Roboflow workflows. Words can be too vague: two different birds get the same sentence.",
+      "scoreValue": "{right} of {total} right",
+      "mistakes": "{n} wrong answers",
+      "noMistakes": "No wrong answers",
+      "pairsTitle": "Every pair in the test",
+      "pairsLead": "Nine look-alikes from the deck, seven clearly different pairs, and six where both cards are the same picture. ✓ means the method answered right, ✗ wrong.",
+      "kinds": {
+        "look-alike": "Look-alikes: different pictures that look similar",
+        "different": "Clearly different pictures",
+        "same": "The same picture twice"
+      },
+      "right": "right",
+      "wrong": "wrong",
+      "caveat": "A fair warning: we chose the {threshold} cut-off after seeing that the closest two different pictures scored {closest}. So the perfect score shows the cut-off fits these cards, not that it would work on new ones.",
+      "method": "Run on Roboflow on {date}. Typical time per pair: {captions} s with words, {clip} s by look. Every wrong answer called two different pictures the same, which is the mistake that sends a player chasing a pair that does not exist."
     }
   },
   "scale": {
