@@ -67,6 +67,8 @@ func main() {
 	}
 }
 
+// thinkSetting turns the -think flag into what Ollama expects: nothing
+// (the model's default), true or false, or an effort level as text.
 func thinkSetting(s string) any {
 	switch s {
 	case "":
@@ -79,6 +81,10 @@ func thinkSetting(s string) any {
 	return s
 }
 
+// run plays one game: it deals the same board the bots got for this seed,
+// gives the model the saved captions, lets it play, then saves the replay
+// and the log. The log is kept even when the game breaks off, so a failure
+// can be studied.
 func run(a *agent.Agent, cards int, seed uint64, keyPath, visionDir, out string) error {
 	size, err := game.SizeFor(cards)
 	if err != nil {

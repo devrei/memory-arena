@@ -39,6 +39,9 @@ func main() {
 	}
 }
 
+// run sends one image, or every image, through the workflow, one at a time.
+// If a call fails (or the credit cap would be passed), what was seen so far
+// is saved before it stops, so no paid result is lost.
 func run(envPath, ledgerPath, keyPath, imagesDir, outDir, one string, all bool) error {
 	if (one == "") == !all {
 		return fmt.Errorf("choose -image <id> or -all")
@@ -95,6 +98,8 @@ func run(envPath, ledgerPath, keyPath, imagesDir, outDir, one string, all bool) 
 	return nil
 }
 
+// save writes a run to a new file named by the time, so earlier runs are
+// never overwritten. An empty run writes nothing.
 func save(dir string, r vision.Run) error {
 	if len(r.Results) == 0 {
 		return nil

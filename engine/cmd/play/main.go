@@ -34,6 +34,9 @@ func main() {
 	}
 }
 
+// run deals the board for this seed, lets one bot play it to the end, and
+// writes the replay. The deck, layout and bot each use their own stream of
+// the seed, so every player on a seed gets the same board.
 func run(cards int, seed uint64, who, keyPath, out string) error {
 	size, err := game.SizeFor(cards)
 	if err != nil {

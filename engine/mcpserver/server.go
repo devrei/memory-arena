@@ -91,6 +91,7 @@ func New(deal Dealer, save Saver) *mcp.Server {
 	return srv
 }
 
+// text is a normal tool answer: plain text the player reads.
 func text(format string, args ...any) *mcp.CallToolResult {
 	return &mcp.CallToolResult{Content: []mcp.Content{&mcp.TextContent{Text: fmt.Sprintf(format, args...)}}}
 }
@@ -103,6 +104,11 @@ func refuse(format string, args ...any) *mcp.CallToolResult {
 	return r
 }
 
+// newGame deals a fresh board and answers with the rules and the board.
+// Cards default to 30; with no seed it picks one at random, so a player
+// cannot ask for a deal it has seen before unless it names the seed. A game
+// still in progress is saved as unfinished first. The player's name and the
+// MCP client's name go into the log, as reported, unchecked.
 func (s *Server) newGame(_ context.Context, req *mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	var in struct {
 		Cards  int     `json:"cards"`
@@ -151,6 +157,8 @@ func (s *Server) keepUnfinished() string {
 	return "The unfinished game's log was kept in " + dir + ".\n\n"
 }
 
+// board shows which cards are still in play and how the game stands. It
+// never shows pictures or captions: the player has to remember those.
 func (s *Server) board(context.Context, *mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -160,6 +168,10 @@ func (s *Server) board(context.Context, *mcp.CallToolRequest) (*mcp.CallToolResu
 	return text("%s", s.tb.Board()), nil
 }
 
+// flip turns one card. Every call is logged with the time since the last
+// one, refused or not. A refused flip (off the board, already found, the
+// card already face up) is a tool error the player can recover from; it
+// does not use up a turn. When the last pair is found, the game is saved.
 func (s *Server) flip(_ context.Context, req *mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -206,6 +218,8 @@ func playerName(said string) string {
 	return said
 }
 
+// clientName is the name the MCP client gave itself when it connected
+// ("claude-code", for example). Like the player's name, it is not checked.
 func clientName(ss *mcp.ServerSession) string {
 	if ss != nil {
 		if p := ss.InitializeParams(); p != nil && p.ClientInfo != nil {

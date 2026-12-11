@@ -85,6 +85,7 @@ func (t *Table) Turns() int { return len(t.g.Turns()) }
 // Size is the board.
 func (t *Table) Size() game.Size { return t.g.Size() }
 
+// found counts the pairs taken off the board: two cards leave per pair.
 func (t *Table) found() int { return t.g.Size().Pairs() - len(t.g.OnBoard())/2 }
 
 // Board draws the board as text: the numbers of cards still in play, a dot
@@ -148,10 +149,15 @@ func (t *Table) Flip(pos int) (string, error) {
 	}
 }
 
+// caption is what vision said about the card at pos: all the player is
+// told about it. It looks up the picture by its id, which stays here and
+// never reaches the player.
 func (t *Table) caption(pos int) string {
 	return t.vision.Captions[t.g.Layout()[pos-1]]
 }
 
+// refusal turns the game's rule errors into words a player can act on,
+// naming the card, so it can choose again.
 func refusal(pos int, err error) error {
 	switch {
 	case errors.Is(err, game.ErrOffBoard):
