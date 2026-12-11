@@ -23,6 +23,10 @@ const Format = 1
 type Player struct {
 	Kind string `json:"kind"`
 	Name string `json:"name"`
+	// Via says how an AI player was run: "ollama" (a local model, run by
+	// cmd/agent, so the name is known) or "mcp" (an outside client, which
+	// names its own model: self-reported, not checked).
+	Via string `json:"via,omitempty"`
 }
 
 // Vision is what the vision model said about each picture in the game, so a
