@@ -92,4 +92,9 @@ descriptions produced by the vision step and the results of its own moves.
 - `replays/` — deterministic recorded games shown by the website
 
 GitHub Actions runs the Go and web checks on every push and pull request.
-The project is licensed under the [MIT licence](LICENSE).
+
+Project-authored code and documentation are licensed under the
+[MIT licence](LICENSE). The vision workflow calls third-party models through
+Roboflow Serverless; those models and the hosted service retain their own
+licences and terms. No model weights are distributed in this repository. See
+[Third-party notices](THIRD_PARTY_NOTICES.md) for the exact models and scope.
