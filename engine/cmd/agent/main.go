@@ -45,7 +45,7 @@ func main() {
 	cards := flag.Int("cards", 30, "board size: 30, 50 or 100")
 	seed := flag.Uint64("seed", 1, "seed for the deck and the layout (the same as the bots' games)")
 	model := flag.String("model", "gpt-oss:20b", "Ollama model")
-	think := flag.String("think", "low", `reasoning effort: low, medium, high; or "on", "off", or "" for the model's default`)
+	think := flag.String("think", "medium", `reasoning effort: low, medium, high; or "on", "off", or "" for the model's default`)
 	ctxTokens := flag.Int("ctx", 32768, "context window in tokens")
 	ollama := flag.String("ollama", "http://localhost:11434", "Ollama server")
 	keyPath := flag.String("key", "../assets/images/images.json", "the answer key (read here, never sent)")
@@ -120,10 +120,10 @@ func run(a *agent.Agent, cards int, seed uint64, keyPath, visionDir, out string)
 		lg.Result = playErr.Error()
 	}
 
-	r := tb.Replay(replay.Player{Kind: "agent", Name: a.Model}, started.Format(time.DateOnly))
+	r := tb.Replay(replay.Player{Kind: "agent", Name: a.Model, Via: "ollama"}, started.Format(time.DateOnly))
 	dir, saveErr := table.Save(out, started, r, lg, playErr == nil)
-	fmt.Fprintf(os.Stderr, "%d turns, %d flips, %d refused, %d unreadable calls, %d text-only replies, %s waiting; most context used %d of %d tokens\n",
-		tb.Turns(), stats.Flips, stats.Refused, stats.BadCalls, stats.TextReplies, time.Duration(stats.WaitMs)*time.Millisecond, stats.MaxPrompt, a.Context)
+	fmt.Fprintf(os.Stderr, "%d turns, %d flips, %d refused, %d unreadable calls, %d loose calls played, %d text-only replies, %s waiting; most context used %d of %d tokens\n",
+		tb.Turns(), stats.Flips, stats.Refused, stats.BadCalls, stats.LooseCalls, stats.TextReplies, time.Duration(stats.WaitMs)*time.Millisecond, stats.MaxPrompt, a.Context)
 	if playErr != nil {
 		if dir != "" {
 			fmt.Fprintln(os.Stderr, "log kept in", dir)

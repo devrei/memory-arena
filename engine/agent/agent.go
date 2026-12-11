@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 
 	"memory-arena/table"
@@ -51,6 +52,7 @@ type Stats struct {
 	Refused     int   `json:"refused"`     // illegal flips, or calls the program could not read
 	TextReplies int   `json:"textReplies"` // replies with no tool call at all
 	BadCalls    int   `json:"badCalls"`    // tool calls Ollama could not read
+	LooseCalls  int   `json:"looseCalls"`  // calls written as text, or after stray words, and played
 	MaxPrompt   int   `json:"maxPromptTokens"`
 	WaitMs      int64 `json:"waitMs"` // time spent waiting for replies
 }
@@ -86,12 +88,29 @@ func (a *Agent) Play(ctx context.Context, tb *table.Table) ([]Step, Stats, error
 		start := time.Now()
 		r, err := a.Client.Chat(cctx, a.Model, msgs, tools, a.Think, options)
 		cancel()
+		took := time.Since(start).Milliseconds()
 		var bad *BadCallError
 		if errors.As(err, &bad) {
 			st.Replies++
+			st.WaitMs += took
+			step := Step{Ms: took, Problem: bad.Ollama}
+			// Often the call is all there, after some stray words:
+			// 'We have seen 5 cards... {"position":6}'. The meaning is
+			// plain, so it is played, and counted apart.
+			if tc, ok := callAtEnd(rawReply(bad.Ollama)); ok {
+				st.LooseCalls++
+				msgs = append(msgs, Message{Role: "assistant", ToolCalls: []ToolCall{tc}})
+				if a.run(tb, &step, &msgs, &st, []ToolCall{tc}) {
+					stalled = 0
+				} else {
+					stalled++
+				}
+				steps = append(steps, step)
+				continue
+			}
 			st.BadCalls++
 			stalled++
-			steps = append(steps, Step{Ms: time.Since(start).Milliseconds(), Problem: bad.Ollama})
+			steps = append(steps, step)
 			msgs = append(msgs, Message{Role: "user", Content: `Your last flip call could not be read. Call flip again with only the arguments, such as {"position": 7}.`})
 			continue
 		}
@@ -99,7 +118,7 @@ func (a *Agent) Play(ctx context.Context, tb *table.Table) ([]Step, Stats, error
 			return steps, st, err
 		}
 		step := Step{
-			Ms: time.Since(start).Milliseconds(), Thinking: r.Message.Thinking, Text: r.Message.Content,
+			Ms: took, Thinking: r.Message.Thinking, Text: r.Message.Content,
 			PromptTokens: r.PromptTokens, OutputTokens: r.OutputTokens,
 		}
 		st.Replies++
@@ -113,48 +132,33 @@ func (a *Agent) Play(ctx context.Context, tb *table.Table) ([]Step, Stats, error
 			return steps, st, fmt.Errorf("%w: the conversation (%d tokens) has nearly filled the %d-token context", ErrGaveUp, r.PromptTokens, a.Context)
 		}
 
-		// The reasoning is logged but not sent back: the conversation
-		// keeps what the model said and did, and stays shorter.
-		msgs = append(msgs, Message{Role: "assistant", Content: r.Message.Content, ToolCalls: r.Message.ToolCalls})
-		if len(r.Message.ToolCalls) == 0 {
+		calls := r.Message.ToolCalls
+		// A reply that is nothing but the call's arguments, written as
+		// text ({"position": 6}), is a call in the wrong place: played,
+		// and counted apart.
+		if len(calls) == 0 {
+			if tc, ok := callAtEnd(r.Message.Content); ok && isOnlyCall(r.Message.Content) {
+				st.LooseCalls++
+				calls = []ToolCall{tc}
+			}
+		}
+		// The reasoning goes back with the reply. gpt-oss is meant to see
+		// its own reasoning between tool calls; without it, it cannot see
+		// the plan it made a turn ago.
+		msgs = append(msgs, Message{Role: "assistant", Content: r.Message.Content, Thinking: r.Message.Thinking, ToolCalls: calls})
+		if len(calls) == 0 {
 			st.TextReplies++
 			stalled++
 			steps = append(steps, step)
 			msgs = append(msgs, Message{Role: "user", Content: "Play by calling the flip tool with a card number."})
 			continue
 		}
-		flipped := false
-		for _, tc := range r.Message.ToolCalls {
-			c := Call{Name: tc.Function.Name, Args: tc.Function.Arguments}
-			switch pos, err := position(tc); {
-			case tb.Over():
-				c.Refused = "the game is over"
-			case err != nil:
-				c.Refused = err.Error()
-			default:
-				out, err := tb.Flip(pos)
-				if err != nil {
-					c.Refused = err.Error()
-				} else {
-					c.Result = out
-					flipped = true
-					st.Flips++
-				}
-			}
-			reply := c.Result
-			if c.Refused != "" {
-				st.Refused++
-				reply = "Refused: " + c.Refused
-			}
-			step.Calls = append(step.Calls, c)
-			msgs = append(msgs, Message{Role: "tool", ToolName: table.FlipTool.Name, Content: reply})
-		}
-		steps = append(steps, step)
-		if flipped {
+		if a.run(tb, &step, &msgs, &st, calls) {
 			stalled = 0
 		} else {
 			stalled++
 		}
+		steps = append(steps, step)
 	}
 	return steps, st, nil
 }
@@ -182,4 +186,78 @@ func position(tc ToolCall) (int, error) {
 		}
 	}
 	return 0, fmt.Errorf("position must be a whole number, such as 7")
+}
+
+// run plays the calls in order, answering each with a tool message. It says
+// whether any card was flipped.
+func (a *Agent) run(tb *table.Table, step *Step, msgs *[]Message, st *Stats, calls []ToolCall) bool {
+	flipped := false
+	for _, tc := range calls {
+		c := Call{Name: tc.Function.Name, Args: tc.Function.Arguments}
+		switch pos, err := position(tc); {
+		case tb.Over():
+			c.Refused = "the game is over"
+		case err != nil:
+			c.Refused = err.Error()
+		default:
+			out, err := tb.Flip(pos)
+			if err != nil {
+				c.Refused = err.Error()
+			} else {
+				c.Result = out
+				flipped = true
+				st.Flips++
+			}
+		}
+		reply := c.Result
+		if c.Refused != "" {
+			st.Refused++
+			reply = "Refused: " + c.Refused
+		}
+		step.Calls = append(step.Calls, c)
+		*msgs = append(*msgs, Message{Role: "tool", ToolName: table.FlipTool.Name, Content: reply})
+	}
+	return flipped
+}
+
+// callAtEnd finds a flip call's arguments at the very end of some text:
+// the last {"position": ...} object, which must run to the end.
+func callAtEnd(text string) (ToolCall, bool) {
+	text = strings.TrimRight(strings.TrimSpace(text), "`'\"")
+	text = strings.TrimSpace(strings.TrimSuffix(text, "```"))
+	i := strings.LastIndex(text, "{")
+	if i < 0 {
+		return ToolCall{}, false
+	}
+	var in map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(text[i:]), &in); err != nil || len(in) != 1 || in["position"] == nil {
+		return ToolCall{}, false
+	}
+	var tc ToolCall
+	tc.Function.Name = table.FlipTool.Name
+	tc.Function.Arguments = json.RawMessage(text[i:])
+	return tc, true
+}
+
+// isOnlyCall says whether text is nothing but the call's arguments, maybe
+// in a code block: only then is a text reply taken as a call.
+func isOnlyCall(text string) bool {
+	t := strings.TrimSpace(text)
+	t = strings.TrimPrefix(t, "```json")
+	t = strings.Trim(strings.TrimSpace(t), "`")
+	t = strings.TrimSpace(t)
+	return strings.HasPrefix(t, "{") && strings.HasSuffix(t, "}") && strings.Count(t, "{") == 1
+}
+
+// rawReply takes the model's own words out of Ollama's error message:
+// error parsing tool call: raw='...', err=...
+func rawReply(ollama string) string {
+	_, rest, ok := strings.Cut(ollama, "raw='")
+	if !ok {
+		return ""
+	}
+	if i := strings.LastIndex(rest, "', err="); i >= 0 {
+		return rest[:i]
+	}
+	return ""
 }
