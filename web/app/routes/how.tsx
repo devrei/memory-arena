@@ -1,9 +1,13 @@
 import { data, Link } from "react-router";
 
 import { MistakeTypes } from "~/components/MistakeTypes";
+import { VisionWorkflow } from "~/components/VisionWorkflow";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
+import { readAnswerKey } from "~/lib/key.server";
 import { metaText, pageMeta, pageTitle } from "~/lib/meta";
+import { VISION_RUN } from "~/lib/vision-run";
+import { readWorkflow, WORKFLOW_SOURCE } from "~/lib/workflow.server";
 import page from "~/styles/page.module.css";
 
 import type { Route } from "./+types/how";
@@ -12,9 +16,15 @@ import styles from "./how.module.css";
 const STEPS = ["engine", "pick", "vision", "memory", "score"] as const;
 const BOARDS = ["30", "50", "100"] as const;
 
+// Build time only: the workflow file and the labels of the pictures shown.
 export function loader({ params }: Route.LoaderArgs) {
   if (!isLocale(params.lang)) throw data(null, { status: 404 });
-  return null;
+  const shown = new Set<string>(VISION_RUN.shared.flatMap((s) => s.ids));
+  const labels: Record<string, string> = {};
+  for (const im of readAnswerKey().images) {
+    if (shown.has(im.id)) labels[im.id] = im.label.replaceAll("-", " ");
+  }
+  return { workflow: readWorkflow(), source: WORKFLOW_SOURCE, labels };
 }
 
 export function meta({ params }: Route.MetaArgs) {
@@ -26,7 +36,7 @@ export function meta({ params }: Route.MetaArgs) {
   });
 }
 
-export default function How({ params }: Route.ComponentProps) {
+export default function How({ params, loaderData }: Route.ComponentProps) {
   const t = useT();
   return (
     <main className={page.page}>
@@ -47,6 +57,14 @@ export default function How({ params }: Route.ComponentProps) {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className={page.section} aria-labelledby="vision-title">
+        <h2 id="vision-title" className={page.sectionTitle}>
+          {t("how.workflow.title")}
+        </h2>
+        <p className={page.lead}>{t("how.workflow.lead")}</p>
+        <VisionWorkflow {...loaderData} />
       </section>
 
       <section className={page.section} aria-labelledby="mistakes-title">

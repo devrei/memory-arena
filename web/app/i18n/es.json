@@ -162,7 +162,38 @@
       "agent": "Después: el agente de IA y la clasificación de sus errores",
       "live": "Al final: jugar en vivo con tu propia clave de API"
     },
-    "gamesLink": "Ver las partidas grabadas →"
+    "gamesLink": "Ver las partidas grabadas →",
+    "workflow": {
+      "title": "El paso de visión: un workflow de Roboflow",
+      "lead": "Cada carta que se voltea pasa por un workflow de Roboflow en su API serverless. Dos modelos ven los mismos píxeles, y al jugador solo se le dice lo que reportan.",
+      "input": "La imagen de la carta",
+      "inputNote": "Solo píxeles: ni nombre, ni nombre de archivo, ni etiqueta",
+      "clip": {
+        "name": "CLIP ViT-B-32",
+        "block": "roboflow_core/clip@v1",
+        "output": "Un embedding: {n} números"
+      },
+      "florence": {
+        "name": "Florence-2 base, descripción detallada",
+        "block": "roboflow_core/florence_2@v2",
+        "output": "Una descripción: palabras"
+      },
+      "figcaption": "Una petición, dos resultados. El workflow se manda con cada petición, así que el código lo define completo.",
+      "facts": {
+        "images": "imágenes pasadas por el workflow",
+        "credits": "créditos de Roboflow por {calls} llamadas",
+        "secondsValue": "{s} s",
+        "seconds": "tiempo típico por llamada",
+        "captions": "descripciones distintas para {images} imágenes"
+      },
+      "same": "Con la misma imagen enviada dos veces, el workflow dio la misma descripción y el mismo embedding (corrida del {date}). Las dos cartas de un par son la misma imagen, así que las respuestas grabadas son lo que da una llamada en vivo, y las partidas grabadas las reusan sin costo.",
+      "sharedTitle": "Donde las descripciones se quedan cortas",
+      "sharedLead": "Florence-2 les dio exactamente la misma descripción a estos cuatro pares de imágenes distintas. Un jugador que solo oye las palabras no puede distinguirlas: aquí empiezan los errores de visión.",
+      "embeddingNote": "Los embeddings sí separan estas imágenes: ningún par de imágenes distintas recibió los mismos números. Los jugadores hasta ahora usan las descripciones; los embeddings se guardan para un jugador que empareje por números.",
+      "definition": "La definición del workflow",
+      "definitionNote": "Es justo el archivo que el motor manda con cada petición.",
+      "source": "Ver el archivo en GitHub"
+    }
   },
   "scale": {
     "board": "Tablero"

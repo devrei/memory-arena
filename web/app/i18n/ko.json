@@ -162,7 +162,38 @@
       "agent": "그다음: AI 에이전트와 실수 분류",
       "live": "마지막: 내 API 키로 직접 플레이하기"
     },
-    "gamesLink": "기록된 경기 보기 →"
+    "gamesLink": "기록된 경기 보기 →",
+    "workflow": {
+      "title": "비전 단계: Roboflow 워크플로",
+      "lead": "뒤집은 카드는 모두 Roboflow 서버리스 API의 워크플로 하나를 거칩니다. 두 모델이 같은 픽셀을 보고, 플레이어는 그 결과만 듣습니다.",
+      "input": "카드 그림",
+      "inputNote": "픽셀만 보냅니다. 이름, 파일 이름, 라벨은 보내지 않습니다",
+      "clip": {
+        "name": "CLIP ViT-B-32",
+        "block": "roboflow_core/clip@v1",
+        "output": "임베딩: 숫자 {n}개"
+      },
+      "florence": {
+        "name": "Florence-2 base, 자세한 설명",
+        "block": "roboflow_core/florence_2@v2",
+        "output": "설명: 문장"
+      },
+      "figcaption": "요청 하나에 결과 두 개. 워크플로를 요청마다 함께 보내므로 코드에 전부 정의되어 있습니다.",
+      "facts": {
+        "images": "워크플로에 넣은 그림",
+        "credits": "호출 {calls}번에 쓴 Roboflow 크레딧",
+        "secondsValue": "{s}초",
+        "seconds": "호출 한 번에 걸린 보통 시간",
+        "captions": "그림 {images}개에 나온 서로 다른 설명 수"
+      },
+      "same": "같은 그림을 두 번 보내면 설명도 임베딩도 똑같이 나왔습니다 (기록: {date}). 짝을 이루는 두 카드는 같은 그림이므로 기록된 답이 곧 실시간 호출의 답이고, 기록된 경기는 비용 없이 그 답을 다시 씁니다.",
+      "sharedTitle": "설명이 부족한 곳",
+      "sharedLead": "Florence-2는 서로 다른 그림 네 쌍에 똑같은 설명을 붙였습니다. 말만 듣는 플레이어는 이 둘을 구별할 수 없습니다. 비전 실수는 여기서 시작됩니다.",
+      "embeddingNote": "임베딩은 이 그림들을 구별합니다. 서로 다른 그림이 같은 숫자를 받은 경우는 없었습니다. 지금까지의 플레이어는 설명을 쓰고, 임베딩은 숫자로 짝을 찾는 플레이어를 위해 남겨 두었습니다.",
+      "definition": "워크플로 정의",
+      "definitionNote": "엔진이 요청마다 보내는 바로 그 파일입니다.",
+      "source": "GitHub에서 파일 보기"
+    }
   },
   "scale": {
     "board": "판"

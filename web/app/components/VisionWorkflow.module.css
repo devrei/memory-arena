@@ -1,0 +1,196 @@
+/* The workflow as a diagram: the picture on the left, two model blocks side
+   by side on the right, each ending in what it returns. On a phone it
+   stacks, top to bottom. */
+.diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--board);
+}
+
+.input,
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.input span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.block code {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-3);
+}
+
+.branch {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* The connectors: a short line from the picture to each block, and from
+   each block to what it returns. */
+.branch::before,
+.output::before {
+  content: "";
+  justify-self: center;
+  width: 2px;
+  height: var(--space-4);
+  background: var(--accent);
+}
+
+.output {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-align: center;
+}
+
+.figcaption {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.facts strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.facts span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.note {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.subTitle {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-lg);
+}
+
+.shared {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.pictures {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.pictures figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.pictures img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.pictures figcaption {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-transform: capitalize;
+}
+
+/* The one caption both pictures got, set apart like the viewer's quote. */
+.caption {
+  padding-inline-start: var(--space-2);
+  border-inline-start: 3px solid var(--error);
+  font-style: italic;
+}
+
+/* minmax(0, 1fr) and min-width: 0 let the code block be narrower than its
+   longest line, so it scrolls on its own instead of widening the page. */
+.definition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.definition summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.code {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--board);
+  font-size: var(--text-xs);
+  overflow-x: auto;
+}
+
+.source {
+  justify-self: start;
+  color: var(--accent);
+}

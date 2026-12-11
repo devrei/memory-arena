@@ -162,7 +162,38 @@
       "agent": "Then: the AI agent, and sorting its mistakes",
       "live": "Last: playing live with your own API key"
     },
-    "gamesLink": "See the recorded games →"
+    "gamesLink": "See the recorded games →",
+    "workflow": {
+      "title": "The vision step: a Roboflow workflow",
+      "lead": "Every flipped card goes through one Roboflow workflow on Roboflow's serverless API. Two models look at the same pixels, and the player is told what they report.",
+      "input": "The card's picture",
+      "inputNote": "Pixels only: no name, file name or label",
+      "clip": {
+        "name": "CLIP ViT-B-32",
+        "block": "roboflow_core/clip@v1",
+        "output": "An embedding: {n} numbers"
+      },
+      "florence": {
+        "name": "Florence-2 base, detailed caption",
+        "block": "roboflow_core/florence_2@v2",
+        "output": "A caption: words"
+      },
+      "figcaption": "One request, two outputs. The workflow is sent with each request, so the code defines it in full.",
+      "facts": {
+        "images": "pictures put through the workflow",
+        "credits": "Roboflow credits for {calls} calls",
+        "secondsValue": "{s} s",
+        "seconds": "typical time per call",
+        "captions": "different captions for {images} pictures"
+      },
+      "same": "Sent the same picture twice, the workflow gave the same caption and the same embedding (run of {date}). Both cards of a pair are the same picture, so the recorded answers are what a live call returns, and recorded games replay them at no cost.",
+      "sharedTitle": "Where the captions fall short",
+      "sharedLead": "Florence-2 gave these four pairs of different pictures the very same caption. A player that only hears the words cannot tell them apart: these are where vision mistakes start.",
+      "embeddingNote": "The embeddings keep these pictures apart: no two different pictures got the same numbers. The players so far use the captions; the embeddings are kept for a player that matches by numbers.",
+      "definition": "The workflow definition",
+      "definitionNote": "Exactly the file the engine sends with every request.",
+      "source": "View the file on GitHub"
+    }
   },
   "scale": {
     "board": "Board"
