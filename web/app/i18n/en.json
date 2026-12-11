@@ -93,7 +93,10 @@
     "scaleLead": "Turns to clear each board, from recorded games. The random bot remembers nothing; the perfect-memory bot never forgets a card. Every AI agent will land somewhere between the two.",
     "mistakesTitle": "Three kinds of mistake",
     "mistakesLead": "The game knows where every card is, so each wasted turn can be blamed on exactly one cause.",
-    "howLink": "How a turn works →"
+    "howLink": "How a turn works →",
+    "momentWho": "{player} · turn {turn}",
+    "moment": "Vision said both cards show “{caption}”. They are a {a} and a {b}: not a pair.",
+    "momentLink": "Watch this game →"
   },
   "mistakes": {
     "vision": {

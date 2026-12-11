@@ -93,7 +93,10 @@
     "scaleLead": "Turnos para vaciar cada tablero, según partidas grabadas. El bot al azar no recuerda nada; el de memoria perfecta nunca olvida una carta. Cualquier agente de IA va a quedar en algún punto entre los dos.",
     "mistakesTitle": "Tres tipos de error",
     "mistakesLead": "El juego sabe dónde está cada carta, así que cada turno perdido se puede atribuir a una sola causa.",
-    "howLink": "Así funciona un turno →"
+    "howLink": "Así funciona un turno →",
+    "momentWho": "{player} · turno {turn}",
+    "moment": "La visión describió las dos cartas igual: “{caption}”. En realidad son {a} y {b}: no hacen par.",
+    "momentLink": "Ver esta partida →"
   },
   "mistakes": {
     "vision": {
