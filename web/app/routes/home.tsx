@@ -7,6 +7,7 @@ import { ShareButton } from "~/components/ShareButton";
 import { HTML_LANG, isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
 import { HERO_MOMENT } from "~/lib/hero";
+import type { ImageId } from "~/lib/images";
 import { readAnswerKey } from "~/lib/key.server";
 import { metaText, pageMeta, publicUrl } from "~/lib/meta";
 import { boardAt, flipAt, playerName, sameCaption } from "~/lib/replay";
@@ -40,7 +41,7 @@ function heroMoment() {
     );
   }
   const ids = [r.layout[flip.turn.first - 1], r.layout[flip.turn.second - 1]];
-  const images: Record<string, CardImage> = {};
+  const images: Record<ImageId, CardImage> = {};
   for (const im of readAnswerKey().images) {
     if (ids.includes(im.id))
       images[im.id] = {

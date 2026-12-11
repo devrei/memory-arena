@@ -5,6 +5,7 @@ import { VisionWorkflow } from "~/components/VisionWorkflow";
 import { WorkflowEval } from "~/components/WorkflowEval";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
+import type { ImageId } from "~/lib/images";
 import { readAnswerKey } from "~/lib/key.server";
 import { metaText, pageMeta, pageTitle } from "~/lib/meta";
 import { VISION_RUN } from "~/lib/vision-run";
@@ -21,11 +22,11 @@ const BOARDS = ["30", "50", "100"] as const;
 // Build time only: the workflow file and the labels of the pictures shown.
 export function loader({ params }: Route.LoaderArgs) {
   if (!isLocale(params.lang)) throw data(null, { status: 404 });
-  const shown = new Set<string>([
+  const shown = new Set<ImageId>([
     ...VISION_RUN.shared.flatMap((s) => s.ids),
     ...WORKFLOW_EVAL.pairs.flatMap((p) => [p.a, p.b]),
   ]);
-  const labels: Record<string, string> = {};
+  const labels: Record<ImageId, string> = {};
   for (const im of readAnswerKey().images) {
     if (!shown.has(im.id)) continue;
     // Object labels are short ("windsor"), so add the kind of thing from

@@ -2,8 +2,20 @@
 // shows. It is for people and for scoring the agent afterwards. NEVER send
 // it, or image file names, to a vision model: the model must see pixels only.
 
+/**
+ * One picture's name: a short random code such as "n9s79", also its file
+ * name. It says nothing about the picture, on purpose. The brand exists
+ * only for the type checker: plain text (a caption, a label) cannot be
+ * used where an id is expected, so ids are made in few, visible places:
+ * the answer key, replay files, and imageId() below.
+ */
+export type ImageId = string & { readonly brand: "ImageId" };
+
+/** Marks a code written in the source as an image id, e.g. imageId("n9s79"). */
+export const imageId = (code: string) => code as ImageId;
+
 export type ImageEntry = {
-  id: string; // random, says nothing about the picture
+  id: ImageId; // random, says nothing about the picture
   theme: "animal" | "food" | "object";
   group: string; // a look-alike pair shares a group, e.g. "animal-dog"
   label: string;

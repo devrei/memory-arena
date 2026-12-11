@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { useT } from "~/i18n/useT";
+import type { ImageId } from "~/lib/images";
 import { type Mistake, mistakes } from "~/lib/mistakes";
 import { boardAt, flipAt, sameCaption, totalSteps, type Replay } from "~/lib/replay";
 
@@ -17,7 +18,7 @@ export function ReplayViewer({
   images,
 }: {
   replay: Replay;
-  images: Record<string, CardImage>;
+  images: Record<ImageId, CardImage>;
 }) {
   const t = useT();
   const total = totalSteps(replay);
@@ -171,7 +172,7 @@ function Caption({
 }: {
   replay: Replay;
   step: number;
-  images: Record<string, CardImage>;
+  images: Record<ImageId, CardImage>;
   wasted: (Mistake | null)[];
 }) {
   const t = useT();

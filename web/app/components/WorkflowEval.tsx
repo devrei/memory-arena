@@ -1,4 +1,5 @@
 import { useT } from "~/i18n/useT";
+import type { ImageId } from "~/lib/images";
 import { evalScore, WORKFLOW_EVAL, type EvalMethod } from "~/lib/workflow-eval";
 
 import styles from "./WorkflowEval.module.css";
@@ -15,7 +16,7 @@ const EXAMPLE_CAPTION = "In this image we can see a bird on the branch.";
  * picture?", drawn for readers who have never seen a vision model, then the
  * score and every pair tested.
  */
-export function WorkflowEval({ labels }: { labels: Record<string, string> }) {
+export function WorkflowEval({ labels }: { labels: Record<ImageId, string> }) {
   const t = useT();
   const run = WORKFLOW_EVAL;
   const image = (id: string) => `${import.meta.env.BASE_URL}images/${id}.webp`;

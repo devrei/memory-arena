@@ -2,6 +2,8 @@
 // deck, on 2026-12-10 (data/vision/2026-12-10T065311.json and the credit
 // ledger, both kept out of the repo: the run file holds every embedding and
 // is large). Real results, copied here so the site can show them.
+import { imageId } from "./images.ts";
+
 export const VISION_RUN = {
   recordedAt: "2026-12-10",
   images: 50,
@@ -12,9 +14,9 @@ export const VISION_RUN = {
   embeddingSize: 512,
   // Two different pictures, one caption: the only four in the deck.
   shared: [
-    { ids: ["n9s79", "4jk26"], caption: "In this image we can see a dog sitting on the surface." },
-    { ids: ["6zmk7", "5dt9d"], caption: "In this image we can see a cheetah sitting on the surface." },
-    { ids: ["2erec", "9hjp5"], caption: "In this image we can see a bird on the branch." },
-    { ids: ["4vf39", "zyfhv"], caption: "In this image we can see a food item on the surface." },
+    { ids: [imageId("n9s79"), imageId("4jk26")], caption: "In this image we can see a dog sitting on the surface." },
+    { ids: [imageId("6zmk7"), imageId("5dt9d")], caption: "In this image we can see a cheetah sitting on the surface." },
+    { ids: [imageId("2erec"), imageId("9hjp5")], caption: "In this image we can see a bird on the branch." },
+    { ids: [imageId("4vf39"), imageId("zyfhv")], caption: "In this image we can see a food item on the surface." },
   ],
 } as const;

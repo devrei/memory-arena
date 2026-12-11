@@ -6,6 +6,7 @@ import { ReplayViewer } from "~/components/ReplayViewer";
 import { ShareButton } from "~/components/ShareButton";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
+import type { ImageId } from "~/lib/images";
 import { readAnswerKey } from "~/lib/key.server";
 import { metaText, pageMeta, pageTitle } from "~/lib/meta";
 import { mistakeCounts } from "~/lib/mistakes";
@@ -24,7 +25,7 @@ export function loader({ params }: Route.LoaderArgs) {
 
   const key = readAnswerKey();
   const onBoard = new Set(replay.layout);
-  const images: Record<string, CardImage> = {};
+  const images: Record<ImageId, CardImage> = {};
   for (const im of key.images) {
     if (onBoard.has(im.id)) images[im.id] = { label: im.label.replaceAll("-", " "), description: im.description };
   }

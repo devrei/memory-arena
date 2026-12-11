@@ -6,6 +6,7 @@
 // game of T turns has 2T steps.
 
 import type { MessageKey } from "../i18n/t.ts";
+import type { ImageId } from "./images.ts";
 import type { MistakeType } from "./mistakes.ts";
 
 export type Size = { cards: number; cols: number; rows: number };
@@ -27,7 +28,7 @@ export type Via = "ollama" | "mcp";
 export type Player = { kind: "bot"; name: BotName } | { kind: "agent"; name: string; via: Via };
 
 /** What the vision model said about each picture: image id -> caption. */
-export type Vision = { models: string; recordedAt: string; captions: Record<string, string> };
+export type Vision = { models: string; recordedAt: string; captions: Record<ImageId, string> };
 
 export type Replay = {
   format: 1;
@@ -35,7 +36,7 @@ export type Replay = {
   recordedAt: string; // YYYY-MM-DD, the day it was played
   seed: number;
   size: Size;
-  layout: string[]; // image id at each position; layout[0] is position 1
+  layout: ImageId[]; // image id at each position; layout[0] is position 1
   turns: Turn[];
   vision?: Vision; // AI games only: the bots read the truth
 };

@@ -1,4 +1,5 @@
 import { useT } from "~/i18n/useT";
+import type { ImageId } from "~/lib/images";
 import type { Board, Size } from "~/lib/replay";
 
 import styles from "./ReplayBoard.module.css";
@@ -17,9 +18,9 @@ export function ReplayBoard({
   images,
 }: {
   size: Size;
-  layout: string[];
+  layout: ImageId[];
   board: Board;
-  images: Record<string, CardImage>;
+  images: Record<ImageId, CardImage>;
 }) {
   const t = useT();
   return (

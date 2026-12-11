@@ -1,4 +1,5 @@
 import { useT } from "~/i18n/useT";
+import type { ImageId } from "~/lib/images";
 import { VISION_RUN } from "~/lib/vision-run";
 
 import styles from "./VisionWorkflow.module.css";
@@ -15,7 +16,7 @@ export function VisionWorkflow({
 }: {
   workflow: string;
   source: string;
-  labels: Record<string, string>; // image id -> label, for the pictures' alt text
+  labels: Record<ImageId, string>; // image id -> label, for the pictures' alt text
 }) {
   const t = useT();
   const run = VISION_RUN;
