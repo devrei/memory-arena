@@ -6,6 +6,8 @@ description it received and chooses what to flip next. Because the engine
 keeps the hidden answer key, it can trace wasted turns to vision, memory or
 strategy instead of reporting only a final score.
 
+**See it:** [watch the recorded games](https://devrei.github.io/memory-arena/).
+
 The static, multilingual replay viewer includes recorded 30-, 50- and
 100-card games by two baselines: a random bot that remembers nothing and a
 perfect-memory bot that never forgets. Replays can be stepped through one
