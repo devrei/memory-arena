@@ -85,6 +85,38 @@ claude mcp add memory-arena -- "$PWD/bin/memory-mcp"
 The answer key remains inside the engine. A model receives only the card
 descriptions produced by the vision step and the results of its own moves.
 
+### Optional LangChain and LangSmith example
+
+[`examples/langchain/`](examples/langchain/) runs a separate LangChain agent
+against the existing local MCP game. It uses Ollama and a saved vision run:
+the model sees only the board and captions for cards it flips, not the answer
+key. Go, Node.js 20.10 or later, Ollama, a tool-capable model, and a complete
+saved vision run are required. To create a vision run, see the vision command
+above; Roboflow requests use credits.
+
+```sh
+cd examples/langchain
+npm ci
+OLLAMA_MODEL=gpt-oss:20b npm start
+npm test
+```
+
+The example deals a 30-card game with seed 1 and limits model and tool calls.
+It reports the actual final board rather than relying on the model's claim.
+Completed games are saved under `data/agent-runs`; an unfinished game is not
+saved when this example exits. Models may fail to follow the rules or complete
+the game, and a game can take many local model calls. The automated test uses
+synthetic captions and a fake model, without requiring Ollama or Roboflow.
+
+LangSmith tracing is **off by default**, even if tracing is enabled in the
+shell. To opt in for a run, set `LANGSMITH_API_KEY` securely in your
+environment, then run `npm start -- --trace`. Never commit the key. Traces can
+include model messages, card captions, and tool inputs and outputs sent to
+LangSmith; use only data you are comfortable sharing. The answer key itself
+is not sent. The default LangSmith project is `memory-arena-langchain` and can
+be changed with `LANGSMITH_PROJECT`. LangSmith usage limits and any
+model-provider charges are separate.
+
 ## Repository layout
 
 - `engine/` — game rules, bots, AI integrations, MCP server and Go tests

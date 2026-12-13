@@ -19,7 +19,13 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: |
+            web/package-lock.json
+            examples/langchain/package-lock.json
+      - run: npm ci
+        working-directory: examples/langchain
+      - run: npm test
+        working-directory: examples/langchain
       - run: npm ci
         working-directory: web
       - run: npm run typecheck
