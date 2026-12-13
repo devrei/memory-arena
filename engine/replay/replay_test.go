@@ -3,6 +3,7 @@ package replay_test
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"memory-arena/replay"
@@ -33,8 +34,34 @@ func TestEveryCommittedReplayIsTrue(t *testing.T) {
 			t.Errorf("%s: %v", path, err)
 			continue
 		}
-		if want := r.ID() + ".json"; filepath.Base(path) != want {
-			t.Errorf("%s: file should be named %s", path, want)
+		if name := strings.TrimSuffix(filepath.Base(path), ".json"); !validReplayName(name, r.ID()) {
+			t.Errorf("%s: file should use %s with an optional hyphenated suffix", path, r.ID())
+		}
+	}
+}
+
+func validReplayName(name, id string) bool {
+	if name == id {
+		return true
+	}
+	suffix, ok := strings.CutPrefix(name, id+"-")
+	return ok && suffix != "" && replay.Slug(suffix) == suffix
+}
+
+func TestReplayNameAllowsDistinctRuns(t *testing.T) {
+	const id = "gpt-oss-20b-30-seed1"
+	for name, want := range map[string]bool{
+		id:                      true,
+		id + "-langchain":       true,
+		id + "-run-2":           true,
+		id + "-":                false,
+		id + "-Bad":             false,
+		id + "-run--2":          false,
+		"other-" + id:           false,
+		"gpt-oss-20b-30-seed10": false,
+	} {
+		if got := validReplayName(name, id); got != want {
+			t.Errorf("validReplayName(%q, %q) = %t, want %t", name, id, got, want)
 		}
 	}
 }
