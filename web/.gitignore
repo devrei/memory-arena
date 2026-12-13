@@ -5,6 +5,8 @@
 # React Router
 /.react-router/
 /build/
+/playwright-report/
+/test-results/
 
 # Copied from ../assets by scripts/copy-assets.mjs before dev and build
 /public/images/
