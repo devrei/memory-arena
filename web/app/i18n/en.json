@@ -47,6 +47,33 @@
       "mcp": "AI · through MCP"
     }
   },
+  "analytics": {
+    "title": "LangChain analytics",
+    "unavailable": "No LangChain analytics available for this recording.",
+    "viewExample": "View a game with LangChain analytics →",
+    "demo": "Scripted demonstration — not a real AI model.",
+    "explanation": "Local timings and outcomes from the agent after the game was dealt. Prompts and responses are not recorded here.",
+    "summary": "{models} model calls · {tools} tool calls · {errors} errors",
+    "modelCalls": "Model calls",
+    "toolCalls": "Tool calls",
+    "errors": "Errors",
+    "durationTitle": "Time by call type",
+    "durationHelp": "Sum of recorded call durations, including errors; not the total game time. Missing timings are excluded.",
+    "timedCalls": "{timed} of {calls} calls timed",
+    "average": "{duration} average",
+    "noTiming": "No timings recorded",
+    "seconds": "{seconds} s",
+    "timeline": "Show call timeline",
+    "milliseconds": "{ms} ms",
+    "event": { "model": "Model call", "flip": "Flip tool", "board": "Board tool", "other": "Other tool" },
+    "status": { "ok": "Completed", "error": "Error", "incomplete": "Incomplete" },
+    "localTitle": "Open a local recording",
+    "localHelp": "Choose a completed replay and, optionally, its LangChain analytics file. Files stay in your browser and are not uploaded.",
+    "replayFile": "Replay JSON",
+    "analyticsFile": "LangChain analytics JSON",
+    "invalidReplay": "Could not open this completed replay. Check the file and try again.",
+    "invalidAnalytics": "Could not open the analytics file, or it does not match this replay."
+  },
   "replay": {
     "allGames": "← All games",
     "title": "{player} · {cards} cards",

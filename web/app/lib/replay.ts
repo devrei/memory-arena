@@ -65,6 +65,12 @@ export const slug = (name: string) =>
 /** The replay's file name without .json, as the engine names it. */
 export const replayId = (r: Replay) => `${slug(r.player.name)}-${r.size.cards}-seed${r.seed}`;
 
+/** A suffix distinguishes additional games by the same player on the same board. */
+export const matchesReplayId = (id: string, r: Replay) => {
+  const base = replayId(r);
+  return id === base || (id.startsWith(`${base}-`) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id.slice(base.length + 1)));
+};
+
 /**
  * True when vision described two different pictures in the same words: the
  * player could not tell them apart, whatever its memory.

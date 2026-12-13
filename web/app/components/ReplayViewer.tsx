@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 
 import { useT } from "~/i18n/useT";
 import type { ImageId } from "~/lib/images";
+import type { Analytics } from "~/lib/local-recording";
 import { type Mistake, mistakes } from "~/lib/mistakes";
 import { boardAt, flipAt, sameCaption, totalSteps, type Replay } from "~/lib/replay";
 
 import { type CardImage, ReplayBoard } from "./ReplayBoard";
+import { LangChainAnalytics } from "./LangChainAnalytics";
 import styles from "./ReplayViewer.module.css";
 
 // Flips a second. The slow speed lets a person follow each card; the fast
@@ -16,9 +18,11 @@ const SPEEDS = [1, 2, 5, 20] as const;
 export function ReplayViewer({
   replay,
   images,
+  analytics,
 }: {
   replay: Replay;
   images: Record<ImageId, CardImage>;
+  analytics?: Analytics;
 }) {
   const t = useT();
   const total = totalSteps(replay);
@@ -156,6 +160,7 @@ export function ReplayViewer({
           />
         </label>
       </div>
+      <LangChainAnalytics analytics={analytics} />
     </div>
   );
 }

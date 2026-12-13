@@ -1,0 +1,184 @@
+.panel {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.panel p {
+  margin-block: var(--space-2);
+}
+
+.exampleLink {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}
+
+.metric {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+}
+
+.metric svg,
+.timelineIcon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.metric[data-error="true"] svg {
+  stroke: var(--error);
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.metric strong {
+  grid-column: 2;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.chart {
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--line);
+}
+
+.chart h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.chartHelp,
+.barDetail {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.panel .bars {
+  display: grid;
+  gap: var(--space-3);
+  max-height: none;
+  margin-block: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.barHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.track {
+  height: 0.6rem;
+  margin-block: var(--space-1);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--board);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.track span[data-kind="flip"],
+.track span[data-kind="board"],
+.track span[data-kind="other"] {
+  background: var(--accent-2);
+}
+
+.panel summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.timeline {
+  max-height: 20rem;
+  overflow: auto;
+  margin-block: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block-end: var(--space-4);
+}
+
+.timeline li:not(:last-child)::before {
+  position: absolute;
+  top: 1.75rem;
+  bottom: 0;
+  left: calc(1rem - 1px);
+  width: 2px;
+  background: var(--line);
+  content: "";
+}
+
+.timelineIcon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.timeline li[data-kind="tool"] .timelineIcon svg {
+  stroke: var(--accent-2);
+}
+
+.timelineContent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding-block-start: var(--space-1);
+  line-height: 1.6;
+}
+
+.timelineNumber,
+.timelineStatus,
+.timelineDuration {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.timelineStatus[data-status="error"] {
+  color: var(--error);
+  font-weight: 700;
+}

@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { boardAt, flipAt, replayId, slug, totalSteps, type Replay } from "./replay.ts";
+import { boardAt, flipAt, matchesReplayId, slug, totalSteps, type Replay } from "./replay.ts";
+import { readReplay, readReplayAnalytics, replaySummaries } from "./replays.server.ts";
 
 // The committed replays: real bot games, checked by the engine when written.
 const dir = new URL("../../../replays/", import.meta.url);
@@ -12,7 +13,16 @@ const replays: [string, Replay][] = readdirSync(dir)
 
 test("there are replays, each named by its id", () => {
   assert.ok(replays.length > 0);
-  for (const [file, r] of replays) assert.equal(file, `${replayId(r)}.json`);
+  for (const [file, r] of replays) assert.ok(matchesReplayId(file.slice(0, -5), r), file);
+});
+
+test("additional runs keep distinct IDs and load their own matching analytics", () => {
+  const id = "gpt-oss-20b-30-seed1-langchain";
+  assert.equal(readReplay(id)?.turns.length, 33);
+  assert.equal(replaySummaries().find((summary) => summary.id === id)?.turns, 33);
+  assert.equal(readReplayAnalytics(id)?.source, "model");
+  assert.equal(readReplayAnalytics("gpt-oss-20b-30-seed1"), undefined);
+  assert.equal(readReplay(`${id}-missing`), null);
 });
 
 test("the start has every card face down", () => {

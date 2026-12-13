@@ -6,6 +6,7 @@
     "node": ">=20.10"
   },
   "scripts": {
+    "demo": "node demo.js",
     "start": "node index.js",
     "test": "node --test"
   },

@@ -1,8 +1,12 @@
 import { data } from "react-router";
 
 import { GameList } from "~/components/GameList";
+import { LocalReplay } from "~/components/LocalReplay";
+import type { CardImage } from "~/components/ReplayBoard";
 import { isLocale } from "~/i18n/locales";
 import { useT } from "~/i18n/useT";
+import type { ImageId } from "~/lib/images";
+import { readAnswerKey } from "~/lib/key.server";
 import { metaText, pageMeta, pageTitle } from "~/lib/meta";
 import { replaySummaries } from "~/lib/replays.server";
 import page from "~/styles/page.module.css";
@@ -11,7 +15,11 @@ import type { Route } from "./+types/games";
 
 export function loader({ params }: Route.LoaderArgs) {
   if (!isLocale(params.lang)) throw data(null, { status: 404 });
-  return { games: replaySummaries() };
+  const images: Record<ImageId, CardImage> = {};
+  for (const image of readAnswerKey().images) {
+    images[image.id] = { label: image.label.replaceAll("-", " "), description: image.description };
+  }
+  return { games: replaySummaries(), images };
 }
 
 export function meta({ params }: Route.MetaArgs) {
@@ -32,6 +40,7 @@ export default function Games({ loaderData }: Route.ComponentProps) {
         <p className={page.lead}>{t("games.lead")}</p>
         <GameList games={loaderData.games} />
       </section>
+      <LocalReplay images={loaderData.images} />
     </main>
   );
 }

@@ -3,6 +3,8 @@
    elements). */
 .frame {
   container-type: inline-size;
+  display: grid;
+  gap: var(--space-5);
 }
 
 /* Narrow: one column, controls above the board, so Play is on screen. */

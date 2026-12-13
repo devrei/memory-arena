@@ -5,14 +5,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { configureTracing } from "./tracing.js";
+import { createHash } from "node:crypto";
 
 for (const name of ["LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING", "LANGCHAIN_TRACING_V2"]) {
   process.env[name] = "false";
 }
 const { FakeToolCallingModel } = await import("langchain");
-const { gameAdapter, gameAgent, gameTools } = await import("./game.js");
+const { gameAdapter, gameAgent, gameTools, playGame } = await import("./game.js");
 const { BaseChatModel } = await import("@langchain/core/language_models/chat_models");
 const { AIMessage } = await import("@langchain/core/messages");
+const { LocalAnalytics, saveAnalytics } = await import("./recording.js");
 
 test("tracing requires opt-in and a key, even when inherited flags are set", () => {
   const env = {
@@ -72,9 +74,19 @@ test("LangChain agent plays through the real MCP game without seeing the answer 
 
   class ScriptedPlayer extends BaseChatModel {
     index = 0;
+    paused = false;
+    sawHistoryAfterPause = false;
     _llmType() { return "scripted-player"; }
     bindTools() { return this; }
-    async _generate() {
+    async _generate(messages) {
+      if (this.paused && messages.some((message) => message.text.includes("The game is not finished."))) {
+        this.sawHistoryAfterPause = messages.some((message) => message._getType() === "tool" && message.text.includes("Synthetic picture"));
+      }
+      if (this.index === 5 && !this.paused) {
+        this.paused = true;
+        const message = new AIMessage("I will stop here.");
+        return { generations: [{ text: message.text, message }] };
+      }
       const position = moves[this.index++];
       const message = position === undefined
         ? new AIMessage("Finished.")
@@ -85,11 +97,56 @@ test("LangChain agent plays through the real MCP game without seeing the answer 
       return { generations: [{ text: message.text, message }] };
     }
   }
-  await gameAgent(new ScriptedPlayer({}), tools).invoke(
-    { messages: [{ role: "user", content: "Play the same game." }] },
-    { maxConcurrency: 1, recursionLimit: 200 },
-  );
+  const analytics = new LocalAnalytics();
+  const resumed = [];
+  const player = new ScriptedPlayer({});
+  const played = await playGame(player, tools, start, analytics, (attempt) => resumed.push(attempt));
+  assert.equal(played.complete, true);
+  assert.deepEqual(resumed, [1]);
+  assert.equal(player.sawHistoryAfterPause, true);
   assert.match(await tools.board.invoke({}), /Pairs found: 15 of 15/);
+  const saved = await saveAnalytics(path.join(dir, "games"), analytics);
+  const data = JSON.parse(await readFile(saved.destination, "utf8"));
+  const hash = createHash("sha256").update(await readFile(saved.replay)).digest("hex");
+  assert.equal(data.replaySha256, hash);
+  assert.equal(data.events.filter((event) => event.kind === "model").length, 32);
+  assert.equal(data.events.filter((event) => event.name === "flip").length, 30);
+  assert.ok(data.events.every((event) => event.status === "ok" && event.durationMs >= 0));
+  assert.doesNotMatch(JSON.stringify(data), /Synthetic picture/);
+
+  await tools.new_game.invoke({ cards: 30, seed: 1, player: "test" });
+  const stalled = new LocalAnalytics();
+  const stopped = await playGame(new FakeToolCallingModel({ toolCalls: [[], []] }), tools, start, stalled);
+  assert.equal(stopped.complete, false);
+  assert.match(stopped.reason, /stopped/);
+  assert.equal(stalled.events.filter((event) => event.kind === "model").length, 2);
+
+  const refused = new LocalAnalytics();
+  await playGame(new FakeToolCallingModel({
+    toolCalls: [[{ name: "flip", args: { position: 99 }, id: "invalid" }], [], []],
+  }), tools, start, refused);
+  assert.equal(refused.events.find((event) => event.name === "flip").status, "error");
+
+  const twoDifferentPositions = [...positions.values()].slice(0, 2).map((pair) => pair[0]);
+  class LimitPlayer extends BaseChatModel {
+    index = 0;
+    _llmType() { return "limit-player"; }
+    bindTools() { return this; }
+    async _generate() {
+      this.index++;
+      const message = this.index === 98
+        ? new AIMessage("Stopping briefly.")
+        : new AIMessage({
+          content: "",
+          tool_calls: [{ name: "flip", args: { position: twoDifferentPositions[this.index % 2] }, id: String(this.index), type: "tool_call" }],
+        });
+      return { generations: [{ text: message.text, message }] };
+    }
+  }
+  await tools.new_game.invoke({ cards: 30, seed: 1, player: "test" });
+  const limited = new LocalAnalytics();
+  await assert.rejects(playGame(new LimitPlayer({}), tools, start, limited), /limit/i);
+  assert.equal(limited.events.filter((event) => event.kind === "model").length, 100);
 });
 
 test("missing game tools are reported", () => {

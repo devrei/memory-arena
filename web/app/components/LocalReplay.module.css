@@ -1,0 +1,14 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.section h2,
+.section p {
+  margin: 0;
+}
+
+.section input {
+  max-width: 100%;
+}

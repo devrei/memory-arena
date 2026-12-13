@@ -47,6 +47,33 @@
       "mcp": "IA · por MCP"
     }
   },
+  "analytics": {
+    "title": "Análisis de LangChain",
+    "unavailable": "No hay análisis de LangChain disponibles para esta grabación.",
+    "viewExample": "Ver una partida con análisis de LangChain →",
+    "demo": "Demostración programada: no es un modelo de IA real.",
+    "explanation": "Tiempos y resultados locales del agente después de repartir. Aquí no se guardan indicaciones ni respuestas.",
+    "summary": "{models} llamadas al modelo · {tools} llamadas a herramientas · {errors} errores",
+    "modelCalls": "Llamadas al modelo",
+    "toolCalls": "Llamadas a herramientas",
+    "errors": "Errores",
+    "durationTitle": "Tiempo por tipo de llamada",
+    "durationHelp": "Suma de los tiempos registrados, incluidos los errores; no es la duración total de la partida. Se excluyen los tiempos faltantes.",
+    "timedCalls": "{timed} de {calls} llamadas cronometradas",
+    "average": "{duration} de promedio",
+    "noTiming": "Sin tiempos registrados",
+    "seconds": "{seconds} s",
+    "timeline": "Mostrar secuencia de llamadas",
+    "milliseconds": "{ms} ms",
+    "event": { "model": "Llamada al modelo", "flip": "Voltear carta", "board": "Consultar tablero", "other": "Otra herramienta" },
+    "status": { "ok": "Completada", "error": "Error", "incomplete": "Incompleta" },
+    "localTitle": "Abrir una grabación local",
+    "localHelp": "Elige una partida terminada y, si quieres, su archivo de análisis de LangChain. Los archivos permanecen en tu navegador y no se suben.",
+    "replayFile": "JSON de la partida",
+    "analyticsFile": "JSON de análisis de LangChain",
+    "invalidReplay": "No se pudo abrir esta partida terminada. Revisa el archivo e inténtalo de nuevo.",
+    "invalidAnalytics": "No se pudo abrir el archivo de análisis o no corresponde a esta partida."
+  },
   "replay": {
     "allGames": "← Todas las partidas",
     "title": "{player} · {cards} cartas",

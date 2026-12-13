@@ -101,12 +101,42 @@ OLLAMA_MODEL=gpt-oss:20b npm start
 npm test
 ```
 
-The example deals a 30-card game with seed 1 and limits model and tool calls.
+The example deals a 30-card game with seed 1, requests a 32,768-token Ollama
+context window to retain more of the game history, and limits model and tool calls.
 It reports the actual final board rather than relying on the model's claim.
-Completed games are saved under `data/agent-runs`; an unfinished game is not
-saved when this example exits. Models may fail to follow the rules or complete
-the game, and a game can take many local model calls. The automated test uses
-synthetic captions and a fake model, without requiring Ollama or Roboflow.
+If the model stops early, the player can be prompted to continue up to three
+times without resetting the overall call limits; it stops sooner if no flips
+are made. A model can still fail to complete the game.
+Each run saves local LangChain call timings and outcomes under
+`data/agent-runs`. A completed game has `replay.json` and
+`langchain-analytics.json` in the same folder; the CLI prints their paths.
+Analytics contain no prompts, responses, tool arguments, or API keys. An
+unfinished run keeps analytics but does not have a replay to view. Models may
+fail to follow the rules or complete the game, and a game can take many local
+model calls.
+
+The replay dashboard shows call counts, errors, and a chart of recorded time
+by call type. The chart sums recorded call durations, including errors; it is
+not a measure of total elapsed game time.
+
+To preview the dashboard without Ollama or Roboflow, run `npm run demo` from
+`examples/langchain/`. This creates a clearly labeled **scripted demonstration**,
+not an AI game, with synthetic captions and measured call timings. To view
+either a completed real run or the demo:
+
+1. In `web/`, run `npm ci` and `npm run dev`, then open the shown local URL.
+2. Open **Games**, then **Open a local recording**.
+3. Select the run's `replay.json`, then its `langchain-analytics.json`.
+
+The browser reads these files locally; it does not upload them. Analytics must
+match the exact replay file. Previously recorded games show an unavailable
+message; missing analytics do not prove LangChain was not used. Run files under
+`data/` are ignored by Git and are not added to the static site automatically.
+To include a completed game on the site, copy its replay into `replays/` and
+its matching analytics into `replays/analytics/`, using the same filename for
+both. Use the engine's replay ID, with a distinct lowercase hyphenated suffix
+when another game already uses that ID. These files will be public if the site
+is published.
 
 LangSmith tracing is **off by default**, even if tracing is enabled in the
 shell. To opt in for a run, set `LANGSMITH_API_KEY` securely in your
@@ -116,6 +146,13 @@ LangSmith; use only data you are comfortable sharing. The answer key itself
 is not sent. The default LangSmith project is `memory-arena-langchain` and can
 be changed with `LANGSMITH_PROJECT`. LangSmith usage limits and any
 model-provider charges are separate.
+
+For the code, start with [`index.js`](examples/langchain/index.js) for the CLI,
+[`game.js`](examples/langchain/game.js) for the MCP connection and agent,
+[`recording.js`](examples/langchain/recording.js) for local analytics, and
+[`tracing.js`](examples/langchain/tracing.js) for the opt-in tracing boundary.
+[`game.test.js`](examples/langchain/game.test.js) exercises the real game
+server with synthetic captions and a scripted player.
 
 ## Repository layout
 

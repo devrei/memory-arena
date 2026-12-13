@@ -11,7 +11,7 @@ import { readAnswerKey } from "~/lib/key.server";
 import { metaText, pageMeta, pageTitle } from "~/lib/meta";
 import { mistakeCounts } from "~/lib/mistakes";
 import { playerName } from "~/lib/replay";
-import { readReplay } from "~/lib/replays.server";
+import { readReplay, readReplayAnalytics } from "~/lib/replays.server";
 
 import type { Route } from "./+types/replay";
 import styles from "./replay.module.css";
@@ -29,7 +29,7 @@ export function loader({ params }: Route.LoaderArgs) {
   for (const im of key.images) {
     if (onBoard.has(im.id)) images[im.id] = { label: im.label.replaceAll("-", " "), description: im.description };
   }
-  return { replay, images };
+  return { replay, images, analytics: readReplayAnalytics(params.id) };
 }
 
 // The game's own title, e.g. "Perfect-memory bot · 30 cards · Memory Arena".
@@ -47,7 +47,7 @@ export function meta({ params, loaderData }: Route.MetaArgs) {
 
 export default function ReplayPage({ loaderData, params }: Route.ComponentProps) {
   const t = useT();
-  const { replay, images } = loaderData;
+  const { replay, images, analytics } = loaderData;
   const player = playerName(replay.player, t);
   return (
     <main className={styles.page}>
@@ -71,7 +71,7 @@ export default function ReplayPage({ loaderData, params }: Route.ComponentProps)
           {t("mistakes.howLink")}
         </Link>
       </p>
-      <ReplayViewer replay={replay} images={images} />
+      <ReplayViewer replay={replay} images={images} analytics={analytics} />
     </main>
   );
 }
