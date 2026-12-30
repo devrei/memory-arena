@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@react-router/dev": "^8.5.4",
+    "@react-router/dev": "^8.5.5",
     "@tailwindcss/vite": "^4.2.2",
     "@types/node": "^22",
     "@types/react": "^19.3.4",
